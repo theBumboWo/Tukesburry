@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.tk-cache/
+projects/*/build/
+projects/*/renders/
+projects/_e2e/
+projects/*.bak-*/
+*.bak
+release/

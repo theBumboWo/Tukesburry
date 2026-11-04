@@ -1,0 +1,6479 @@
+{
+  "format": "tukesburry.project",
+  "version": 1,
+  "id": "prj_9yec25edp8",
+  "name": "MIT Portfolio",
+  "createdAt": "2026-11-04T04:49:51.247Z",
+  "updatedAt": "2026-11-04T04:49:51.448Z",
+  "settings": {
+    "defaultSceneId": "trajectory",
+    "units": "meters"
+  },
+  "scenes": [
+    {
+      "id": "trajectory",
+      "name": "Trajectory",
+      "objects": [
+        {
+          "id": "floor",
+          "name": "Floor",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              -1.4,
+              -30
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_qomhepi3l0",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "plane",
+                "size": [
+                  220,
+                  260,
+                  1
+                ],
+                "radius": 0.5,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 32,
+                "detail": 0,
+                "materialId": "m-floor",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "line",
+          "name": "Trajectory",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_cv0kq777bm",
+              "type": "path",
+              "enabled": true,
+              "props": {
+                "points": [
+                  [
+                    0,
+                    0.3,
+                    0
+                  ],
+                  [
+                    0,
+                    0.35,
+                    -6
+                  ],
+                  [
+                    -2.6,
+                    -0.25,
+                    -14
+                  ],
+                  [
+                    2.6,
+                    1.25,
+                    -28
+                  ],
+                  [
+                    -2.6,
+                    2.75,
+                    -42
+                  ],
+                  [
+                    0,
+                    6,
+                    -54
+                  ],
+                  [
+                    0,
+                    6.300000000000001,
+                    -60
+                  ]
+                ],
+                "radius": 0.018,
+                "closed": false,
+                "progress": 1,
+                "materialId": null,
+                "color": "#ffc98a",
+                "glow": 3.2,
+                "segments": 900
+              }
+            }
+          ]
+        },
+        {
+          "id": "origin",
+          "name": "Origin (first question)",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0.3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_cjc3gsjxul",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "sphere",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.09,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 32,
+                "detail": 0,
+                "materialId": "m-origin",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            },
+            {
+              "id": "cmp_9ccyvezwh8",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "point",
+                "color": "#ffc88a",
+                "intensity": 3,
+                "groundColor": "#202020",
+                "distance": 8,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            },
+            {
+              "id": "cmp_3qt3l6wo70",
+              "type": "motion",
+              "enabled": true,
+              "props": {
+                "spinAxis": [
+                  0,
+                  1,
+                  0
+                ],
+                "spinSpeed": 0,
+                "floatAmplitude": 0.04,
+                "floatSpeed": 0.25,
+                "phase": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "title3d",
+          "name": "Title (intro)",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1,
+              -1.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_wzxdznxxst",
+              "type": "text",
+              "enabled": true,
+              "props": {
+                "text": "[Your Name]",
+                "height": 0.34,
+                "color": "#f2efe8",
+                "font": "display",
+                "weight": "700",
+                "align": "center",
+                "letterSpacing": -0.02,
+                "opacity": 0,
+                "glow": 1.1,
+                "billboard": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "name": "Moonlight",
+          "parentId": null,
+          "transform": {
+            "position": [
+              8,
+              14,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_8q1u3jqd4k",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "directional",
+                "color": "#9fb3ff",
+                "intensity": 0.7,
+                "groundColor": "#202020",
+                "distance": 0,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  -20
+                ],
+                "castShadow": true,
+                "shadowBias": -0.0005,
+                "shadowArea": 30
+              }
+            }
+          ]
+        },
+        {
+          "id": "sky",
+          "name": "Sky fill",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_vdr7h2n2vt",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "hemisphere",
+                "color": "#5a6a96",
+                "intensity": 0.35,
+                "groundColor": "#0a0603",
+                "distance": 0,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "dust",
+          "name": "Dust",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              5.300000000000001,
+              -30
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_hubtiw6gag",
+              "type": "particles",
+              "enabled": true,
+              "props": {
+                "count": 1800,
+                "area": [
+                  36,
+                  18,
+                  100
+                ],
+                "size": 0.045,
+                "color": "#ffe2bd",
+                "opacity": 0.55,
+                "speed": 0.15,
+                "glow": 1.6,
+                "seed": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "ambience",
+          "name": "Ambience",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_bb53fj9nct",
+              "type": "audio",
+              "enabled": true,
+              "props": {
+                "assetId": "ast-drone",
+                "volume": 0.35,
+                "loop": true,
+                "positional": false,
+                "refDistance": 3,
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "st0",
+          "name": "Station 1 · [One]",
+          "parentId": null,
+          "transform": {
+            "position": [
+              -2.6,
+              0.7,
+              -14
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": []
+        },
+        {
+          "id": "art0",
+          "name": "Artifact",
+          "parentId": "st0",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_3ywwz90w2f",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "icosahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 48,
+                "detail": 0,
+                "materialId": "m-art0",
+                "castShadow": true,
+                "receiveShadow": true
+              }
+            },
+            {
+              "id": "cmp_gegwn9d0sl",
+              "type": "motion",
+              "enabled": true,
+              "props": {
+                "spinAxis": [
+                  0.2,
+                  1,
+                  0
+                ],
+                "spinSpeed": 10,
+                "floatAmplitude": 0.06,
+                "floatSpeed": 0.2,
+                "phase": 0
+              }
+            },
+            {
+              "id": "cmp_6t4qn12rs9",
+              "type": "hotspot",
+              "enabled": true,
+              "props": {
+                "label": "Open · [One]",
+                "description": "",
+                "actionType": "page",
+                "actionTarget": "p-project-one",
+                "showMarker": true,
+                "offset": [
+                  0,
+                  1.15,
+                  0
+                ],
+                "range": [
+                  0.26,
+                  0.365
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "wire0",
+          "name": "Construction lines",
+          "parentId": "art0",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.35,
+              1.35,
+              1.35
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_6wb8jcumkf",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "icosahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 24,
+                "detail": 1,
+                "materialId": "m-wire0",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring0",
+          "name": "Ring",
+          "parentId": "st0",
+          "transform": {
+            "position": [
+              0,
+              -0.95,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_41pbal82rg",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "ring",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 1.25,
+                "height": 1,
+                "tube": 1.21,
+                "segments": 96,
+                "detail": 0,
+                "materialId": "m-ring0",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "glow0",
+          "name": "Accent light",
+          "parentId": "st0",
+          "transform": {
+            "position": [
+              0,
+              0.4,
+              1.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_17ewr64ts1",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "point",
+                "color": "#ffb35c",
+                "intensity": 4,
+                "groundColor": "#202020",
+                "distance": 9,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "label0",
+          "name": "Label",
+          "parentId": "st0",
+          "transform": {
+            "position": [
+              0,
+              -1.25,
+              1.35
+            ],
+            "rotation": [
+              -70,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_vf722egq8s",
+              "type": "text",
+              "enabled": true,
+              "props": {
+                "text": "01  [ONE]  ·  [2024]",
+                "height": 0.13,
+                "color": "#ffb35c",
+                "font": "mono",
+                "weight": "500",
+                "align": "center",
+                "letterSpacing": 0.12,
+                "opacity": 0.9,
+                "glow": 1.4,
+                "billboard": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "st1",
+          "name": "Station 2 · [Two]",
+          "parentId": null,
+          "transform": {
+            "position": [
+              2.6,
+              2.2,
+              -28
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": []
+        },
+        {
+          "id": "art1",
+          "name": "Artifact",
+          "parentId": "st1",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_espc322zdc",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "torusKnot",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 48,
+                "detail": 1,
+                "materialId": "m-art1",
+                "castShadow": true,
+                "receiveShadow": true
+              }
+            },
+            {
+              "id": "cmp_bfmsib7wvg",
+              "type": "motion",
+              "enabled": true,
+              "props": {
+                "spinAxis": [
+                  0.2,
+                  1,
+                  0
+                ],
+                "spinSpeed": 10,
+                "floatAmplitude": 0.06,
+                "floatSpeed": 0.2,
+                "phase": 1
+              }
+            },
+            {
+              "id": "cmp_wtm015o7r5",
+              "type": "hotspot",
+              "enabled": true,
+              "props": {
+                "label": "Open · [Two]",
+                "description": "",
+                "actionType": "page",
+                "actionTarget": "p-project-two",
+                "showMarker": true,
+                "offset": [
+                  0,
+                  1.15,
+                  0
+                ],
+                "range": [
+                  0.385,
+                  0.49
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "wire1",
+          "name": "Construction lines",
+          "parentId": "art1",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.35,
+              1.35,
+              1.35
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_bwrqxum4ht",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "icosahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 24,
+                "detail": 1,
+                "materialId": "m-wire1",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring1",
+          "name": "Ring",
+          "parentId": "st1",
+          "transform": {
+            "position": [
+              0,
+              -0.95,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_mkud2i9khn",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "ring",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 1.25,
+                "height": 1,
+                "tube": 1.21,
+                "segments": 96,
+                "detail": 0,
+                "materialId": "m-ring1",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "glow1",
+          "name": "Accent light",
+          "parentId": "st1",
+          "transform": {
+            "position": [
+              0,
+              0.4,
+              1.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_e157gfrlaj",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "point",
+                "color": "#7ab8ff",
+                "intensity": 4,
+                "groundColor": "#202020",
+                "distance": 9,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "label1",
+          "name": "Label",
+          "parentId": "st1",
+          "transform": {
+            "position": [
+              0,
+              -1.25,
+              1.35
+            ],
+            "rotation": [
+              -70,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_ctfhvt5rjp",
+              "type": "text",
+              "enabled": true,
+              "props": {
+                "text": "02  [TWO]  ·  [2025]",
+                "height": 0.13,
+                "color": "#7ab8ff",
+                "font": "mono",
+                "weight": "500",
+                "align": "center",
+                "letterSpacing": 0.12,
+                "opacity": 0.9,
+                "glow": 1.4,
+                "billboard": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "st2",
+          "name": "Station 3 · [Three]",
+          "parentId": null,
+          "transform": {
+            "position": [
+              -2.6,
+              3.7,
+              -42
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": []
+        },
+        {
+          "id": "art2",
+          "name": "Artifact",
+          "parentId": "st2",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_682cwuveg3",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "octahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 48,
+                "detail": 1,
+                "materialId": "m-art2",
+                "castShadow": true,
+                "receiveShadow": true
+              }
+            },
+            {
+              "id": "cmp_9vsyixmm35",
+              "type": "motion",
+              "enabled": true,
+              "props": {
+                "spinAxis": [
+                  0.2,
+                  1,
+                  0
+                ],
+                "spinSpeed": 10,
+                "floatAmplitude": 0.06,
+                "floatSpeed": 0.2,
+                "phase": 2
+              }
+            },
+            {
+              "id": "cmp_w4kkgoam1p",
+              "type": "hotspot",
+              "enabled": true,
+              "props": {
+                "label": "Open · [Three]",
+                "description": "",
+                "actionType": "page",
+                "actionTarget": "p-project-three",
+                "showMarker": true,
+                "offset": [
+                  0,
+                  1.15,
+                  0
+                ],
+                "range": [
+                  0.51,
+                  0.615
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "wire2",
+          "name": "Construction lines",
+          "parentId": "art2",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.35,
+              1.35,
+              1.35
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_6v6ohmieuf",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "octahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 24,
+                "detail": 1,
+                "materialId": "m-wire2",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring2",
+          "name": "Ring",
+          "parentId": "st2",
+          "transform": {
+            "position": [
+              0,
+              -0.95,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_p1965s8xlp",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "ring",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 1.25,
+                "height": 1,
+                "tube": 1.21,
+                "segments": 96,
+                "detail": 0,
+                "materialId": "m-ring2",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "glow2",
+          "name": "Accent light",
+          "parentId": "st2",
+          "transform": {
+            "position": [
+              0,
+              0.4,
+              1.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_mkje23asuo",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "point",
+                "color": "#9cf2c8",
+                "intensity": 4,
+                "groundColor": "#202020",
+                "distance": 9,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "label2",
+          "name": "Label",
+          "parentId": "st2",
+          "transform": {
+            "position": [
+              0,
+              -1.25,
+              1.35
+            ],
+            "rotation": [
+              -70,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_chxzxr9v36",
+              "type": "text",
+              "enabled": true,
+              "props": {
+                "text": "03  [THREE]  ·  [2026]",
+                "height": 0.13,
+                "color": "#9cf2c8",
+                "font": "mono",
+                "weight": "500",
+                "align": "center",
+                "letterSpacing": 0.12,
+                "opacity": 0.9,
+                "glow": 1.4,
+                "billboard": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "cam-main",
+          "name": "Main Camera",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1.6,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_gh0nt0u43o",
+              "type": "camera",
+              "enabled": true,
+              "props": {
+                "projection": "perspective",
+                "fov": 42,
+                "orthoSize": 5,
+                "near": 0.05,
+                "far": 400,
+                "aspect": 0,
+                "lookAtMode": "path",
+                "lookAtPoint": [
+                  0,
+                  0,
+                  0
+                ],
+                "lookAtObjectId": null,
+                "roll": 0,
+                "path": [
+                  [
+                    1.1,
+                    1.25,
+                    5.6
+                  ],
+                  [
+                    -1.6,
+                    1.7,
+                    -2.5
+                  ],
+                  [
+                    -0.45,
+                    1.6,
+                    -7.8
+                  ],
+                  [
+                    0.45,
+                    3.1,
+                    -21.8
+                  ],
+                  [
+                    -0.45,
+                    4.6,
+                    -35.8
+                  ],
+                  [
+                    20,
+                    12.3,
+                    -12
+                  ],
+                  [
+                    2.2,
+                    7.1,
+                    -50
+                  ],
+                  [
+                    -15,
+                    8.3,
+                    0
+                  ]
+                ],
+                "pathTargets": [
+                  [
+                    -0.4,
+                    0.75,
+                    -3
+                  ],
+                  [
+                    0.6,
+                    0.9,
+                    -13
+                  ],
+                  [
+                    -1.05,
+                    0.85,
+                    -14
+                  ],
+                  [
+                    1.05,
+                    2.35,
+                    -28
+                  ],
+                  [
+                    -1.05,
+                    3.85,
+                    -42
+                  ],
+                  [
+                    0,
+                    2.3000000000000003,
+                    -34
+                  ],
+                  [
+                    -0.5,
+                    6.8,
+                    -72
+                  ],
+                  [
+                    2,
+                    3.3000000000000003,
+                    -38
+                  ]
+                ],
+                "pathProgress": 0,
+                "focusDistance": 6,
+                "shake": 0.35,
+                "portraitFit": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "cam-intro",
+          "name": "Intro Camera",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0.05,
+              0.42,
+              1.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_sz86tuuenn",
+              "type": "camera",
+              "enabled": true,
+              "props": {
+                "projection": "perspective",
+                "fov": 42,
+                "orthoSize": 5,
+                "near": 0.02,
+                "far": 400,
+                "aspect": 0,
+                "lookAtMode": "point",
+                "lookAtPoint": [
+                  0,
+                  0.3,
+                  0
+                ],
+                "lookAtObjectId": null,
+                "roll": 0,
+                "path": [],
+                "pathTargets": [],
+                "pathProgress": 0,
+                "focusDistance": 8,
+                "shake": 0,
+                "portraitFit": true
+              }
+            }
+          ]
+        }
+      ],
+      "environment": {
+        "background": "gradient",
+        "backgroundColor": "#0b0d12",
+        "gradientTop": "#0c111d",
+        "gradientBottom": "#020203",
+        "backgroundTexture": null,
+        "sunElevation": 8,
+        "sunAzimuth": 180,
+        "skyTurbidity": 6,
+        "environmentLighting": "studio",
+        "environmentIntensity": 0.25,
+        "fog": "exp2",
+        "fogColor": "#05070b",
+        "fogNear": 5,
+        "fogFar": 60,
+        "fogDensity": 0.03,
+        "heightFog": false,
+        "heightFogBase": 0,
+        "heightFogFalloff": 0.15,
+        "heightFogNoise": 0.3,
+        "fogSun": 0,
+        "fogSunColor": "#fff2d6",
+        "fogSunDirection": [
+          0.3,
+          0.25,
+          -1
+        ],
+        "toneMapping": "agx",
+        "exposure": 1.05,
+        "shadows": true,
+        "bloom": true,
+        "bloomStrength": 0.9,
+        "bloomRadius": 0.55,
+        "bloomThreshold": 0.8,
+        "dof": false,
+        "dofAperture": 0.002,
+        "dofMaxBlur": 0.006,
+        "grading": true,
+        "saturation": 0.95,
+        "contrast": 1.06,
+        "brightness": 0,
+        "tint": "#ffffff",
+        "vignette": 0.42,
+        "grain": 0.035,
+        "grainSize": 1,
+        "monochrome": 0,
+        "shadowsTint": "#ffffff",
+        "highlightsTint": "#ffffff",
+        "chromaticAberration": 0,
+        "wind": [
+          1,
+          0,
+          0.3
+        ]
+      },
+      "activeCameraId": "cam-main"
+    },
+    {
+      "id": "scene-project-one",
+      "name": "Project · [One]",
+      "objects": [
+        {
+          "id": "obj_xmpxxi53iu",
+          "name": "Bench",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_o57eoc3s6y",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "circle",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 9,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 96,
+                "detail": 0,
+                "materialId": "m-bench0",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "pa0",
+          "name": "Artifact",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1.3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.25,
+              1.25,
+              1.25
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_vtgbxr68oy",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "icosahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 64,
+                "detail": 0,
+                "materialId": "m-art0",
+                "castShadow": true,
+                "receiveShadow": true
+              }
+            },
+            {
+              "id": "cmp_6d80uk5ndu",
+              "type": "motion",
+              "enabled": true,
+              "props": {
+                "spinAxis": [
+                  0.2,
+                  1,
+                  0
+                ],
+                "spinSpeed": 12,
+                "floatAmplitude": 0.05,
+                "floatSpeed": 0.2,
+                "phase": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_3fyx4mxl0j",
+          "name": "Construction lines",
+          "parentId": "pa0",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.4,
+              1.4,
+              1.4
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_s12x36s6xd",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "icosahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 24,
+                "detail": 1,
+                "materialId": "m-wire0",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_lq37umkg46",
+          "name": "Ring",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0.01,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_lz452ci4lj",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "ring",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 1.9,
+                "height": 1,
+                "tube": 1.86,
+                "segments": 128,
+                "detail": 0,
+                "materialId": "m-ring0",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_jquucnfjb0",
+          "name": "Key",
+          "parentId": null,
+          "transform": {
+            "position": [
+              3,
+              6,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_5s4ger6rp8",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "spot",
+                "color": "#ffffff",
+                "intensity": 60,
+                "groundColor": "#202020",
+                "distance": 20,
+                "decay": 2,
+                "angle": 30,
+                "penumbra": 0.6,
+                "target": [
+                  0,
+                  1,
+                  0
+                ],
+                "castShadow": true,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_4eprgkonxw",
+          "name": "Rim",
+          "parentId": null,
+          "transform": {
+            "position": [
+              -2.5,
+              2.2,
+              -2.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_gvcc4qh7qm",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "point",
+                "color": "#ffb35c",
+                "intensity": 14,
+                "groundColor": "#202020",
+                "distance": 12,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_n9iyryq6jm",
+          "name": "Fill",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_3ytkls73ag",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "hemisphere",
+                "color": "#8090b0",
+                "intensity": 0.3,
+                "groundColor": "#050302",
+                "distance": 0,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_2ouzj9fboy",
+          "name": "Motes",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_jzqh4o1rm5",
+              "type": "particles",
+              "enabled": true,
+              "props": {
+                "count": 500,
+                "area": [
+                  12,
+                  6,
+                  12
+                ],
+                "size": 0.03,
+                "color": "#ffb35c",
+                "opacity": 0.6,
+                "speed": 0.12,
+                "glow": 2,
+                "seed": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "pcam0",
+          "name": "Camera",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1.6,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_7ysm6lp9nq",
+              "type": "camera",
+              "enabled": true,
+              "props": {
+                "projection": "perspective",
+                "fov": 38,
+                "orthoSize": 5,
+                "near": 0.1,
+                "far": 500,
+                "aspect": 0,
+                "lookAtMode": "point",
+                "lookAtPoint": [
+                  -1.5,
+                  1.35,
+                  0
+                ],
+                "lookAtObjectId": null,
+                "roll": 0,
+                "path": [
+                  [
+                    4.2,
+                    2.1,
+                    4.4
+                  ],
+                  [
+                    2,
+                    2.4,
+                    5.6
+                  ]
+                ],
+                "pathTargets": [],
+                "pathProgress": 0,
+                "focusDistance": 6,
+                "shake": 0.3,
+                "portraitFit": true
+              }
+            }
+          ]
+        }
+      ],
+      "environment": {
+        "background": "gradient",
+        "backgroundColor": "#0b0d12",
+        "gradientTop": "#291d0f",
+        "gradientBottom": "#030304",
+        "backgroundTexture": null,
+        "sunElevation": 8,
+        "sunAzimuth": 180,
+        "skyTurbidity": 6,
+        "environmentLighting": "studio",
+        "environmentIntensity": 0.45,
+        "fog": "exp2",
+        "fogColor": "#040405",
+        "fogNear": 5,
+        "fogFar": 60,
+        "fogDensity": 0.05,
+        "heightFog": false,
+        "heightFogBase": 0,
+        "heightFogFalloff": 0.15,
+        "heightFogNoise": 0.3,
+        "fogSun": 0,
+        "fogSunColor": "#fff2d6",
+        "fogSunDirection": [
+          0.3,
+          0.25,
+          -1
+        ],
+        "toneMapping": "agx",
+        "exposure": 1,
+        "shadows": true,
+        "bloom": true,
+        "bloomStrength": 0.7,
+        "bloomRadius": 0.5,
+        "bloomThreshold": 0.85,
+        "dof": true,
+        "dofAperture": 0.0015,
+        "dofMaxBlur": 0.005,
+        "grading": true,
+        "saturation": 1,
+        "contrast": 1,
+        "brightness": 0,
+        "tint": "#ffffff",
+        "vignette": 0.45,
+        "grain": 0.03,
+        "grainSize": 1,
+        "monochrome": 0,
+        "shadowsTint": "#ffffff",
+        "highlightsTint": "#ffffff",
+        "chromaticAberration": 0,
+        "wind": [
+          1,
+          0,
+          0.3
+        ]
+      },
+      "activeCameraId": "pcam0"
+    },
+    {
+      "id": "scene-project-two",
+      "name": "Project · [Two]",
+      "objects": [
+        {
+          "id": "obj_6s0y7fzlsn",
+          "name": "Bench",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_2k8lrd619k",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "circle",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 9,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 96,
+                "detail": 0,
+                "materialId": "m-bench1",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "pa1",
+          "name": "Artifact",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1.3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.25,
+              1.25,
+              1.25
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_oojat14cvn",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "torusKnot",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 64,
+                "detail": 1,
+                "materialId": "m-art1",
+                "castShadow": true,
+                "receiveShadow": true
+              }
+            },
+            {
+              "id": "cmp_yhgb61dw1y",
+              "type": "motion",
+              "enabled": true,
+              "props": {
+                "spinAxis": [
+                  0.2,
+                  1,
+                  0
+                ],
+                "spinSpeed": 12,
+                "floatAmplitude": 0.05,
+                "floatSpeed": 0.2,
+                "phase": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_zbxxfkihhl",
+          "name": "Construction lines",
+          "parentId": "pa1",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.4,
+              1.4,
+              1.4
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_m8a26abhot",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "icosahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 24,
+                "detail": 1,
+                "materialId": "m-wire1",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_dk99tnz2fb",
+          "name": "Ring",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0.01,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_cimmyui74j",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "ring",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 1.9,
+                "height": 1,
+                "tube": 1.86,
+                "segments": 128,
+                "detail": 0,
+                "materialId": "m-ring1",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_q037ari913",
+          "name": "Key",
+          "parentId": null,
+          "transform": {
+            "position": [
+              3,
+              6,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_ql04xa4o6c",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "spot",
+                "color": "#ffffff",
+                "intensity": 60,
+                "groundColor": "#202020",
+                "distance": 20,
+                "decay": 2,
+                "angle": 30,
+                "penumbra": 0.6,
+                "target": [
+                  0,
+                  1,
+                  0
+                ],
+                "castShadow": true,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_a1vh0o3ksq",
+          "name": "Rim",
+          "parentId": null,
+          "transform": {
+            "position": [
+              -2.5,
+              2.2,
+              -2.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_bccl8iig1s",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "point",
+                "color": "#7ab8ff",
+                "intensity": 14,
+                "groundColor": "#202020",
+                "distance": 12,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_z87qyp81my",
+          "name": "Fill",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_d6s33mi7dw",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "hemisphere",
+                "color": "#8090b0",
+                "intensity": 0.3,
+                "groundColor": "#050302",
+                "distance": 0,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_owwetk2jbk",
+          "name": "Motes",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_s83pjii21d",
+              "type": "particles",
+              "enabled": true,
+              "props": {
+                "count": 500,
+                "area": [
+                  12,
+                  6,
+                  12
+                ],
+                "size": 0.03,
+                "color": "#7ab8ff",
+                "opacity": 0.6,
+                "speed": 0.12,
+                "glow": 2,
+                "seed": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "pcam1",
+          "name": "Camera",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1.6,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_by5d79nr8u",
+              "type": "camera",
+              "enabled": true,
+              "props": {
+                "projection": "perspective",
+                "fov": 38,
+                "orthoSize": 5,
+                "near": 0.1,
+                "far": 500,
+                "aspect": 0,
+                "lookAtMode": "point",
+                "lookAtPoint": [
+                  -1.5,
+                  1.35,
+                  0
+                ],
+                "lookAtObjectId": null,
+                "roll": 0,
+                "path": [
+                  [
+                    4.2,
+                    2.1,
+                    4.4
+                  ],
+                  [
+                    2,
+                    2.4,
+                    5.6
+                  ]
+                ],
+                "pathTargets": [],
+                "pathProgress": 0,
+                "focusDistance": 6,
+                "shake": 0.3,
+                "portraitFit": true
+              }
+            }
+          ]
+        }
+      ],
+      "environment": {
+        "background": "gradient",
+        "backgroundColor": "#0b0d12",
+        "gradientTop": "#141d29",
+        "gradientBottom": "#030304",
+        "backgroundTexture": null,
+        "sunElevation": 8,
+        "sunAzimuth": 180,
+        "skyTurbidity": 6,
+        "environmentLighting": "studio",
+        "environmentIntensity": 0.45,
+        "fog": "exp2",
+        "fogColor": "#040405",
+        "fogNear": 5,
+        "fogFar": 60,
+        "fogDensity": 0.05,
+        "heightFog": false,
+        "heightFogBase": 0,
+        "heightFogFalloff": 0.15,
+        "heightFogNoise": 0.3,
+        "fogSun": 0,
+        "fogSunColor": "#fff2d6",
+        "fogSunDirection": [
+          0.3,
+          0.25,
+          -1
+        ],
+        "toneMapping": "agx",
+        "exposure": 1,
+        "shadows": true,
+        "bloom": true,
+        "bloomStrength": 0.7,
+        "bloomRadius": 0.5,
+        "bloomThreshold": 0.85,
+        "dof": true,
+        "dofAperture": 0.0015,
+        "dofMaxBlur": 0.005,
+        "grading": true,
+        "saturation": 1,
+        "contrast": 1,
+        "brightness": 0,
+        "tint": "#ffffff",
+        "vignette": 0.45,
+        "grain": 0.03,
+        "grainSize": 1,
+        "monochrome": 0,
+        "shadowsTint": "#ffffff",
+        "highlightsTint": "#ffffff",
+        "chromaticAberration": 0,
+        "wind": [
+          1,
+          0,
+          0.3
+        ]
+      },
+      "activeCameraId": "pcam1"
+    },
+    {
+      "id": "scene-project-three",
+      "name": "Project · [Three]",
+      "objects": [
+        {
+          "id": "obj_du1kg8c0rz",
+          "name": "Bench",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_vqtwnp24rz",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "circle",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 9,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 96,
+                "detail": 0,
+                "materialId": "m-bench2",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "pa2",
+          "name": "Artifact",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1.3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.25,
+              1.25,
+              1.25
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_aredqioj6k",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "octahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.16,
+                "segments": 64,
+                "detail": 1,
+                "materialId": "m-art2",
+                "castShadow": true,
+                "receiveShadow": true
+              }
+            },
+            {
+              "id": "cmp_xqr2bgalpa",
+              "type": "motion",
+              "enabled": true,
+              "props": {
+                "spinAxis": [
+                  0.2,
+                  1,
+                  0
+                ],
+                "spinSpeed": 12,
+                "floatAmplitude": 0.05,
+                "floatSpeed": 0.2,
+                "phase": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_5oq7v8gguj",
+          "name": "Construction lines",
+          "parentId": "pa2",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.4,
+              1.4,
+              1.4
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_4sxtnbcx3c",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "octahedron",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 0.62,
+                "height": 1,
+                "tube": 0.15,
+                "segments": 24,
+                "detail": 1,
+                "materialId": "m-wire2",
+                "castShadow": false,
+                "receiveShadow": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_cxkbi5yjii",
+          "name": "Ring",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0.01,
+              0
+            ],
+            "rotation": [
+              -90,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_i8gp4xv69d",
+              "type": "mesh",
+              "enabled": true,
+              "props": {
+                "geometry": "ring",
+                "size": [
+                  1,
+                  1,
+                  1
+                ],
+                "radius": 1.9,
+                "height": 1,
+                "tube": 1.86,
+                "segments": 128,
+                "detail": 0,
+                "materialId": "m-ring2",
+                "castShadow": false,
+                "receiveShadow": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_9uu6sms27y",
+          "name": "Key",
+          "parentId": null,
+          "transform": {
+            "position": [
+              3,
+              6,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_yipiz0rj7h",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "spot",
+                "color": "#ffffff",
+                "intensity": 60,
+                "groundColor": "#202020",
+                "distance": 20,
+                "decay": 2,
+                "angle": 30,
+                "penumbra": 0.6,
+                "target": [
+                  0,
+                  1,
+                  0
+                ],
+                "castShadow": true,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_e3c1113q2s",
+          "name": "Rim",
+          "parentId": null,
+          "transform": {
+            "position": [
+              -2.5,
+              2.2,
+              -2.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_wygxlfdul7",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "point",
+                "color": "#9cf2c8",
+                "intensity": 14,
+                "groundColor": "#202020",
+                "distance": 12,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_rarx2z3r8z",
+          "name": "Fill",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              3,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_1chnei1y3l",
+              "type": "light",
+              "enabled": true,
+              "props": {
+                "kind": "hemisphere",
+                "color": "#8090b0",
+                "intensity": 0.3,
+                "groundColor": "#050302",
+                "distance": 0,
+                "decay": 2,
+                "angle": 35,
+                "penumbra": 0.3,
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "castShadow": false,
+                "shadowBias": -0.0005,
+                "shadowArea": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "obj_1xqc87txry",
+          "name": "Motes",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_fwurwtgv7x",
+              "type": "particles",
+              "enabled": true,
+              "props": {
+                "count": 500,
+                "area": [
+                  12,
+                  6,
+                  12
+                ],
+                "size": 0.03,
+                "color": "#9cf2c8",
+                "opacity": 0.6,
+                "speed": 0.12,
+                "glow": 2,
+                "seed": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "pcam2",
+          "name": "Camera",
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              1.6,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "visible": true,
+          "enabled": true,
+          "tags": [],
+          "components": [
+            {
+              "id": "cmp_huos88s6qz",
+              "type": "camera",
+              "enabled": true,
+              "props": {
+                "projection": "perspective",
+                "fov": 38,
+                "orthoSize": 5,
+                "near": 0.1,
+                "far": 500,
+                "aspect": 0,
+                "lookAtMode": "point",
+                "lookAtPoint": [
+                  -1.5,
+                  1.35,
+                  0
+                ],
+                "lookAtObjectId": null,
+                "roll": 0,
+                "path": [
+                  [
+                    4.2,
+                    2.1,
+                    4.4
+                  ],
+                  [
+                    2,
+                    2.4,
+                    5.6
+                  ]
+                ],
+                "pathTargets": [],
+                "pathProgress": 0,
+                "focusDistance": 6,
+                "shake": 0.3,
+                "portraitFit": true
+              }
+            }
+          ]
+        }
+      ],
+      "environment": {
+        "background": "gradient",
+        "backgroundColor": "#0b0d12",
+        "gradientTop": "#192720",
+        "gradientBottom": "#030304",
+        "backgroundTexture": null,
+        "sunElevation": 8,
+        "sunAzimuth": 180,
+        "skyTurbidity": 6,
+        "environmentLighting": "studio",
+        "environmentIntensity": 0.45,
+        "fog": "exp2",
+        "fogColor": "#040405",
+        "fogNear": 5,
+        "fogFar": 60,
+        "fogDensity": 0.05,
+        "heightFog": false,
+        "heightFogBase": 0,
+        "heightFogFalloff": 0.15,
+        "heightFogNoise": 0.3,
+        "fogSun": 0,
+        "fogSunColor": "#fff2d6",
+        "fogSunDirection": [
+          0.3,
+          0.25,
+          -1
+        ],
+        "toneMapping": "agx",
+        "exposure": 1,
+        "shadows": true,
+        "bloom": true,
+        "bloomStrength": 0.7,
+        "bloomRadius": 0.5,
+        "bloomThreshold": 0.85,
+        "dof": true,
+        "dofAperture": 0.0015,
+        "dofMaxBlur": 0.005,
+        "grading": true,
+        "saturation": 1,
+        "contrast": 1,
+        "brightness": 0,
+        "tint": "#ffffff",
+        "vignette": 0.45,
+        "grain": 0.03,
+        "grainSize": 1,
+        "monochrome": 0,
+        "shadowsTint": "#ffffff",
+        "highlightsTint": "#ffffff",
+        "chromaticAberration": 0,
+        "wind": [
+          1,
+          0,
+          0.3
+        ]
+      },
+      "activeCameraId": "pcam2"
+    }
+  ],
+  "materials": [
+    {
+      "id": "m-floor",
+      "name": "Floor (dark mirror)",
+      "props": {
+        "type": "standard",
+        "color": "#08090c",
+        "metalness": 0.7,
+        "roughness": 0.32,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-line",
+      "name": "Trajectory line",
+      "props": {
+        "type": "basic",
+        "color": "#ffcf96",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-origin",
+      "name": "Origin",
+      "props": {
+        "type": "standard",
+        "color": "#111111",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#ffd6a0",
+        "emissiveIntensity": 6,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-art0",
+      "name": "[One] artifact",
+      "props": {
+        "type": "physical",
+        "color": "#d9d3c7",
+        "metalness": 0.15,
+        "roughness": 0.22,
+        "emissive": "#ffb35c",
+        "emissiveIntensity": 0.25,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": true,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 1,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-ring0",
+      "name": "[One] ring",
+      "props": {
+        "type": "basic",
+        "color": "#ffb35c",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-wire0",
+      "name": "[One] wire",
+      "props": {
+        "type": "basic",
+        "color": "#ffb35c",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 0.22,
+        "transparent": true,
+        "side": "front",
+        "wireframe": true,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": false
+      }
+    },
+    {
+      "id": "m-art1",
+      "name": "[Two] artifact",
+      "props": {
+        "type": "physical",
+        "color": "#d9d3c7",
+        "metalness": 0.15,
+        "roughness": 0.22,
+        "emissive": "#7ab8ff",
+        "emissiveIntensity": 0.25,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": true,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 1,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-ring1",
+      "name": "[Two] ring",
+      "props": {
+        "type": "basic",
+        "color": "#7ab8ff",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-wire1",
+      "name": "[Two] wire",
+      "props": {
+        "type": "basic",
+        "color": "#7ab8ff",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 0.22,
+        "transparent": true,
+        "side": "front",
+        "wireframe": true,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": false
+      }
+    },
+    {
+      "id": "m-art2",
+      "name": "[Three] artifact",
+      "props": {
+        "type": "physical",
+        "color": "#d9d3c7",
+        "metalness": 0.15,
+        "roughness": 0.22,
+        "emissive": "#9cf2c8",
+        "emissiveIntensity": 0.25,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": true,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 1,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-ring2",
+      "name": "[Three] ring",
+      "props": {
+        "type": "basic",
+        "color": "#9cf2c8",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-wire2",
+      "name": "[Three] wire",
+      "props": {
+        "type": "basic",
+        "color": "#9cf2c8",
+        "metalness": 0,
+        "roughness": 0.6,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 0.22,
+        "transparent": true,
+        "side": "front",
+        "wireframe": true,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": false
+      }
+    },
+    {
+      "id": "m-bench0",
+      "name": "[One] bench",
+      "props": {
+        "type": "standard",
+        "color": "#0b0c0f",
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-bench1",
+      "name": "[Two] bench",
+      "props": {
+        "type": "standard",
+        "color": "#0b0c0f",
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    },
+    {
+      "id": "m-bench2",
+      "name": "[Three] bench",
+      "props": {
+        "type": "standard",
+        "color": "#0b0c0f",
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "opacity": 1,
+        "transparent": false,
+        "side": "front",
+        "wireframe": false,
+        "flatShading": false,
+        "map": null,
+        "normalMap": null,
+        "roughnessMap": null,
+        "emissiveMap": null,
+        "uvScale": [
+          1,
+          1
+        ],
+        "clearcoat": 0,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0.5,
+        "envMapIntensity": 1,
+        "shaderAssetId": null,
+        "fog": true,
+        "depthWrite": true
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "ast-drone",
+      "name": "Ambient drone",
+      "kind": "audio",
+      "file": "audio/ambient-drone.wav",
+      "folder": "audio",
+      "bytes": 705644,
+      "sha1": "d8bb547c17abdc67ff573e97b6de75f4d802844b",
+      "meta": {}
+    }
+  ],
+  "animations": [
+    {
+      "id": "clip-scroll",
+      "name": "Scroll journey",
+      "sceneId": "trajectory",
+      "duration": 100,
+      "loop": false,
+      "tracks": [
+        {
+          "id": "trk_xjrh0xiyof",
+          "objectId": "cam-main",
+          "property": "camera.pathProgress",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": "linear"
+            },
+            {
+              "time": 9.43,
+              "value": 0,
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 15.39,
+              "value": 0.14285714285714285,
+              "easing": "linear"
+            },
+            {
+              "time": 22.11,
+              "value": 0.14285714285714285,
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 27.89,
+              "value": 0.2857142857142857,
+              "easing": "linear"
+            },
+            {
+              "time": 34.61,
+              "value": 0.2857142857142857,
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 40.39,
+              "value": 0.42857142857142855,
+              "easing": "linear"
+            },
+            {
+              "time": 47.11,
+              "value": 0.42857142857142855,
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 52.89,
+              "value": 0.5714285714285714,
+              "easing": "linear"
+            },
+            {
+              "time": 59.61,
+              "value": 0.5714285714285714,
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 65.39,
+              "value": 0.7142857142857143,
+              "easing": "linear"
+            },
+            {
+              "time": 72.11,
+              "value": 0.7142857142857143,
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 77.89,
+              "value": 0.8571428571428571,
+              "easing": "linear"
+            },
+            {
+              "time": 84.61,
+              "value": 0.8571428571428571,
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 90.57,
+              "value": 1,
+              "easing": "linear"
+            },
+            {
+              "time": 100,
+              "value": 1,
+              "easing": "easeInOutCubic"
+            }
+          ]
+        },
+        {
+          "id": "trk_og1ujsyiqw",
+          "objectId": "line",
+          "property": "path.progress",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0.035,
+              "easing": "linear"
+            },
+            {
+              "time": 9.43,
+              "value": 0.035,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 15.39,
+              "value": 0.09457754488192645,
+              "easing": "linear"
+            },
+            {
+              "time": 22.11,
+              "value": 0.09457754488192645,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 27.89,
+              "value": 0.23213354811100056,
+              "easing": "linear"
+            },
+            {
+              "time": 34.61,
+              "value": 0.23213354811100056,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 40.39,
+              "value": 0.4704517986958705,
+              "easing": "linear"
+            },
+            {
+              "time": 47.11,
+              "value": 0.4704517986958705,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 52.89,
+              "value": 0.7086991547014714,
+              "easing": "linear"
+            },
+            {
+              "time": 59.61,
+              "value": 0.7086991547014714,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 65.39,
+              "value": 1,
+              "easing": "linear"
+            },
+            {
+              "time": 72.11,
+              "value": 1,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 77.89,
+              "value": 1,
+              "easing": "linear"
+            },
+            {
+              "time": 84.61,
+              "value": 1,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 90.57,
+              "value": 1,
+              "easing": "linear"
+            },
+            {
+              "time": 100,
+              "value": 1,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_xlvrqsiqo3",
+          "objectId": "$env",
+          "property": "fogDensity",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0.045,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 26,
+              "value": 0.03,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 63.5,
+              "value": 0.012,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 100,
+              "value": 0.016,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_wc4f9qw96t",
+          "objectId": "art0",
+          "property": "material.emissiveIntensity",
+          "keyframes": [
+            {
+              "time": 23,
+              "value": 0.25,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 27.89,
+              "value": 1.6,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 34.61,
+              "value": 1.6,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 39.5,
+              "value": 0.25,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_ft4iy55v1l",
+          "objectId": "glow0",
+          "property": "light.intensity",
+          "keyframes": [
+            {
+              "time": 23,
+              "value": 2,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 27.89,
+              "value": 9,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 34.61,
+              "value": 9,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 39.5,
+              "value": 2,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_deeuzwsr5o",
+          "objectId": "art1",
+          "property": "material.emissiveIntensity",
+          "keyframes": [
+            {
+              "time": 35.5,
+              "value": 0.25,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 40.39,
+              "value": 1.6,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 47.11,
+              "value": 1.6,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 52,
+              "value": 0.25,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_4xsryhn8gw",
+          "objectId": "glow1",
+          "property": "light.intensity",
+          "keyframes": [
+            {
+              "time": 35.5,
+              "value": 2,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 40.39,
+              "value": 9,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 47.11,
+              "value": 9,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 52,
+              "value": 2,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_n1vcume8t9",
+          "objectId": "art2",
+          "property": "material.emissiveIntensity",
+          "keyframes": [
+            {
+              "time": 48,
+              "value": 0.25,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 52.89,
+              "value": 1.6,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 59.61,
+              "value": 1.6,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 64.5,
+              "value": 0.25,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_kfkeugbvzi",
+          "objectId": "glow2",
+          "property": "light.intensity",
+          "keyframes": [
+            {
+              "time": 48,
+              "value": 2,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 52.89,
+              "value": 9,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 59.61,
+              "value": 9,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 64.5,
+              "value": 2,
+              "easing": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clip-intro",
+      "name": "Intro",
+      "sceneId": "trajectory",
+      "duration": 7,
+      "loop": false,
+      "tracks": [
+        {
+          "id": "trk_2asl0b8ju9",
+          "objectId": "$scene",
+          "property": "activeCameraId",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": "cam-intro",
+              "easing": "step"
+            }
+          ]
+        },
+        {
+          "id": "trk_ktyv3y76ld",
+          "objectId": "cam-intro",
+          "property": "position",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": [
+                0.05,
+                0.42,
+                1.1
+              ],
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 1.6,
+              "value": [
+                0.1,
+                0.5,
+                1.6
+              ],
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 7,
+              "value": [
+                1.1,
+                1.25,
+                5.6
+              ],
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_xb17nigpx5",
+          "objectId": "cam-intro",
+          "property": "camera.lookAtPoint",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0.3,
+                0
+              ],
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 1.6,
+              "value": [
+                0,
+                0.32,
+                0
+              ],
+              "easing": "easeInOutCubic"
+            },
+            {
+              "time": 7,
+              "value": [
+                -0.4,
+                0.75,
+                -3
+              ],
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_k2vit61h28",
+          "objectId": "line",
+          "property": "path.progress",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 1.2,
+              "value": 0,
+              "easing": "easeOutExpo"
+            },
+            {
+              "time": 7,
+              "value": 0.035,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_yssm20ii28",
+          "objectId": "title3d",
+          "property": "text.opacity",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 2.2,
+              "value": 0,
+              "easing": "easeOut"
+            },
+            {
+              "time": 3.6,
+              "value": 1,
+              "easing": "easeInOut"
+            },
+            {
+              "time": 5.4,
+              "value": 1,
+              "easing": "easeIn"
+            },
+            {
+              "time": 6.6,
+              "value": 0,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_61ha7xfezs",
+          "objectId": "$env",
+          "property": "fogDensity",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0.2,
+              "easing": "easeOut"
+            },
+            {
+              "time": 7,
+              "value": 0.045,
+              "easing": "easeInOut"
+            }
+          ]
+        },
+        {
+          "id": "trk_c17vnzhvek",
+          "objectId": "$env",
+          "property": "exposure",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0.2,
+              "easing": "easeOut"
+            },
+            {
+              "time": 2.5,
+              "value": 1.05,
+              "easing": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clip-project-one",
+      "name": "Drift",
+      "sceneId": "scene-project-one",
+      "duration": 24,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "trk_zn47eln6gi",
+          "objectId": "pcam0",
+          "property": "camera.pathProgress",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": "smooth"
+            },
+            {
+              "time": 12,
+              "value": 1,
+              "easing": "smooth"
+            },
+            {
+              "time": 24,
+              "value": 0,
+              "easing": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clip-project-two",
+      "name": "Drift",
+      "sceneId": "scene-project-two",
+      "duration": 24,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "trk_rhpeytyiw4",
+          "objectId": "pcam1",
+          "property": "camera.pathProgress",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": "smooth"
+            },
+            {
+              "time": 12,
+              "value": 1,
+              "easing": "smooth"
+            },
+            {
+              "time": 24,
+              "value": 0,
+              "easing": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clip-project-three",
+      "name": "Drift",
+      "sceneId": "scene-project-three",
+      "duration": 24,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "trk_uljduagid1",
+          "objectId": "pcam2",
+          "property": "camera.pathProgress",
+          "keyframes": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": "smooth"
+            },
+            {
+              "time": 12,
+              "value": 1,
+              "easing": "smooth"
+            },
+            {
+              "time": 24,
+              "value": 0,
+              "easing": "easeInOut"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "site": {
+    "title": "[Your Name]",
+    "description": "[Your Name] — independent engineering and research work: [area 1], [area 2], [area 3].",
+    "lang": "en",
+    "author": "[Your Name]",
+    "homePageId": "home",
+    "theme": {
+      "fontDisplay": "grotesk",
+      "fontBody": "sans",
+      "fontMono": "mono",
+      "fontDisplayAsset": null,
+      "fontBodyAsset": null,
+      "colorBg": "#05060a",
+      "colorText": "#ece9e2",
+      "colorMuted": "#9c9b95",
+      "colorAccent": "#ffb35c",
+      "colorPanel": "#0a0c11",
+      "panelOpacity": 0.66,
+      "panelBlur": 16,
+      "radius": 3,
+      "baseSize": 17,
+      "headingScale": 1,
+      "displayTracking": -0.03,
+      "measure": 62
+    },
+    "nav": [
+      {
+        "label": "Work",
+        "action": {
+          "type": "section",
+          "target": "s-p0"
+        }
+      },
+      {
+        "label": "Questions",
+        "action": {
+          "type": "section",
+          "target": "s-interests"
+        }
+      },
+      {
+        "label": "Process",
+        "action": {
+          "type": "section",
+          "target": "s-process"
+        }
+      },
+      {
+        "label": "Next",
+        "action": {
+          "type": "section",
+          "target": "s-next"
+        }
+      },
+      {
+        "label": "Contact",
+        "action": {
+          "type": "section",
+          "target": "s-contact"
+        }
+      },
+      {
+        "label": "Explore",
+        "action": {
+          "type": "page",
+          "target": "explore"
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "home",
+        "slug": "index",
+        "title": "Home",
+        "description": "[Your Name] — independent engineering and research work: [area 1], [area 2], [area 3].",
+        "kind": "main",
+        "sceneId": "trajectory",
+        "mode": "scroll",
+        "clipId": "clip-scroll",
+        "scrollLength": 14,
+        "introClipId": "clip-intro",
+        "sections": [
+          {
+            "id": "s-hero",
+            "slug": "intro",
+            "title": "Introduction",
+            "navLabel": "Introduction",
+            "range": [
+              0,
+              0.115
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_6s3hs8azmy",
+                "type": "heading",
+                "props": {
+                  "text": "[Your Name]",
+                  "eyebrow": "[City, Country]",
+                  "level": "1",
+                  "size": "display"
+                }
+              },
+              {
+                "id": "blk_l2vksfrw4z",
+                "type": "text",
+                "props": {
+                  "text": "[One sentence: the kind of problem you keep returning to.]",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_0zb9ysgl31",
+                "type": "text",
+                "props": {
+                  "text": "[Two or three sentences in your own voice. Who you are, what you build, and the question that connects it. Keep it concrete: name a system you built, not an adjective.]",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_46z12424tu",
+                "type": "button",
+                "props": {
+                  "label": "See the work",
+                  "actionType": "section",
+                  "actionTarget": "s-p0",
+                  "style": "primary"
+                }
+              },
+              {
+                "id": "blk_513junw42m",
+                "type": "button",
+                "props": {
+                  "label": "All projects",
+                  "actionType": "section",
+                  "actionTarget": "s-contact",
+                  "style": "ghost"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "s-interests",
+            "slug": "questions",
+            "title": "The questions behind the work",
+            "navLabel": "Questions",
+            "range": [
+              0.135,
+              0.24
+            ],
+            "layout": "right",
+            "panel": "glass",
+            "blocks": [
+              {
+                "id": "blk_u84clumyl7",
+                "type": "heading",
+                "props": {
+                  "text": "The questions behind the work",
+                  "eyebrow": "Research interests",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_iagwcmnp3b",
+                "type": "text",
+                "props": {
+                  "text": "[A short paragraph on what you are curious about and why. Connect it to something you actually did.]",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_8lci5aeut5",
+                "type": "list",
+                "props": {
+                  "items": [
+                    "[Question 1 — e.g. How can … be made …?]",
+                    "[Question 2]",
+                    "[Question 3]"
+                  ],
+                  "ordered": true
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "s-p0",
+            "slug": "project-one",
+            "title": "[Project One]",
+            "navLabel": "[One]",
+            "range": [
+              0.26,
+              0.365
+            ],
+            "layout": "right",
+            "panel": "glass",
+            "blocks": [
+              {
+                "id": "blk_ityafmw2ks",
+                "type": "heading",
+                "props": {
+                  "text": "[Project One]",
+                  "eyebrow": "01 · [2024] · [Solo · 6 months]",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_d7t2vwnu7l",
+                "type": "text",
+                "props": {
+                  "text": "[One sentence: what it is and why it matters.]",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_zzvmqie7f9",
+                "type": "text",
+                "props": {
+                  "text": "**Problem.** [What problem were you trying to solve? Why was it hard or interesting? What existed before?]",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_w5rcawffn4",
+                "type": "stats",
+                "props": {
+                  "items": [
+                    {
+                      "value": "[3×]",
+                      "label": "[faster than baseline]"
+                    },
+                    {
+                      "value": "[12k]",
+                      "label": "[lines of code]"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_3b0hfsqxvo",
+                "type": "button",
+                "props": {
+                  "label": "Open the full project",
+                  "actionType": "page",
+                  "actionTarget": "p-project-one",
+                  "style": "primary"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "s-p1",
+            "slug": "project-two",
+            "title": "[Project Two]",
+            "navLabel": "[Two]",
+            "range": [
+              0.385,
+              0.49
+            ],
+            "layout": "left",
+            "panel": "glass",
+            "blocks": [
+              {
+                "id": "blk_4eem4qcic5",
+                "type": "heading",
+                "props": {
+                  "text": "[Project Two]",
+                  "eyebrow": "02 · [2025] · [Lead · team of 3]",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_1p54y321sk",
+                "type": "text",
+                "props": {
+                  "text": "[One sentence: what it is and why it matters.]",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_et56mdbblm",
+                "type": "text",
+                "props": {
+                  "text": "**Problem.** [Problem]",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_5xf2hwvns9",
+                "type": "stats",
+                "props": {
+                  "items": [
+                    {
+                      "value": "[92%]",
+                      "label": "[accuracy]"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_smenfsmuk3",
+                "type": "button",
+                "props": {
+                  "label": "Open the full project",
+                  "actionType": "page",
+                  "actionTarget": "p-project-two",
+                  "style": "primary"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "s-p2",
+            "slug": "project-three",
+            "title": "[Project Three]",
+            "navLabel": "[Three]",
+            "range": [
+              0.51,
+              0.615
+            ],
+            "layout": "right",
+            "panel": "glass",
+            "blocks": [
+              {
+                "id": "blk_79ai4ng68t",
+                "type": "heading",
+                "props": {
+                  "text": "[Project Three]",
+                  "eyebrow": "03 · [2026] · [Research · advisor: …]",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_or5z6gqeqv",
+                "type": "text",
+                "props": {
+                  "text": "[One sentence: what it is and why it matters.]",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_5kkbxzm8y5",
+                "type": "text",
+                "props": {
+                  "text": "**Problem.** [Problem]",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_t0f1nigqai",
+                "type": "stats",
+                "props": {
+                  "items": [
+                    {
+                      "value": "[1st]",
+                      "label": "[place, competition]"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_twi14uzsqd",
+                "type": "button",
+                "props": {
+                  "label": "Open the full project",
+                  "actionType": "page",
+                  "actionTarget": "p-project-three",
+                  "style": "primary"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "s-process",
+            "slug": "process",
+            "title": "How the work connects",
+            "navLabel": "Process",
+            "range": [
+              0.635,
+              0.74
+            ],
+            "layout": "wide",
+            "panel": "glass",
+            "blocks": [
+              {
+                "id": "blk_b9hi83b3u4",
+                "type": "heading",
+                "props": {
+                  "text": "How the work connects",
+                  "eyebrow": "Trajectory",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_37satom7ls",
+                "type": "text",
+                "props": {
+                  "text": "[How one project led to the next. What you carried forward each time: a tool, a question, a failure. This is the trajectory the line above draws.]",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_7qqyk7e1a8",
+                "type": "timeline",
+                "props": {
+                  "items": [
+                    {
+                      "date": "[2023]",
+                      "title": "[First experiment]",
+                      "text": "[One line]"
+                    },
+                    {
+                      "date": "[2024]",
+                      "title": "[Project One]",
+                      "text": "[One line]"
+                    },
+                    {
+                      "date": "[2025]",
+                      "title": "[Project Two]",
+                      "text": "[One line]"
+                    },
+                    {
+                      "date": "[2026]",
+                      "title": "[Project Three]",
+                      "text": "[One line]"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "s-next",
+            "slug": "next",
+            "title": "Where the line goes next",
+            "navLabel": "Next",
+            "range": [
+              0.76,
+              0.865
+            ],
+            "layout": "left",
+            "panel": "glass",
+            "blocks": [
+              {
+                "id": "blk_ov3qx1it36",
+                "type": "heading",
+                "props": {
+                  "text": "Where the line goes next",
+                  "eyebrow": "MIT",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_8ryzw6hq31",
+                "type": "text",
+                "props": {
+                  "text": "[What you want to work on at MIT and why: specific labs, courses, or questions, and how your work so far prepares you for them.]",
+                  "size": "l"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "s-contact",
+            "slug": "index",
+            "title": "Index & contact",
+            "navLabel": "Index",
+            "range": [
+              0.885,
+              1
+            ],
+            "layout": "wide",
+            "panel": "solid",
+            "blocks": [
+              {
+                "id": "blk_q53b6x0b4d",
+                "type": "heading",
+                "props": {
+                  "text": "Index",
+                  "eyebrow": "Every project, directly",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_l8bzf4uoek",
+                "type": "projectIndex",
+                "props": {
+                  "pageIds": [
+                    "p-project-one",
+                    "p-project-two",
+                    "p-project-three"
+                  ],
+                  "style": "list"
+                }
+              },
+              {
+                "id": "blk_3ht5i7ldq8",
+                "type": "heading",
+                "props": {
+                  "text": "Evidence",
+                  "eyebrow": "",
+                  "level": "3",
+                  "size": "s"
+                }
+              },
+              {
+                "id": "blk_jfzhfimo6n",
+                "type": "links",
+                "props": {
+                  "items": [
+                    {
+                      "label": "[Competition result / certificate]",
+                      "url": "[link]",
+                      "note": "[2025]"
+                    },
+                    {
+                      "label": "[Recommendation or mentor page]",
+                      "url": "[link]",
+                      "note": ""
+                    },
+                    {
+                      "label": "[Code repository index]",
+                      "url": "https://github.com/[your-handle]",
+                      "note": "GitHub"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_dxanoy2qji",
+                "type": "heading",
+                "props": {
+                  "text": "Contact",
+                  "eyebrow": "",
+                  "level": "3",
+                  "size": "s"
+                }
+              },
+              {
+                "id": "blk_k4egdq26br",
+                "type": "links",
+                "props": {
+                  "items": [
+                    {
+                      "label": "[you@example.com]",
+                      "url": "mailto:[you@example.com]",
+                      "note": "email"
+                    },
+                    {
+                      "label": "GitHub",
+                      "url": "https://github.com/[your-handle]",
+                      "note": "source code"
+                    },
+                    {
+                      "label": "CV (PDF)",
+                      "url": "[link to CV]",
+                      "note": "one page"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          }
+        ],
+        "overlay": [
+          {
+            "id": "ui_0vey2l317m",
+            "name": "Scroll progress",
+            "parentId": null,
+            "type": "progress",
+            "rect": {
+              "anchorMin": [
+                0,
+                1
+              ],
+              "anchorMax": [
+                1,
+                1
+              ],
+              "pivot": [
+                0.5,
+                1
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "size": [
+                0,
+                2
+              ]
+            },
+            "mobileRect": null,
+            "hideOnMobile": false,
+            "props": {
+              "color": "#ffb35c",
+              "trackColor": "#ffffff",
+              "trackOpacity": 0.08,
+              "direction": "horizontal"
+            },
+            "visibleRange": [
+              0,
+              1
+            ],
+            "action": {
+              "type": "none",
+              "target": ""
+            }
+          },
+          {
+            "id": "ui_z8jb4nwggx",
+            "name": "Chapter",
+            "parentId": null,
+            "type": "sectionTitle",
+            "rect": {
+              "anchorMin": [
+                0,
+                1
+              ],
+              "anchorMax": [
+                0,
+                1
+              ],
+              "pivot": [
+                0,
+                1
+              ],
+              "offset": [
+                40,
+                -26
+              ],
+              "size": [
+                460,
+                18
+              ]
+            },
+            "mobileRect": null,
+            "hideOnMobile": true,
+            "props": {
+              "fontSize": 11,
+              "color": "#9c9b95",
+              "showIndex": true
+            },
+            "visibleRange": [
+              0,
+              1
+            ],
+            "action": {
+              "type": "none",
+              "target": ""
+            }
+          },
+          {
+            "id": "ui_vks70p724q",
+            "name": "Scroll hint",
+            "parentId": null,
+            "type": "instance",
+            "rect": {
+              "anchorMin": [
+                0.5,
+                1
+              ],
+              "anchorMax": [
+                0.5,
+                1
+              ],
+              "pivot": [
+                0.5,
+                1
+              ],
+              "offset": [
+                0,
+                -40
+              ],
+              "size": [
+                260,
+                44
+              ]
+            },
+            "mobileRect": null,
+            "hideOnMobile": false,
+            "props": {
+              "componentId": "uic-hint",
+              "params": {
+                "text": "Scroll to follow the line"
+              }
+            },
+            "visibleRange": [
+              0,
+              0.03
+            ],
+            "action": {
+              "type": "none",
+              "target": ""
+            }
+          }
+        ],
+        "theme": {},
+        "summary": "[One sentence: the kind of problem you keep returning to.]",
+        "tags": [],
+        "gate": "none",
+        "gateEnter": "Enter with sound",
+        "gateMuted": "Continue in silence",
+        "scrollSnap": false
+      },
+      {
+        "id": "p-project-one",
+        "slug": "project-one",
+        "title": "[Project One]",
+        "description": "[Project One] — [One sentence: what it is and why it matters.]",
+        "kind": "project",
+        "sceneId": "scene-project-one",
+        "mode": "document",
+        "clipId": "clip-project-one",
+        "scrollLength": 6,
+        "introClipId": null,
+        "sections": [
+          {
+            "id": "sec_ig2caqjtxv",
+            "slug": "overview",
+            "title": "Overview",
+            "navLabel": "Overview",
+            "range": [
+              0,
+              0.125
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_a8vv9bmrv4",
+                "type": "heading",
+                "props": {
+                  "text": "[Project One]",
+                  "eyebrow": "01 · [2024] · [Solo · 6 months]",
+                  "level": "1",
+                  "size": "xl"
+                }
+              },
+              {
+                "id": "blk_09yu4xmnrx",
+                "type": "text",
+                "props": {
+                  "text": "[One sentence: what it is and why it matters.]",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_0u6s172cqv",
+                "type": "stats",
+                "props": {
+                  "items": [
+                    {
+                      "value": "[3×]",
+                      "label": "[faster than baseline]"
+                    },
+                    {
+                      "value": "[12k]",
+                      "label": "[lines of code]"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_3pj75i3ltv",
+            "slug": "problem",
+            "title": "The problem",
+            "navLabel": "The problem",
+            "range": [
+              0.125,
+              0.25
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_a0rouwi97t",
+                "type": "heading",
+                "props": {
+                  "text": "The problem",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_94m6dy6lbp",
+                "type": "text",
+                "props": {
+                  "text": "[What problem were you trying to solve? Why was it hard or interesting? What existed before?]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_ndlsunz5xx",
+            "slug": "approach",
+            "title": "Approach",
+            "navLabel": "Approach",
+            "range": [
+              0.25,
+              0.375
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_v0840jsber",
+                "type": "heading",
+                "props": {
+                  "text": "Approach",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_ld7i0v4ot4",
+                "type": "text",
+                "props": {
+                  "text": "[How did you attack it? What did you try first, what failed, what did you change?]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_kfsnc2l46b",
+            "slug": "system",
+            "title": "How it works",
+            "navLabel": "How it works",
+            "range": [
+              0.375,
+              0.5
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_43ee7wm268",
+                "type": "heading",
+                "props": {
+                  "text": "How it works",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_j7o0aaz71z",
+                "type": "text",
+                "props": {
+                  "text": "[How does it work? Architecture, key algorithms, hardware, data. Be specific.]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_3y51isvlmg",
+            "slug": "results",
+            "title": "Results",
+            "navLabel": "Results",
+            "range": [
+              0.5,
+              0.625
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_7rityogbgj",
+                "type": "heading",
+                "props": {
+                  "text": "Results",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_7vay8uknjx",
+                "type": "text",
+                "props": {
+                  "text": "[What happened? Numbers, comparisons, demos, users, outcomes.]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_a141ke8ohv",
+            "slug": "learned",
+            "title": "What I learned",
+            "navLabel": "What I learned",
+            "range": [
+              0.625,
+              0.75
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_kp47vcb4f5",
+                "type": "heading",
+                "props": {
+                  "text": "What I learned",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_0y6b11yg7c",
+                "type": "text",
+                "props": {
+                  "text": "[What did this teach you, and how did it lead to the next project?]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_ybsz9oqcah",
+            "slug": "evidence",
+            "title": "Source & evidence",
+            "navLabel": "Source & evidence",
+            "range": [
+              0.75,
+              0.875
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_96jzl363ee",
+                "type": "heading",
+                "props": {
+                  "text": "Source & evidence",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_fdvty3khap",
+                "type": "links",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Source code",
+                      "url": "https://github.com/[your-handle]/[repo]",
+                      "note": "GitHub"
+                    },
+                    {
+                      "label": "Write-up",
+                      "url": "[link]",
+                      "note": "PDF"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_woa68umj99",
+            "slug": "continue",
+            "title": "Continue",
+            "navLabel": "Continue",
+            "range": [
+              0.875,
+              1
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_5koqn4xbjh",
+                "type": "divider",
+                "props": {}
+              },
+              {
+                "id": "blk_esmcrkgjuf",
+                "type": "button",
+                "props": {
+                  "label": "Next: [Project Two]",
+                  "actionType": "page",
+                  "actionTarget": "p-project-two",
+                  "style": "primary"
+                }
+              },
+              {
+                "id": "blk_po99aies5d",
+                "type": "button",
+                "props": {
+                  "label": "Back to the trajectory",
+                  "actionType": "url",
+                  "actionTarget": "../#project-one",
+                  "style": "ghost"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          }
+        ],
+        "overlay": [],
+        "theme": {},
+        "summary": "[One sentence: what it is and why it matters.]",
+        "tags": [
+          "[field]",
+          "[technique]"
+        ],
+        "gate": "none",
+        "gateEnter": "Enter with sound",
+        "gateMuted": "Continue in silence",
+        "scrollSnap": false
+      },
+      {
+        "id": "p-project-two",
+        "slug": "project-two",
+        "title": "[Project Two]",
+        "description": "[Project Two] — [One sentence: what it is and why it matters.]",
+        "kind": "project",
+        "sceneId": "scene-project-two",
+        "mode": "document",
+        "clipId": "clip-project-two",
+        "scrollLength": 6,
+        "introClipId": null,
+        "sections": [
+          {
+            "id": "sec_1mg7f31m22",
+            "slug": "overview",
+            "title": "Overview",
+            "navLabel": "Overview",
+            "range": [
+              0,
+              0.125
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_4eii6ndnkm",
+                "type": "heading",
+                "props": {
+                  "text": "[Project Two]",
+                  "eyebrow": "02 · [2025] · [Lead · team of 3]",
+                  "level": "1",
+                  "size": "xl"
+                }
+              },
+              {
+                "id": "blk_2ytci2oqrr",
+                "type": "text",
+                "props": {
+                  "text": "[One sentence: what it is and why it matters.]",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_m8u6mk7ub9",
+                "type": "stats",
+                "props": {
+                  "items": [
+                    {
+                      "value": "[92%]",
+                      "label": "[accuracy]"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_0d8mh5qm00",
+            "slug": "problem",
+            "title": "The problem",
+            "navLabel": "The problem",
+            "range": [
+              0.125,
+              0.25
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_szkyetmupu",
+                "type": "heading",
+                "props": {
+                  "text": "The problem",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_c822peii9u",
+                "type": "text",
+                "props": {
+                  "text": "[Problem]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_2p54dx29oy",
+            "slug": "approach",
+            "title": "Approach",
+            "navLabel": "Approach",
+            "range": [
+              0.25,
+              0.375
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_viysgmseym",
+                "type": "heading",
+                "props": {
+                  "text": "Approach",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_ji8hudxtgp",
+                "type": "text",
+                "props": {
+                  "text": "[Approach]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_yupgx700km",
+            "slug": "system",
+            "title": "How it works",
+            "navLabel": "How it works",
+            "range": [
+              0.375,
+              0.5
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_qvasg09gc1",
+                "type": "heading",
+                "props": {
+                  "text": "How it works",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_fbsm168qu5",
+                "type": "text",
+                "props": {
+                  "text": "[System]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_h937emzrk3",
+            "slug": "results",
+            "title": "Results",
+            "navLabel": "Results",
+            "range": [
+              0.5,
+              0.625
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_zf7g0uyhi8",
+                "type": "heading",
+                "props": {
+                  "text": "Results",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_ksupgpdc0x",
+                "type": "text",
+                "props": {
+                  "text": "[Results]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_i38wl7uovs",
+            "slug": "learned",
+            "title": "What I learned",
+            "navLabel": "What I learned",
+            "range": [
+              0.625,
+              0.75
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_31fgrf81eh",
+                "type": "heading",
+                "props": {
+                  "text": "What I learned",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_gtrp8wno4y",
+                "type": "text",
+                "props": {
+                  "text": "[What it taught you and what it led to]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_9ouvhyvse4",
+            "slug": "evidence",
+            "title": "Source & evidence",
+            "navLabel": "Source & evidence",
+            "range": [
+              0.75,
+              0.875
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_u2ptqd37zs",
+                "type": "heading",
+                "props": {
+                  "text": "Source & evidence",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_3ywtr5kkw1",
+                "type": "links",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Source code",
+                      "url": "https://github.com/[your-handle]/[repo]",
+                      "note": "GitHub"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_416nvtvmot",
+            "slug": "continue",
+            "title": "Continue",
+            "navLabel": "Continue",
+            "range": [
+              0.875,
+              1
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_3n2sqifnpb",
+                "type": "divider",
+                "props": {}
+              },
+              {
+                "id": "blk_6j15gghrp8",
+                "type": "button",
+                "props": {
+                  "label": "Next: [Project Three]",
+                  "actionType": "page",
+                  "actionTarget": "p-project-three",
+                  "style": "primary"
+                }
+              },
+              {
+                "id": "blk_ntmuwvjsu7",
+                "type": "button",
+                "props": {
+                  "label": "Back to the trajectory",
+                  "actionType": "url",
+                  "actionTarget": "../#project-two",
+                  "style": "ghost"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          }
+        ],
+        "overlay": [],
+        "theme": {},
+        "summary": "[One sentence: what it is and why it matters.]",
+        "tags": [
+          "[field]",
+          "[technique]"
+        ],
+        "gate": "none",
+        "gateEnter": "Enter with sound",
+        "gateMuted": "Continue in silence",
+        "scrollSnap": false
+      },
+      {
+        "id": "p-project-three",
+        "slug": "project-three",
+        "title": "[Project Three]",
+        "description": "[Project Three] — [One sentence: what it is and why it matters.]",
+        "kind": "project",
+        "sceneId": "scene-project-three",
+        "mode": "document",
+        "clipId": "clip-project-three",
+        "scrollLength": 6,
+        "introClipId": null,
+        "sections": [
+          {
+            "id": "sec_lwhfyokuei",
+            "slug": "overview",
+            "title": "Overview",
+            "navLabel": "Overview",
+            "range": [
+              0,
+              0.125
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_jz1mo4tg99",
+                "type": "heading",
+                "props": {
+                  "text": "[Project Three]",
+                  "eyebrow": "03 · [2026] · [Research · advisor: …]",
+                  "level": "1",
+                  "size": "xl"
+                }
+              },
+              {
+                "id": "blk_pw4x7oxxbm",
+                "type": "text",
+                "props": {
+                  "text": "[One sentence: what it is and why it matters.]",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_amn7b8sosg",
+                "type": "stats",
+                "props": {
+                  "items": [
+                    {
+                      "value": "[1st]",
+                      "label": "[place, competition]"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_c0qa9aha6y",
+            "slug": "problem",
+            "title": "The problem",
+            "navLabel": "The problem",
+            "range": [
+              0.125,
+              0.25
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_csj5lrd1z6",
+                "type": "heading",
+                "props": {
+                  "text": "The problem",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_09btfjyrwo",
+                "type": "text",
+                "props": {
+                  "text": "[Problem]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_51l22br1zp",
+            "slug": "approach",
+            "title": "Approach",
+            "navLabel": "Approach",
+            "range": [
+              0.25,
+              0.375
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_i7i30e4id8",
+                "type": "heading",
+                "props": {
+                  "text": "Approach",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_8bljqm2ahc",
+                "type": "text",
+                "props": {
+                  "text": "[Approach]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_h6il97weof",
+            "slug": "system",
+            "title": "How it works",
+            "navLabel": "How it works",
+            "range": [
+              0.375,
+              0.5
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_k7zncj7h2b",
+                "type": "heading",
+                "props": {
+                  "text": "How it works",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_mnwqukzs4f",
+                "type": "text",
+                "props": {
+                  "text": "[System]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_3hbf315qkf",
+            "slug": "results",
+            "title": "Results",
+            "navLabel": "Results",
+            "range": [
+              0.5,
+              0.625
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_r1djh8jwx8",
+                "type": "heading",
+                "props": {
+                  "text": "Results",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_it28cxus5l",
+                "type": "text",
+                "props": {
+                  "text": "[Results]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_f1fxajs2zp",
+            "slug": "learned",
+            "title": "What I learned",
+            "navLabel": "What I learned",
+            "range": [
+              0.625,
+              0.75
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_37bdk6dst5",
+                "type": "heading",
+                "props": {
+                  "text": "What I learned",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_ut6amp8sbb",
+                "type": "text",
+                "props": {
+                  "text": "[What it taught you and where you want to take it next]",
+                  "size": "m"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_c4b6bm6oww",
+            "slug": "evidence",
+            "title": "Source & evidence",
+            "navLabel": "Source & evidence",
+            "range": [
+              0.75,
+              0.875
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_meizbo2p7y",
+                "type": "heading",
+                "props": {
+                  "text": "Source & evidence",
+                  "eyebrow": "",
+                  "level": "2",
+                  "size": "l"
+                }
+              },
+              {
+                "id": "blk_z8qxonau30",
+                "type": "links",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Paper draft",
+                      "url": "[link]",
+                      "note": "PDF"
+                    }
+                  ]
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          },
+          {
+            "id": "sec_cvykzjnlbf",
+            "slug": "continue",
+            "title": "Continue",
+            "navLabel": "Continue",
+            "range": [
+              0.875,
+              1
+            ],
+            "layout": "left",
+            "panel": "none",
+            "blocks": [
+              {
+                "id": "blk_0fs6ux2nlv",
+                "type": "divider",
+                "props": {}
+              },
+              {
+                "id": "blk_3qeoc29r70",
+                "type": "button",
+                "props": {
+                  "label": "Next: [Project One]",
+                  "actionType": "page",
+                  "actionTarget": "p-project-one",
+                  "style": "primary"
+                }
+              },
+              {
+                "id": "blk_gt88k08siy",
+                "type": "button",
+                "props": {
+                  "label": "Back to the trajectory",
+                  "actionType": "url",
+                  "actionTarget": "../#project-three",
+                  "style": "ghost"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          }
+        ],
+        "overlay": [],
+        "theme": {},
+        "summary": "[One sentence: what it is and why it matters.]",
+        "tags": [
+          "[field]",
+          "[technique]"
+        ],
+        "gate": "none",
+        "gateEnter": "Enter with sound",
+        "gateMuted": "Continue in silence",
+        "scrollSnap": false
+      },
+      {
+        "id": "explore",
+        "slug": "explore",
+        "title": "Explore the trajectory",
+        "description": "An explorable view of [Your Name]'s projects.",
+        "kind": "main",
+        "sceneId": "trajectory",
+        "mode": "explore",
+        "clipId": null,
+        "scrollLength": 6,
+        "introClipId": null,
+        "sections": [
+          {
+            "id": "s-explore",
+            "slug": "about-this-view",
+            "title": "About this view",
+            "navLabel": "About this view",
+            "range": [
+              0,
+              1
+            ],
+            "layout": "left",
+            "panel": "glass",
+            "blocks": [
+              {
+                "id": "blk_39d719o3pe",
+                "type": "heading",
+                "props": {
+                  "text": "The trajectory, freely",
+                  "eyebrow": "Explore",
+                  "level": "1",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_91hyz017cw",
+                "type": "text",
+                "props": {
+                  "text": "Drag (or use the arrow keys) to orbit, scroll or pinch to zoom. Each glowing object is a project; select its label to open it.",
+                  "size": "m"
+                }
+              },
+              {
+                "id": "blk_dber7hvqvy",
+                "type": "projectIndex",
+                "props": {
+                  "pageIds": [
+                    "p-project-one",
+                    "p-project-two",
+                    "p-project-three"
+                  ],
+                  "style": "list"
+                }
+              }
+            ],
+            "cameraId": null,
+            "reveal": "rise",
+            "backdrop": "none",
+            "backdropColor": "#d6d6d6",
+            "textTheme": "auto",
+            "textAnimation": "none"
+          }
+        ],
+        "overlay": [
+          {
+            "id": "ui_f0rcuhvnxm",
+            "name": "Explore hint",
+            "parentId": null,
+            "type": "instance",
+            "rect": {
+              "anchorMin": [
+                0.5,
+                1
+              ],
+              "anchorMax": [
+                0.5,
+                1
+              ],
+              "pivot": [
+                0.5,
+                1
+              ],
+              "offset": [
+                0,
+                -40
+              ],
+              "size": [
+                300,
+                44
+              ]
+            },
+            "mobileRect": null,
+            "hideOnMobile": false,
+            "props": {
+              "componentId": "uic-hint",
+              "params": {
+                "text": "Drag to look around"
+              }
+            },
+            "visibleRange": [
+              0,
+              1
+            ],
+            "action": {
+              "type": "none",
+              "target": ""
+            }
+          },
+          {
+            "id": "ui_i1kdbbua5c",
+            "name": "About",
+            "parentId": null,
+            "type": "button",
+            "rect": {
+              "anchorMin": [
+                0,
+                1
+              ],
+              "anchorMax": [
+                0,
+                1
+              ],
+              "pivot": [
+                0,
+                1
+              ],
+              "offset": [
+                40,
+                -40
+              ],
+              "size": [
+                170,
+                40
+              ]
+            },
+            "mobileRect": null,
+            "hideOnMobile": false,
+            "props": {
+              "label": "About this view",
+              "variant": "ghost",
+              "fontSize": 13
+            },
+            "visibleRange": [
+              0,
+              1
+            ],
+            "action": {
+              "type": "section",
+              "target": "s-explore"
+            }
+          }
+        ],
+        "theme": {},
+        "summary": "Free camera: drag to look around, select a station to open its project.",
+        "tags": [],
+        "gate": "none",
+        "gateEnter": "Enter with sound",
+        "gateMuted": "Continue in silence",
+        "scrollSnap": false
+      }
+    ],
+    "uiComponents": [
+      {
+        "id": "uic-hint",
+        "name": "Hint",
+        "params": [
+          {
+            "key": "text",
+            "default": "Scroll"
+          }
+        ],
+        "size": [
+          260,
+          44
+        ],
+        "elements": [
+          {
+            "id": "ui_v0dzeay0ul",
+            "name": "Label",
+            "parentId": null,
+            "type": "text",
+            "rect": {
+              "anchorMin": [
+                0,
+                0
+              ],
+              "anchorMax": [
+                1,
+                0
+              ],
+              "pivot": [
+                0.5,
+                0
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "size": [
+                0,
+                18
+              ]
+            },
+            "mobileRect": null,
+            "hideOnMobile": false,
+            "props": {
+              "text": "{{text}}",
+              "fontSize": 11,
+              "font": "mono",
+              "weight": "400",
+              "color": "#9c9b95",
+              "opacity": 1,
+              "align": "center",
+              "uppercase": true,
+              "letterSpacing": 0.2,
+              "lineHeight": 1.3
+            },
+            "visibleRange": [
+              0,
+              1
+            ],
+            "action": {
+              "type": "none",
+              "target": ""
+            }
+          },
+          {
+            "id": "ui_39mzjcqiql",
+            "name": "Line",
+            "parentId": null,
+            "type": "panel",
+            "rect": {
+              "anchorMin": [
+                0.5,
+                0
+              ],
+              "anchorMax": [
+                0.5,
+                0
+              ],
+              "pivot": [
+                0.5,
+                0
+              ],
+              "offset": [
+                0,
+                24
+              ],
+              "size": [
+                1,
+                20
+              ]
+            },
+            "mobileRect": null,
+            "hideOnMobile": false,
+            "props": {
+              "color": "#ffb35c",
+              "opacity": 0.8,
+              "radius": 0,
+              "blur": 0,
+              "borderColor": "#ffffff",
+              "borderOpacity": 0
+            },
+            "visibleRange": [
+              0,
+              1
+            ],
+            "action": {
+              "type": "none",
+              "target": ""
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "export": {
+    "outDir": "build",
+    "siteUrl": "",
+    "minify": true,
+    "poster": true,
+    "maxDpr": 2,
+    "mobileDpr": 1.5,
+    "shadowsOnMobile": false,
+    "postOnMobile": true,
+    "budgetTriangles": 500000,
+    "budgetDownloadMB": 8,
+    "budgetTextureSize": 2048,
+    "budgetLights": 6
+  }
+}

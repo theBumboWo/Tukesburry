@@ -1,0 +1,110 @@
+{
+  "_readme": "Everything in [square brackets] is a placeholder. Replace it with your real content, then run: node portfolio/build-portfolio.mjs --fresh. Add or remove projects freely; each one gets a station on the trajectory and its own page. 'artifact' is the abstract object standing in for the project until you supply a GLB via 'model' (path relative to this folder). 'images' are image files (paths relative to this folder) shown in the evidence gallery.",
+  "person": {
+    "name": "[Your Name]",
+    "tagline": "[One sentence: the kind of problem you keep returning to.]",
+    "intro": "[Two or three sentences in your own voice. Who you are, what you build, and the question that connects it. Keep it concrete: name a system you built, not an adjective.]",
+    "location": "[City, Country]",
+    "email": "[you@example.com]",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/[your-handle]", "note": "source code" },
+      { "label": "CV (PDF)", "url": "[link to CV]", "note": "one page" }
+    ]
+  },
+  "site": {
+    "title": "[Your Name]",
+    "description": "[Your Name] — independent engineering and research work: [area 1], [area 2], [area 3].",
+    "siteUrl": ""
+  },
+  "interests": {
+    "heading": "The questions behind the work",
+    "text": "[A short paragraph on what you are curious about and why. Connect it to something you actually did.]",
+    "questions": [
+      "[Question 1 — e.g. How can … be made …?]",
+      "[Question 2]",
+      "[Question 3]"
+    ]
+  },
+  "projects": [
+    {
+      "slug": "project-one",
+      "title": "[Project One]",
+      "short": "[One]",
+      "year": "[2024]",
+      "role": "[Solo · 6 months]",
+      "tags": ["[field]", "[technique]"],
+      "summary": "[One sentence: what it is and why it matters.]",
+      "problem": "[What problem were you trying to solve? Why was it hard or interesting? What existed before?]",
+      "approach": "[How did you attack it? What did you try first, what failed, what did you change?]",
+      "system": "[How does it work? Architecture, key algorithms, hardware, data. Be specific.]",
+      "results": "[What happened? Numbers, comparisons, demos, users, outcomes.]",
+      "learned": "[What did this teach you, and how did it lead to the next project?]",
+      "stats": [{ "value": "[3×]", "label": "[faster than baseline]" }, { "value": "[12k]", "label": "[lines of code]" }],
+      "links": [{ "label": "Source code", "url": "https://github.com/[your-handle]/[repo]", "note": "GitHub" }, { "label": "Write-up", "url": "[link]", "note": "PDF" }],
+      "artifact": "icosahedron",
+      "accent": "#ffb35c",
+      "images": [],
+      "model": null
+    },
+    {
+      "slug": "project-two",
+      "title": "[Project Two]",
+      "short": "[Two]",
+      "year": "[2025]",
+      "role": "[Lead · team of 3]",
+      "tags": ["[field]", "[technique]"],
+      "summary": "[One sentence: what it is and why it matters.]",
+      "problem": "[Problem]",
+      "approach": "[Approach]",
+      "system": "[System]",
+      "results": "[Results]",
+      "learned": "[What it taught you and what it led to]",
+      "stats": [{ "value": "[92%]", "label": "[accuracy]" }],
+      "links": [{ "label": "Source code", "url": "https://github.com/[your-handle]/[repo]", "note": "GitHub" }],
+      "artifact": "torusKnot",
+      "accent": "#7ab8ff",
+      "images": [],
+      "model": null
+    },
+    {
+      "slug": "project-three",
+      "title": "[Project Three]",
+      "short": "[Three]",
+      "year": "[2026]",
+      "role": "[Research · advisor: …]",
+      "tags": ["[field]", "[technique]"],
+      "summary": "[One sentence: what it is and why it matters.]",
+      "problem": "[Problem]",
+      "approach": "[Approach]",
+      "system": "[System]",
+      "results": "[Results]",
+      "learned": "[What it taught you and where you want to take it next]",
+      "stats": [{ "value": "[1st]", "label": "[place, competition]" }],
+      "links": [{ "label": "Paper draft", "url": "[link]", "note": "PDF" }],
+      "artifact": "octahedron",
+      "accent": "#9cf2c8",
+      "images": [],
+      "model": null
+    }
+  ],
+  "process": {
+    "heading": "How the work connects",
+    "text": "[How one project led to the next. What you carried forward each time: a tool, a question, a failure. This is the trajectory the line above draws.]",
+    "steps": ["[Notice a problem]", "[Build the smallest thing that tests it]", "[Measure, break, rebuild]", "[Write it down and share it]"]
+  },
+  "next": {
+    "heading": "Where the line goes next",
+    "text": "[What you want to work on at MIT and why: specific labs, courses, or questions, and how your work so far prepares you for them.]"
+  },
+  "timeline": [
+    { "date": "[2023]", "title": "[First experiment]", "text": "[One line]" },
+    { "date": "[2024]", "title": "[Project One]", "text": "[One line]" },
+    { "date": "[2025]", "title": "[Project Two]", "text": "[One line]" },
+    { "date": "[2026]", "title": "[Project Three]", "text": "[One line]" }
+  ],
+  "evidence": [
+    { "label": "[Competition result / certificate]", "url": "[link]", "note": "[2025]" },
+    { "label": "[Recommendation or mentor page]", "url": "[link]", "note": "" },
+    { "label": "[Code repository index]", "url": "https://github.com/[your-handle]", "note": "GitHub" }
+  ]
+}
