@@ -12,11 +12,15 @@ import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js
 import { lerpValue, sampleClip } from '../core/animation';
 import { worldMatrix } from '../core/math';
 import { terrainHeight } from '../core/noise';
+import { expandPrefabs } from '../core/prefabs';
 import { heightFogTransmittance, type VolumeUniform } from './atmosphere';
-import { type Built, buildForest, buildLensFlare, buildSmoke, buildStars, buildTerrain, buildWeather, lightningAt, type PlaceOn, SHADOW_ONLY_LAYER, terrainParams } from './nature';
+import { type Built, buildForest, buildLensFlare, buildSmoke, buildStars, buildTerrain, buildWeather, lightningAt, type PlaceOn, plantPrototype, SHADOW_ONLY_LAYER, terrainParams } from './nature';
+import { DEFAULT_THRESHOLDS, InstanceSet, type Prototype, lodFor, lodSlot, matricesFromRows, prototypeFromObject } from './instances';
+import { TerrainView } from './terrain';
+import { type Heightmap, type InstanceList, INSTANCE_STRIDE, type Splatmap, appendInstances, decodeHeightmap, decodeInstances, decodeSplatmap, emptyInstances, instanceRow, seeded } from '../core/terrain';
 import { FONT_STACKS } from '../core/registry';
 import type { AnimationClip, Asset, KeyValue, Material as MatDef, Project, Scene, SceneObject, Vec3 } from '../core/types';
-import { type AssetUrl, loadGLTF, loadText, loadTexture, rng } from './loaders';
+import { type AssetUrl, loadBinary, loadGLTF, loadText, loadTexture, rng } from './loaders';
 
 export type Quality = 'high' | 'medium' | 'low';
 
@@ -67,6 +71,8 @@ interface Live {
   materialProps?: Record<string, unknown>;
   camera?: THREE.PerspectiveCamera | THREE.OrthographicCamera;
   mixer?: THREE.AnimationMixer;
+  /** Drives the model animation for an ambient time (speed, offset, loop mode or timeline). */
+  animate?: (time: number) => void;
 }
 
 function softDiscTexture(): THREE.Texture {
@@ -155,6 +161,37 @@ export class SceneRuntime {
     this.disposables.push({ dispose: b.dispose });
   }
 
+  /**
+   * LOD group for one model: every slot (a mesh and its LOD1..n versions) shows the level that fits
+   * the model's on-screen size; below cullSize the whole model is hidden.
+   */
+  private attachModelLod(l: Live, holder: THREE.Object3D, root: THREE.Object3D, slots: THREE.Object3D[][], props: Record<string, unknown>) {
+    const levels = Math.max(1, ...slots.map((s) => s.length));
+    if (levels === 1 && !((props.cullSize as number) > 0)) return;
+    holder.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(root, true).applyMatrix4(holder.matrixWorld.clone().invert());
+    const sphere = box.isEmpty() ? new THREE.Sphere(new THREE.Vector3(), 1) : box.getBoundingSphere(new THREE.Sphere());
+    const thresholds = DEFAULT_THRESHOLDS.slice(0, levels - 1);
+    const c = new THREE.Vector3();
+    const camPos = new THREE.Vector3();
+    let shown = -2;
+    this.cullers.push((camera) => {
+      const pp = l.props.get('model') ?? props;
+      holder.updateWorldMatrix(true, false);
+      c.copy(sphere.center).applyMatrix4(holder.matrixWorld);
+      const r = sphere.radius * holder.matrixWorld.getMaxScaleOnAxis();
+      const d = Math.max(1e-3, c.distanceTo(camPos.setFromMatrixPosition(camera.matrixWorld)));
+      const persp = (camera as THREE.PerspectiveCamera).isPerspectiveCamera;
+      const size = persp ? (2 * r) / (d * 2 * Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov) / 2)) : 1;
+      const lv = lodFor(size, thresholds, pp.lodBias as number, pp.cullSize as number);
+      if (lv === shown) return;
+      shown = lv;
+      holder.visible = lv >= 0;
+      if (lv < 0) return;
+      for (const s of slots) s.forEach((m, i) => (m.visible = i === Math.min(lv, s.length - 1)));
+    });
+  }
+
   /** Height sampler that places an object's children on another object's Terrain surface. */
   private placementFor(l: Live, terrainId: string | null): PlaceOn | null {
     const t = terrainId ? this.sceneDef.objects.find((o) => o.id === terrainId) : null;
@@ -165,13 +202,96 @@ export class SceneRuntime {
     const mtInv = mt.clone().invert();
     const mfInv = mf.clone().invert();
     const tp = terrainParams(tc.props);
+    const view = () => this.terrains.get(t.id);
+    const local = new THREE.Vector3();
     return {
       heightAt: (x, z) => {
-        const lp = new THREE.Vector3(x, 0, z).applyMatrix4(mf).applyMatrix4(mtInv);
-        const h = terrainHeight(tp, lp.x, lp.z);
-        return new THREE.Vector3(lp.x, h, lp.z).applyMatrix4(mt).applyMatrix4(mfInv).y;
+        const lp = local.set(x, 0, z).applyMatrix4(mf).applyMatrix4(mtInv);
+        // sculpted terrains sample their heightmap; procedural ones the noise function
+        const v = view();
+        const h = v ? v.heightAt(lp.x, lp.z) : terrainHeight(tp, lp.x, lp.z);
+        return lp.set(lp.x, h, lp.z).applyMatrix4(mt).applyMatrix4(mfInv).y;
       },
     };
+  }
+
+  /** Built terrains by object id (sculpted heightmap, splat layers, trees and details). */
+  readonly terrains = new Map<string, TerrainView>();
+  /** Resolves once a terrain's data assets have loaded and it is built. */
+  private terrainReady = new Map<string, Promise<void>>();
+  /** Builds that depend on a terrain's surface and run after it is ready. */
+  private afterBuild: (() => void)[] = [];
+  private plantUniforms: { uTime: { value: number } }[] = [];
+  private protoCache = new Map<string, Promise<Prototype | null>>();
+
+  private dataUrl(id: unknown): string | null {
+    const a = this.assetById(id);
+    return a ? this.opts.assetUrl(a) : null;
+  }
+
+  /** Prototype for instancing: a procedural plant, an imported model (with its LODs) or a prefab. */
+  prototypeFor(def: Record<string, unknown>, castShadow: boolean, wind = 0.4): Promise<Prototype | null> {
+    const key = `${JSON.stringify(def)}|${castShadow}|${wind}`;
+    let p = this.protoCache.get(key);
+    if (p) return p;
+    p = (async (): Promise<Prototype | null> => {
+      if (def.type === 'plant') {
+        const pp = plantPrototype(String(def.plant ?? 'pine'), String(def.detail ?? 'medium'), new THREE.Color(String(def.color ?? '#2a2f2b')), new THREE.Color(String(def.trunkColor ?? '#2b231d')), Number(def.seed ?? 3), wind, (this.env.wind as Vec3) ?? [1, 0, 0], this.lambertOk(), this.opts.quality, castShadow);
+        this.plantUniforms.push(pp.uniforms);
+        this.disposables.push(pp);
+        return pp.proto;
+      }
+      if (def.type === 'model') {
+        const asset = this.assetById(def.assetId);
+        if (!asset) return null;
+        const gltf = await loadGLTF(this.opts.assetUrl(asset));
+        return prototypeFromObject(gltf.scene, castShadow);
+      }
+      if (def.type === 'prefab') {
+        const root = await this.buildPrefabObject(String(def.prefabId ?? ''), 0);
+        return root ? prototypeFromObject(root, castShadow) : null;
+      }
+      return null;
+    })().catch((e) => {
+      this.errors.push(`prototype ${JSON.stringify(def)}: ${(e as Error).message}`);
+      return null;
+    });
+    this.protoCache.set(key, p);
+    return p;
+  }
+
+  /** Static geometry of a prefab (meshes, models, nested prefabs) for instancing. */
+  private async buildPrefabObject(prefabId: string, depth: number): Promise<THREE.Object3D | null> {
+    const prefab = this.project.prefabs?.find((x) => x.id === prefabId);
+    if (!prefab || depth > 8) return null;
+    const nodes = new Map<string, THREE.Object3D>();
+    const root = new THREE.Group();
+    for (const o of prefab.objects) {
+      const n = new THREE.Group();
+      n.position.set(...o.transform.position);
+      n.rotation.set(o.transform.rotation[0] * D2R, o.transform.rotation[1] * D2R, o.transform.rotation[2] * D2R);
+      n.scale.set(...o.transform.scale);
+      if (o === prefab.objects[0]) n.matrix.identity();
+      nodes.set(o.id, n);
+    }
+    for (const o of prefab.objects) {
+      const n = nodes.get(o.id)!;
+      (o.parentId ? nodes.get(o.parentId) ?? root : root).add(n);
+      if (!o.enabled || !o.visible) continue;
+      for (const c of o.components) {
+        if (!c.enabled) continue;
+        if (c.type === 'mesh') n.add(new THREE.Mesh(this.geometry(c.props), this.material(c.props.materialId)));
+        if (c.type === 'model') {
+          const asset = this.assetById(c.props.assetId);
+          if (asset) n.add((await loadGLTF(this.opts.assetUrl(asset))).scene.clone());
+        }
+      }
+      if (o.prefabId) {
+        const inner = await this.buildPrefabObject(o.prefabId, depth + 1);
+        if (inner) n.add(inner);
+      }
+    }
+    return root;
   }
 
   /** True when the scene has fog volumes at all (keeps the composite shader variant stable while scrolling). */
@@ -261,7 +381,8 @@ export class SceneRuntime {
     this.project = project;
     const s = project.scenes.find((x) => x.id === (sceneId ?? project.settings.defaultSceneId)) ?? project.scenes[0];
     if (!s) throw new Error('Project has no scenes');
-    this.sceneDef = s;
+    // prefab instances are expanded into (virtual) child objects with "<instance>/<prefabObject>" ids
+    this.sceneDef = { ...s, objects: expandPrefabs(s.objects, project.prefabs ?? []) };
     this.opts = { quality: 'high', editor: false, reducedMotion: false, ...opts };
     this.env = { ...s.environment };
     this.baseEnv = { ...s.environment };
@@ -521,6 +642,137 @@ export class SceneRuntime {
       }
     }
     this.syncTransforms();
+    // world matrices are needed by placement (objects on terrains) in the deferred builds
+    this.scene.updateMatrixWorld(true);
+    const deferred = this.afterBuild;
+    this.afterBuild = [];
+    for (const f of deferred) {
+      try {
+        f();
+      } catch (e) {
+        this.errors.push((e as Error).message);
+      }
+    }
+  }
+
+  // ─────────────────────────── terrain, instancer ───────────────────────────
+
+  private buildTerrainComponent(l: Live, props: Record<string, unknown>) {
+    const holder = new THREE.Group();
+    l.node.add(holder);
+    const urls = { h: this.dataUrl(props.heightData), s: this.dataUrl(props.splatData), t: this.dataUrl(props.treeData), d: this.dataUrl(props.detailData) };
+    const treeDefs = (props.trees as Record<string, unknown>[]) ?? [];
+    const detailDefs = (props.details as Record<string, unknown>[]) ?? [];
+    const shadows = this.shadowsAllowed();
+    const make = (h: Heightmap | null, s: Splatmap | null, tl: InstanceList | null, dl: InstanceList | null, tp: (Prototype | null)[], dp: (Prototype | null)[]) => {
+      const view = new TerrainView({
+        props,
+        quality: this.opts.quality,
+        material: props.materialId ? this.material(props.materialId) : null,
+        lambert: this.lambertOk(),
+        heightmap: h,
+        splatmap: s,
+        layerTexture: (id) => {
+          const a = this.assetById(id);
+          return a ? loadTexture(this.opts.assetUrl(a), true, false).catch(() => null) : Promise.resolve(null);
+        },
+        trees: { protos: tp, list: tl },
+        details: { protos: dp, list: dl },
+        shadows,
+      });
+      view.object.traverse((o) => {
+        o.userData.tkId = l.def.id;
+        if ((o as THREE.Mesh).isMesh && o.userData.terrainChunk) l.meshes.push(o as THREE.Mesh);
+      });
+      holder.add(view.object);
+      this.terrains.set(l.def.id, view);
+      this.cullers.push((cam, frustum, ctx) => {
+        view.cull(cam, frustum, ctx);
+        // chunks created lazily by LOD changes are pickable too
+        view.object.children.forEach((o) => (o.userData.tkId = l.def.id));
+      });
+      this.disposables.push(view);
+      this.invalidateShadows();
+      return view;
+    };
+    if (!urls.h && !urls.s && !urls.t && !urls.d && !treeDefs.length && !detailDefs.length) {
+      make(null, null, null, null, [], []);
+      return;
+    }
+    const bin = (u: string | null) => (u ? loadBinary(u) : Promise.resolve(null));
+    const ready = (async () => {
+      const [hb, sb, tb, db] = await Promise.all([bin(urls.h), bin(urls.s), bin(urls.t), bin(urls.d)]);
+      const tp = await Promise.all(treeDefs.map((d) => this.prototypeFor(d, true, props.treeWind as number)));
+      const dp = await Promise.all(detailDefs.map((d) => this.prototypeFor(d, false, props.treeWind as number)));
+      make(hb ? decodeHeightmap(hb) : null, sb ? decodeSplatmap(sb) : null, tb ? decodeInstances(tb) : null, db ? decodeInstances(db) : null, tp, dp);
+    })();
+    this.terrainReady.set(l.def.id, ready);
+    this.track(ready);
+  }
+
+  /** GPU instancer: painted instances (data asset) or a procedural volume scatter. */
+  private buildInstancer(l: Live, props: Record<string, unknown>) {
+    const defs = ((props.prototypes as Record<string, unknown>[]) ?? []).slice(0, 64);
+    if (!defs.length) return;
+    const terrainId = props.mode === 'volume' ? (props.terrainObjectId as string | null) : null;
+    const wait = terrainId ? this.terrainReady.get(terrainId) : undefined;
+    const url = props.mode === 'painted' ? this.dataUrl(props.data) : null;
+    const shadows = this.shadowsAllowed() && !!props.castShadow;
+    this.track(
+      (async () => {
+        if (wait) await wait;
+        const protos = await Promise.all(defs.map((d) => this.prototypeFor(d, shadows, props.wind as number)));
+        let rows: InstanceList;
+        if (props.mode === 'painted') rows = url ? decodeInstances(await loadBinary(url)) : emptyInstances();
+        else rows = this.volumeRows(l, props, defs.length, terrainId);
+        const usable = protos.map((p) => p ?? { parts: [], center: new THREE.Vector3(), radius: 1, thresholds: [] });
+        const { mats, proto } = matricesFromRows(rows.data, rows.count, INSTANCE_STRIDE, usable.length);
+        const set = new InstanceSet(usable, { castShadow: shadows, receiveShadow: !!props.receiveShadow && this.shadowsAllowed(), lodBias: props.lodBias as number, cullSize: props.cullSize as number });
+        set.setInstances(mats, proto, new Float32Array(proto.length * 3).fill(1));
+        set.object.traverse((o) => (o.userData.tkId = l.def.id));
+        l.node.add(set.object);
+        this.instanceSets.set(l.def.id, set);
+        this.cullers.push((c, f, ctx) => set.cull(c, f, ctx));
+        this.disposables.push(set);
+        this.invalidateShadows();
+      })(),
+    );
+  }
+
+  /** Instance sets by instancer object id (diagnostics, editor brush preview). */
+  readonly instanceSets = new Map<string, InstanceSet>();
+
+  /** Deterministic volume scatter (optionally dropped onto a terrain, with a slope limit). */
+  private volumeRows(l: Live, props: Record<string, unknown>, protoCount: number, terrainId: string | null): InstanceList {
+    const size = props.volumeSize as Vec3;
+    const count = Math.floor((props.count as number) * (this.opts.quality === 'low' ? 0.5 : this.opts.quality === 'medium' ? 0.75 : 1));
+    const rand = seeded(props.seed as number);
+    const place = terrainId ? this.placementFor(l, terrainId) : null;
+    const maxSlope = Math.cos(((props.maxSlope as number) * Math.PI) / 180);
+    const rows: number[][] = [];
+    const sMin = props.scaleMin as number;
+    const sMax = props.scaleMax as number;
+    for (let i = 0; i < count * 3 && rows.length < count; i++) {
+      const x = (rand() - 0.5) * size[0];
+      const y0 = (rand() - 0.5) * size[1];
+      const z = (rand() - 0.5) * size[2];
+      const yaw = rand();
+      const sc = sMin + rand() * (sMax - sMin);
+      const pi = rows.length % protoCount;
+      let y = y0;
+      let n: [number, number, number] = [0, 1, 0];
+      if (place) {
+        y = place.heightAt(x, z);
+        const e = 0.5;
+        const dx = place.heightAt(x + e, z) - place.heightAt(x - e, z);
+        const dz = place.heightAt(x, z + e) - place.heightAt(x, z - e);
+        const nl = Math.hypot(dx, 2 * e, dz);
+        n = [-dx / nl, (2 * e) / nl, -dz / nl];
+        if (n[1] < maxSlope) continue;
+      }
+      rows.push(instanceRow(pi, [x, y, z], props.randomYaw ? yaw * Math.PI * 2 : 0, n, place ? (props.alignToNormal as number) : 0, sc));
+    }
+    return appendInstances(emptyInstances(), rows);
   }
 
   private shadowsAllowed() {
@@ -581,6 +833,7 @@ export class SceneRuntime {
           loadGLTF(this.opts.assetUrl(asset)).then((gltf) => {
             const root = cloneSkinned(gltf.scene);
             const override = props.materialOverrideId ? this.material(props.materialOverrideId) : null;
+            const slots = new Map<string, THREE.Object3D[]>();
             root.traverse((child) => {
               const mesh = child as THREE.Mesh;
               if (!mesh.isMesh) return;
@@ -588,16 +841,47 @@ export class SceneRuntime {
               mesh.receiveShadow = !!props.receiveShadow && this.shadowsAllowed();
               mesh.userData.tkId = l.def.id;
               if (override) mesh.material = override;
-              l.meshes.push(mesh);
+              const { level, key } = lodSlot(mesh, root);
+              const arr = slots.get(key) ?? [];
+              arr[level] = mesh;
+              slots.set(key, arr);
+              // LOD1+ meshes are shown by the LOD controller; only LOD0 is pickable/selectable
+              if (level === 0) l.meshes.push(mesh);
+              else mesh.visible = false;
             });
             holder.add(root);
+            // LOD meshes nested under another LOD-switched mesh would vanish with it: lift them to the
+            // nearest ancestor that is not switched (world transform kept)
+            const switched = new Set<THREE.Object3D>();
+            for (const a of slots.values()) if (a.filter(Boolean).length > 1) a.forEach((m) => m && switched.add(m));
+            if (switched.size) {
+              root.updateMatrixWorld(true);
+              for (const m of switched) {
+                let p = m.parent;
+                while (p && p !== root && switched.has(p)) p = p.parent;
+                if (p && p !== m.parent) p.attach(m);
+              }
+            }
             this.invalidateShadows(); // new casters: re-bake the cached shadow maps
+            this.attachModelLod(l, holder, root, [...slots.values()].map((a) => a.filter(Boolean)), props);
             const animName = String(props.animation ?? '');
             if (animName && gltf.animations.length) {
               const clip = animName === '*' ? gltf.animations[0] : gltf.animations.find((a) => a.name === animName);
               if (clip) {
-                l.mixer = new THREE.AnimationMixer(root);
-                l.mixer.clipAction(clip).play();
+                const mixer = new THREE.AnimationMixer(root);
+                const action = mixer.clipAction(clip);
+                const mode = String(props.animationMode ?? 'loop');
+                action.setLoop(mode === 'once' ? THREE.LoopOnce : mode === 'pingpong' ? THREE.LoopPingPong : THREE.LoopRepeat, Infinity);
+                action.clampWhenFinished = true;
+                action.play();
+                l.mixer = mixer;
+                const dur = Math.max(1e-3, clip.duration);
+                l.animate = (time) => {
+                  const pp = l.props.get('model') ?? props;
+                  const t = pp.animationMode === 'timeline' ? (pp.animationTime as number) : time * (pp.animationSpeed as number) + (pp.animationOffset as number);
+                  // clamp "once" at the end instead of letting the mixer wrap a large absolute time
+                  mixer.setTime(pp.animationMode === 'once' ? Math.min(t, dur - 1e-4) : Math.max(0, t));
+                };
               }
             }
           }),
@@ -800,13 +1084,24 @@ export class SceneRuntime {
         this.postVolumes.push({ live: l, props });
         break;
       case 'terrain': {
-        const b = buildTerrain(props, props.materialId ? this.material(props.materialId) : null, this.opts.quality, this.lambertOk());
-        this.attachBuilt(l, 'terrain', b);
+        this.buildTerrainComponent(l, props);
+        break;
+      }
+      case 'instancer': {
+        this.afterBuild.push(() => this.buildInstancer(l, props));
         break;
       }
       case 'forest': {
-        const b = buildForest(props, this.opts.quality, (this.env.wind as Vec3) ?? [1, 0, 0], this.placementFor(l, props.terrainObjectId as string | null), this.lambertOk());
-        this.attachBuilt(l, 'forest', b);
+        const build = () => {
+          const b = buildForest(props, this.opts.quality, (this.env.wind as Vec3) ?? [1, 0, 0], this.placementFor(l, props.terrainObjectId as string | null), this.lambertOk());
+          this.attachBuilt(l, 'forest', b);
+        };
+        // on a sculpted terrain the plants wait for its heightmap
+        this.afterBuild.push(() => {
+          const ready = this.terrainReady.get(props.terrainObjectId as string);
+          if (ready) this.track(ready.then(build));
+          else build();
+        });
         break;
       }
       case 'stars':
@@ -1317,7 +1612,8 @@ export class SceneRuntime {
         }
         if (m.floatAmplitude) l.node.position.y += (m.floatAmplitude as number) * Math.sin(ambient * (m.floatSpeed as number) * Math.PI * 2 + (m.phase as number));
       }
-      if (l.mixer && !this.opts.reducedMotion) l.mixer.setTime(time);
+      if (l.animate && !this.opts.reducedMotion) l.animate(time);
+      else if (l.mixer && !this.opts.reducedMotion) l.mixer.setTime(time);
     }
     for (const mat of this.particles) {
       if (mat.uniforms.uTime) mat.uniforms.uTime.value = ambient;
@@ -1325,6 +1621,7 @@ export class SceneRuntime {
       if (mat.uniforms.uViewport) mat.uniforms.uViewport.value = viewportHeight;
     }
     this.ambientTime = ambient;
+    for (const u of this.plantUniforms) u.uTime.value = ambient;
     for (const t of this.ticks) t(ambient);
     for (const w of this.weathers) {
       const f = lightningAt(ambient, w.props.lightning as number, w.props.seed as number);
@@ -1471,7 +1768,8 @@ export class SceneRuntime {
       if ((o as THREE.Points).isPoints) drawCalls++;
       if ((o as THREE.Light).isLight && !(o as THREE.AmbientLight).isAmbientLight && !(o as THREE.HemisphereLight).isHemisphereLight) lights++;
     });
-    return { triangles: Math.round(triangles), drawCalls, lights, shadowCasters };
+    const instancers = [...this.instanceSets].map(([id, s]) => ({ id, instances: s.instanceCount, drawn: s.drawn }));
+    return { triangles: Math.round(triangles), drawCalls, lights, shadowCasters, ...(instancers.length && { instancers }) };
   }
 
   dispose() {

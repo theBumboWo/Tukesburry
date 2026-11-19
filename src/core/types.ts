@@ -29,6 +29,15 @@ export interface SceneObject {
   enabled: boolean;
   tags: string[];
   components: Component[];
+  /** Prefab instance: the prefab's objects are built under this object (its own components are kept too). */
+  prefabId: string | null;
+}
+
+/** A reusable object hierarchy. objects[0] is the root (its transform is the prefab origin). */
+export interface Prefab {
+  id: string;
+  name: string;
+  objects: SceneObject[];
 }
 
 export interface Scene {
@@ -46,7 +55,8 @@ export interface Material {
   props: Record<string, unknown>;
 }
 
-export type AssetKind = 'model' | 'texture' | 'audio' | 'video' | 'font' | 'shader' | 'document' | 'other';
+/** "data": engine-written binary data (terrain heightmaps/splatmaps, painted instance lists); immutable per version. */
+export type AssetKind = 'model' | 'texture' | 'audio' | 'video' | 'font' | 'shader' | 'document' | 'data' | 'other';
 
 export interface Asset {
   id: string;
@@ -248,6 +258,7 @@ export interface Project {
   scenes: Scene[];
   materials: Material[];
   assets: Asset[];
+  prefabs: Prefab[];
   animations: AnimationClip[];
   site: Site;
   export: ExportSettings;

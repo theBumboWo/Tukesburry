@@ -13,9 +13,17 @@ import { slugify } from '../core/ids';
 import { createEmptyProject } from '../core/project';
 import { applyTemplate } from './templates';
 import type { Asset, AssetKind } from '../core/types';
+import { DEFAULT_MODEL_OPTIONS, type ImageEncoder, type ModelOptions, optimizeModel } from './models';
+import { DataOps } from './data';
+
+export interface ModelServices {
+  convert(url: string, ext: string, unitScale: number | 'auto'): Promise<{ glb: Buffer; animations: string[]; missing: string[]; unitScale: number; size: number[] }>;
+  encodeImage: ImageEncoder;
+}
 
 const KIND_BY_EXT: Record<string, AssetKind> = {
-  '.glb': 'model', '.gltf': 'model',
+  '.glb': 'model', '.gltf': 'model', '.fbx': 'model', '.obj': 'model', '.dae': 'model', '.stl': 'model', '.ply': 'model',
+  '.tkh': 'data', '.tks': 'data', '.tki': 'data',
   '.png': 'texture', '.jpg': 'texture', '.jpeg': 'texture', '.webp': 'texture', '.avif': 'texture', '.gif': 'texture',
   '.mp3': 'audio', '.ogg': 'audio', '.wav': 'audio', '.m4a': 'audio', '.aac': 'audio', '.flac': 'audio',
   '.mp4': 'video', '.webm': 'video', '.mov': 'video',
@@ -160,6 +168,7 @@ export class Session {
   async save() {
     const dir = this.requireDir();
     await mkdir(dir, { recursive: true });
+    await this.data.collectGarbage().catch(() => undefined);
     const file = join(dir, 'project.json');
     const tmp = `${file}.tmp`;
     await writeFile(tmp, JSON.stringify(this.engine.toJSON(), null, 2));
@@ -244,8 +253,66 @@ export class Session {
     return out;
   }
 
+  /** Model conversion/optimisation services (wired by the host: they need the Chrome render lane). */
+  models: ModelServices | null = null;
+  /** Terrain and instance data edits (sculpt, paint, place, scatter). */
+  readonly data = new DataOps(this);
+
+  /**
+   * Model import: keeps the original under assets/.source/, converts it to GLB if needed and writes
+   * the optimised GLB (LODs, compression, WebP textures) as the asset file.
+   */
+  private async prepareModel(srcRel: string, ext: string, options?: Partial<ModelOptions> & { unitScale?: number | 'auto' }): Promise<{ glb: Buffer; meta: Record<string, unknown> }> {
+    const meta: Record<string, unknown> = { source: srcRel, sourceFormat: ext.slice(1) };
+    const assetsDir = join(this.requireDir(), 'assets');
+    let glb: Buffer = await readFile(join(assetsDir, srcRel));
+    const svc = this.models;
+    if (ext !== '.glb') {
+      if (!svc) throw new ValidationError(`Converting ${ext} needs the host's renderer (Chrome/Edge); import a .glb instead`);
+      const r = await svc.convert(`/project-assets/${srcRel.split('/').map(encodeURIComponent).join('/')}`, ext, options?.unitScale ?? 'auto');
+      glb = r.glb;
+      meta.unitScale = r.unitScale;
+      meta.size = r.size;
+      if (r.missing.length) meta.missingFiles = r.missing.slice(0, 20);
+    }
+    const o: ModelOptions = { ...DEFAULT_MODEL_OPTIONS, ...(options ?? {}) };
+    try {
+      const r = await optimizeModel(new Uint8Array(glb), o, svc?.encodeImage);
+      Object.assign(meta, r.stats, { optimization: r.report, options: o });
+      glb = Buffer.from(r.glb);
+    } catch (e) {
+      Object.assign(meta, glbInfo(glb) ?? {}, { optimizationError: (e as Error).message });
+    }
+    return { glb, meta };
+  }
+
+  /** Re-runs the model pipeline from the kept source file with new options (LOD ratios, texture size...). */
+  async optimizeModelAsset(assetId: string, options: Partial<ModelOptions> & { unitScale?: number | 'auto' }): Promise<Asset> {
+    const a = this.engine.asset(assetId);
+    if (a.kind !== 'model') throw new ValidationError(`Asset ${assetId} is not a model`);
+    const src = (a.meta.source as string | undefined) ?? a.file;
+    const ext = extname(src).toLowerCase();
+    const { glb, meta } = await this.prepareModel(src, ext, { ...((a.meta.options as object) ?? {}), ...options });
+    const assetsDir = join(this.requireDir(), 'assets');
+    // new file name so caches (editor, CDN) never serve the old geometry
+    const stem = a.file.replace(/\.glb$/i, '').replace(/~\d+$/, '');
+    let rel = `${stem}~1.glb`;
+    for (let n = 2; existsSync(join(assetsDir, rel)); n++) rel = `${stem}~${n}.glb`;
+    await writeFile(join(assetsDir, rel), glb);
+    const old = a.file;
+    const updated = this.engine.transact('optimize model', () => {
+      const x = this.engine.asset(assetId);
+      x.file = rel;
+      x.bytes = glb.length;
+      x.meta = meta;
+      return structuredClone(x);
+    });
+    if (old !== src && old !== rel) await unlink(join(assetsDir, old)).catch(() => undefined);
+    return updated;
+  }
+
   /** Copies a file (local path, http(s) URL or raw bytes) into the project and registers it. */
-  async importAsset(opts: { source?: string; data?: Buffer; fileName?: string; name?: string; folder?: string; id?: string }): Promise<Asset> {
+  async importAsset(opts: { source?: string; data?: Buffer; fileName?: string; name?: string; folder?: string; id?: string; optimize?: Partial<ModelOptions> & { unitScale?: number | 'auto' } }): Promise<Asset> {
     const assetsDir = join(this.requireDir(), 'assets');
     let buf: Buffer;
     let fileName = opts.fileName;
@@ -273,13 +340,24 @@ export class Session {
     const ext = extname(fileName);
     const stem = fileName.slice(0, fileName.length - ext.length) || 'asset';
     await mkdir(join(assetsDir, folder), { recursive: true });
+    if (kind === 'model') {
+      // original kept for re-optimising; the optimised GLB is what scenes and exports use
+      const srcDir = folder ? `.source/${folder}` : '.source';
+      await mkdir(join(assetsDir, srcDir), { recursive: true });
+      let srcRel = `${srcDir}/${stem}${ext}`;
+      for (let n = 2; existsSync(join(assetsDir, srcRel)); n++) srcRel = `${srcDir}/${stem}-${n}${ext}`;
+      await writeFile(join(assetsDir, srcRel), buf);
+      const { glb, meta } = await this.prepareModel(srcRel, ext.toLowerCase(), opts.optimize);
+      let rel = folder ? `${folder}/${stem}.glb` : `${stem}.glb`;
+      for (let n = 2; existsSync(join(assetsDir, rel)); n++) rel = folder ? `${folder}/${stem}-${n}.glb` : `${stem}-${n}.glb`;
+      await writeFile(join(assetsDir, rel), glb);
+      return this.engine.registerAsset({ id: opts.id, name: opts.name ?? stem, kind, file: rel, folder, bytes: glb.length, sha1, meta });
+    }
     let rel = folder ? `${folder}/${stem}${ext}` : `${stem}${ext}`;
     for (let n = 2; existsSync(join(assetsDir, rel)); n++) rel = folder ? `${folder}/${stem}-${n}${ext}` : `${stem}-${n}${ext}`;
     await writeFile(join(assetsDir, rel), buf);
     const meta: Record<string, unknown> = {};
     if (kind === 'texture') Object.assign(meta, imageSize(buf) ?? {});
-    if (kind === 'model' && ext.toLowerCase() === '.glb') Object.assign(meta, glbInfo(buf) ?? {});
-    if (kind === 'model' && ext.toLowerCase() === '.gltf') meta.warning = 'Separate .gltf files must be self-contained (embedded buffers). Prefer .glb.';
     return this.engine.registerAsset({ id: opts.id, name: opts.name ?? stem, kind, file: rel, folder, bytes: buf.length, sha1, meta });
   }
 

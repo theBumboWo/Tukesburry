@@ -1,7 +1,7 @@
 {
   "name": "tukesburry",
   "productName": "Tukesburry",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "AI-native, MCP-first engine for authoring cinematic 3D websites.",
   "author": "Tukesburry",
@@ -27,7 +27,11 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "meshoptimizer": "^0.22.0",
     "puppeteer-core": "^25.16.0",
     "three": "^0.187.0",
     "ws": "^8.22.1",

@@ -3,7 +3,7 @@
 // Usage: node scripts/desktop-smoke.mjs [path-to-Tukesburry.exe]
 import puppeteer from 'puppeteer-core';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
@@ -67,6 +67,13 @@ try {
   await page.waitForFunction(() => document.querySelector('.tbtn.agent.on'), { timeout: 5000 }).then(() => check(true, 'toolbar shows the connected agent'), () => check(false, 'toolbar shows the connected agent'));
   const frame = await client.callTool({ name: 'render_frame', arguments: { width: 480, height: 270 } }, undefined, { timeout: 120000 });
   check(!frame.isError && frame.content.some((c) => c.type === 'image'), 'render_frame works from the packaged app (headless renderer)');
+  // model pipeline (FBX conversion + gltf-transform/meshoptimizer) inside the packaged app
+  const fbx = resolve('.tk-cache/models/samba.fbx');
+  if (existsSync(fbx)) {
+    const imp = await client.callTool({ name: 'asset_import', arguments: { source: fbx, id: 'samba' } }, undefined, { timeout: 300000 });
+    const meta = imp.isError ? null : JSON.parse(imp.content.find((c) => c.type === 'text').text).meta;
+    check(!!meta && !meta.optimizationError && meta.lodLevels >= 2 && meta.animations?.length > 0, `FBX import + optimisation in the packaged app (${imp.isError ? imp.content[0].text : `LODs ${meta.lodTriangles}, anims ${meta.animations}`})`);
+  } else console.log('SKIP  FBX import (run scripts/model-check.mjs once to download the test models)');
   await client.close();
 } catch (e) {
   fails++;

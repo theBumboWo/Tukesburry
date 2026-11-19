@@ -63,6 +63,14 @@ export const CREATE_ITEMS: CreateItem[] = [
   { group: 'Environment', label: 'Rocks', icon: 'cube', make: () => ({ name: 'Rocks', components: [{ type: 'forest', props: { kind: 'rock', count: 80, minHeight: 0.3, maxHeight: 1.5, color: '#6d6b66', wind: 0 } }] }) },
   { group: 'Environment', label: 'Grass', icon: 'spline', make: () => ({ name: 'Grass', components: [{ type: 'forest', props: { kind: 'grass', count: 6000, area: [40, 40], minHeight: 0.2, maxHeight: 0.5, color: '#4a5a3a', castShadow: false } }] }) },
   { group: 'Environment', label: 'Star Field', icon: 'sparkles', make: () => ({ name: 'Stars', components: [{ type: 'stars', props: {} }] }) },
+  { group: 'Environment', label: 'Sculptable Terrain (with layers)', icon: 'scene', make: () => ({ name: 'Terrain', components: [{ type: 'terrain', props: {
+    size: [100, 100], resolution: 128, height: 8, flattenRadius: 12,
+    layers: [{ name: 'Grass', color: '#5d7040', tiling: 4 }, { name: 'Dirt', color: '#8a7656', tiling: 3 }, { name: 'Rock', color: '#7a7670', tiling: 6 }, { name: 'Sand', color: '#c9b98f', tiling: 4 }],
+    trees: [{ type: 'plant', plant: 'pine', color: '#2a3528' }, { type: 'plant', plant: 'broadleaf', color: '#35462b' }, { type: 'plant', plant: 'dead', color: '#3a332c' }],
+    details: [{ type: 'plant', plant: 'grass', color: '#4f6635' }, { type: 'plant', plant: 'rock', color: '#7a776f' }],
+  } }] }) },
+  { group: 'Rendering', label: 'GPU Instancer', icon: 'grid', make: () => ({ name: 'GPU Instancer', components: [{ type: 'instancer', props: { prototypes: [{ type: 'plant', plant: 'rock', color: '#7d7a72' }] } }] }) },
+  { group: 'Rendering', label: 'GPU Instancer (Volume)', icon: 'grid', make: () => ({ name: 'Instancer Volume', components: [{ type: 'instancer', props: { mode: 'volume', prototypes: [{ type: 'plant', plant: 'rock', color: '#7d7a72' }], volumeSize: [20, 6, 20], count: 300 } }] }) },
   ...(['directional', 'point', 'spot', 'hemisphere', 'ambient'] as const).map((k) => ({
     group: 'Light', label: `${cap(k)} Light`, icon: 'sun' as IconName,
     make: () => ({ name: `${cap(k)} Light`, components: [{ type: 'light', props: { kind: k, castShadow: k === 'directional', intensity: k === 'point' || k === 'spot' ? 8 : 1 } }] }),
@@ -92,7 +100,7 @@ export async function createObject(item: CreateItem, parentId?: string | null) {
 }
 
 export function createMenu(parentId?: string | null): MenuItem[] {
-  const groups = ['', '3D Object', 'Environment', 'Atmosphere', 'Effects', 'Light', 'Audio', 'Interaction'];
+  const groups = ['', '3D Object', 'Rendering', 'Environment', 'Atmosphere', 'Effects', 'Light', 'Audio', 'Interaction'];
   const out: MenuItem[] = [];
   for (const g of groups) {
     const items = CREATE_ITEMS.filter((i) => i.group === g);
@@ -105,6 +113,56 @@ export function createMenu(parentId?: string | null): MenuItem[] {
   const camera = CREATE_ITEMS.find((i) => i.label === 'Camera')!;
   out.push({ label: 'Camera', icon: 'camera', action: () => createObject(camera, parentId) });
   return out;
+}
+
+// ───────────────────────────── models & prefabs ─────────────────────────────
+
+/** Places a model asset (as a Model object) or a prefab instance at the Scene view focus point. */
+export async function placeInScene(kind: 'prefab' | 'asset', id: string, at?: Vec3) {
+  const s = getState();
+  if (!s.sceneId || !s.project) return log('Open a scene first', 'warn');
+  const position = at ?? spawnPoint();
+  if (kind === 'prefab') {
+    const o = await cmd('instantiatePrefab', { prefabId: id, sceneId: s.sceneId, transform: { position } });
+    setState({ selection: [o.id], inspect: null });
+    return log(`Placed prefab ${o.name}`);
+  }
+  const a = s.project.assets.find((x) => x.id === id);
+  if (!a) return;
+  const anims = (a.meta.animations as string[] | undefined) ?? [];
+  const o = await cmd('createObject', { sceneId: s.sceneId, name: a.name, transform: { position }, components: [{ type: 'model', props: { assetId: id, animation: anims.length ? '*' : '' } }] });
+  setState({ selection: [o.id], inspect: null });
+  log(`Placed ${a.name}${anims.length ? ` (playing "${anims[0]}")` : ''}`);
+}
+
+/** Adds a model or prefab as a prototype of the selected GPU instancer (or a new one). */
+export async function addToInstancer(kind: 'prefab' | 'asset', id: string) {
+  const s = getState();
+  const scene = currentScene(s);
+  if (!scene) return log('Open a scene first', 'warn');
+  const proto = kind === 'prefab' ? { type: 'prefab', prefabId: id } : { type: 'model', assetId: id };
+  const sel = scene.objects.find((o) => s.selection.includes(o.id) && o.components.some((c) => c.type === 'instancer'));
+  if (sel) {
+    const c = sel.components.find((x) => x.type === 'instancer')!;
+    await cmd('updateComponent', { objectId: sel.id, component: 'instancer', props: { prototypes: [...(c.props.prototypes as unknown[]), proto] } });
+    return log(`Added a prototype to ${sel.name} (use the Paint tool in its Inspector)`);
+  }
+  const o = await cmd('createObject', { sceneId: scene.id, name: 'GPU Instancer', transform: { position: [0, 0, 0] }, components: [{ type: 'instancer', props: { prototypes: [proto] } }] });
+  setState({ selection: [o.id], inspect: null });
+  log('Created a GPU Instancer; paint instances with the brush in the Inspector');
+}
+
+export async function createPrefabFromSelection() {
+  const s = getState();
+  const id = s.selection[s.selection.length - 1];
+  if (!id) return log('Select an object first', 'warn');
+  const r = await cmd('createPrefab', { objectId: id });
+  log(`Created prefab "${r.prefab.name}" (${r.prefab.objects.length} objects); the object is now an instance`);
+}
+
+export async function unpackSelection() {
+  const s = getState();
+  for (const id of s.selection) await cmd('unpackPrefab', { objectId: id }).catch((e: Error) => log(e.message, 'warn'));
 }
 
 // ───────────────────────────── selection / edit ─────────────────────────────

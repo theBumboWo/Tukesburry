@@ -198,6 +198,99 @@ try {
   await page.keyboard.press('Escape');
   await wait(200);
 
+  // ───── Scene-view brushes: sculpt, paint, trees on a terrain; GPU instancer paint ─────
+  const command = (method, args) => fetch(`http://127.0.0.1:${port}/api/command`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ method, args }) }).then((r) => r.json());
+  const data = (op, body) => fetch(`http://127.0.0.1:${port}/api/data/${op}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
+  // hide the starter objects so the strokes land on the terrain
+  for (const o of (await state()).project.scenes[0].objects) if (!o.components.some((c) => ['camera', 'light'].includes(c.type))) await command('updateObject', { objectId: o.id, visible: false });
+  await command('createObject', { id: 'brush-terrain', name: 'Brush Terrain', components: [{ type: 'terrain', props: { size: [60, 60], height: 1, resolution: 96, flattenRadius: 0, layers: [{ name: 'Grass', color: '#4d6b3a' }, { name: 'Rock', color: '#8a8a82' }], trees: [{ type: 'plant', plant: 'pine' }] } }] });
+  await command('createObject', { id: 'brush-rocks', name: 'Brush Rocks', components: [{ type: 'instancer', props: { mode: 'painted', prototypes: [{ type: 'plant', plant: 'rock' }] } }] });
+  const selectRow = async (name) => {
+    const row = await page.evaluateHandle((n) => [...document.querySelectorAll('.tree .trow')].find((e) => e.querySelector('.trow-l')?.textContent.trim() === n), name);
+    await row.asElement().click();
+    await wait(200);
+    // the first real click after a closed window can be swallowed in headless Chrome: fall back to a synthetic press
+    if (await page.evaluate((n) => document.querySelector('.insp-name')?.value !== n, name)) await page.evaluate((el) => el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 })), row);
+    await page.waitForFunction((n) => document.querySelector('.insp-name')?.value === n, { timeout: 5000 }, name);
+  };
+  const view = async () => (await page.$('.view:not(.game) canvas')).boundingBox();
+  // the framed terrain covers about x 0.3-0.7, y 0.45-0.58 of the Scene view
+  const stroke = async (fy0 = 0.5, fy1 = 0.54) => {
+    const v = await view();
+    await page.mouse.move(v.x + v.width * 0.4, v.y + v.height * fy0);
+    await page.mouse.down();
+    for (let i = 1; i <= 16; i++) {
+      await page.mouse.move(v.x + v.width * (0.4 + 0.2 * (i / 16)), v.y + v.height * (fy0 + (fy1 - fy0) * (i / 16)));
+      await wait(30);
+    }
+    await page.mouse.up();
+  };
+  const tool = async (title) => {
+    await page.click(`.brushbtn[title="${title}"]`);
+    await page.waitForSelector(`.brushbtn.on[title="${title}"]`, { timeout: 3000 });
+  };
+  const until = async (fn, ms = 8000) => {
+    const t0 = Date.now();
+    for (;;) {
+      const v = await fn();
+      if (v || Date.now() - t0 > ms) return v;
+      await wait(150);
+    }
+  };
+  await wait(600);
+  await selectRow('Brush Terrain');
+  // frame the terrain so the strokes land on it
+  await page.click('.ibtn[title="Frame selected (F)"]');
+  await wait(600);
+  const before = (await data('terrainInfo', { objectId: 'brush-terrain' })).result;
+  await tool('Sculpt');
+  check(await page.$eval('.brushtools', (e) => e.textContent.includes('Brush Size')), 'terrain Inspector shows the Sculpt tool settings');
+  await stroke();
+  const sculpted = await until(async () => {
+    const i = (await data('terrainInfo', { objectId: 'brush-terrain' })).result;
+    return i.sculpted && i.maxHeight > before.maxHeight + 0.2 ? i : null;
+  });
+  check(!!sculpted, `sculpt brush stroke in the Scene view raised the terrain (max ${before.maxHeight.toFixed(2)} → ${sculpted?.maxHeight.toFixed(2)} m)`);
+  st = await state();
+  check(st.history.undo[st.history.undo.length - 1]?.startsWith('sculpt terrain'), `one stroke = one undo step (${st.history.undo[st.history.undo.length - 1]})`);
+  await shot('14-sculpt');
+
+  await tool('Paint');
+  await page.evaluate(() => [...document.querySelectorAll('.protorow')][1]?.click());
+  await stroke(0.48, 0.52);
+  const painted = await until(async () => (await state()).project.scenes[0].objects.find((o) => o.id === 'brush-terrain')?.components[0].props.splatData);
+  check(!!painted, 'paint brush wrote a splatmap (texture layer 2)');
+
+  await tool('Trees');
+  await stroke(0.5, 0.56);
+  const trees = await until(async () => {
+    const i = (await data('terrainInfo', { objectId: 'brush-terrain' })).result;
+    return i.trees > 0 ? i.trees : 0;
+  });
+  check(trees > 0, `tree brush placed ${trees} trees`);
+  await wait(500);
+  await shot('15-trees');
+
+  await selectRow('Brush Rocks');
+  await tool('Paint');
+  await stroke(0.47, 0.55);
+  const rocks = await until(async () => {
+    const i = (await data('instancesInfo', { objectId: 'brush-rocks' })).result;
+    return i.count > 0 ? i.count : 0;
+  });
+  check(rocks > 0, `GPU instancer brush painted ${rocks} instances on the surface`);
+  await page.keyboard.press('Escape');
+  await wait(300);
+  check(!(await page.$('.brushbtn.on')), 'Esc leaves the brush tool');
+  // undo the instancer stroke
+  await page.click('.tree .trow.sel');
+  await page.keyboard.down('Control');
+  await page.keyboard.press('z');
+  await page.keyboard.up('Control');
+  const undone = await until(async () => ((await data('instancesInfo', { objectId: 'brush-rocks' })).result.count === 0 ? true : null), 4000);
+  check(!!undone, 'Ctrl+Z removes the painted instances');
+  await shot('16-instancer');
+
   // Close project → save dialog → Hub
   await clickText('.mb-item', 'File');
   await page.waitForSelector('.popup .mi');
@@ -214,6 +307,7 @@ try {
 } catch (e) {
   fails++;
   console.log('FAIL ', e.message);
+  if (errors.length) console.log('      console errors:', errors.slice(0, 6).join(' | '));
   await shot('failure');
 } finally {
   await browser.close();

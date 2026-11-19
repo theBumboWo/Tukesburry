@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { SceneObject } from '../../core/types';
-import { copySelection, createMenu, deleteSelection, duplicateSelection, groupSelection, paste, setActiveCamera, setProp, viewports } from '../commands';
+import { copySelection, createMenu, createPrefabFromSelection, deleteSelection, duplicateSelection, groupSelection, paste, setActiveCamera, setProp, unpackSelection, viewports } from '../commands';
 import { Icon, objectIcon } from '../icons';
 import { batch, cmd, currentScene, setState, useStore } from '../store';
 import { DRAG_MIME, IconButton, SearchField } from '../ui/controls';
@@ -20,8 +20,10 @@ export function Hierarchy() {
       scene.objects.filter((o) => o.parentId === pid).map((o) => ({
         id: o.id,
         label: o.name,
-        icon: objectIcon(o.components.map((c) => c.type)),
+        // prefab instances show the prefab icon (Unity's blue cube)
+        icon: o.prefabId ? 'cube' : objectIcon(o.components.map((c) => c.type)),
         dim: !o.enabled,
+        accent: !!o.prefabId,
         children: build(o.id),
         right: (
           <button className={`row-eye${o.visible ? '' : ' off'}`} tabIndex={-1} title={o.visible ? 'Hide' : 'Show'} onMouseDown={(e) => e.stopPropagation()} onClick={(e) => {
@@ -53,6 +55,9 @@ export function Hierarchy() {
         { label: 'Frame Selected', shortcut: 'F', action: () => viewports.scene?.frameSelection() },
       );
       if (o.components.some((c) => c.type === 'camera')) items.push({ label: 'Set as Active Camera', icon: 'camera', disabled: scene.activeCameraId === o.id, action: setActiveCamera });
+      items.push({ separator: true });
+      if (o.prefabId) items.push({ label: 'Unpack Prefab', icon: 'cube', action: unpackSelection });
+      else items.push({ label: 'Create Prefab', icon: 'cube', action: createPrefabFromSelection });
       if (o.parentId) items.push({ label: 'Unparent', action: () => cmd('reparentObject', { objectId: o.id, parentId: null }) });
       items.push({ separator: true }, { header: 'Create Child' });
     } else items.push({ label: 'Paste', shortcut: 'Ctrl+V', action: paste }, { separator: true });

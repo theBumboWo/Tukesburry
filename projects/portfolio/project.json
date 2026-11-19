@@ -1,10 +1,10 @@
 {
   "format": "tukesburry.project",
   "version": 1,
-  "id": "prj_9yec25edp8",
+  "id": "prj_jk134sluo1",
   "name": "MIT Portfolio",
-  "createdAt": "2026-11-04T04:49:51.247Z",
-  "updatedAt": "2026-11-04T04:49:51.448Z",
+  "createdAt": "2026-11-05T08:27:01.788Z",
+  "updatedAt": "2026-11-05T08:27:02.031Z",
   "settings": {
     "defaultSceneId": "trajectory",
     "units": "meters"
@@ -40,7 +40,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_qomhepi3l0",
+              "id": "cmp_kvm3v3ft9c",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -60,7 +60,8 @@
                 "receiveShadow": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "line",
@@ -88,7 +89,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_cv0kq777bm",
+              "id": "cmp_ypij3iab5a",
               "type": "path",
               "enabled": true,
               "props": {
@@ -138,7 +139,8 @@
                 "segments": 900
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "origin",
@@ -166,7 +168,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_cjc3gsjxul",
+              "id": "cmp_cd4rzqsar7",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -187,7 +189,7 @@
               }
             },
             {
-              "id": "cmp_9ccyvezwh8",
+              "id": "cmp_dphwyimru0",
               "type": "light",
               "enabled": true,
               "props": {
@@ -210,7 +212,7 @@
               }
             },
             {
-              "id": "cmp_3qt3l6wo70",
+              "id": "cmp_racsryo53n",
               "type": "motion",
               "enabled": true,
               "props": {
@@ -225,7 +227,8 @@
                 "phase": 0
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "title3d",
@@ -253,7 +256,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_wzxdznxxst",
+              "id": "cmp_w7b4rlomiy",
               "type": "text",
               "enabled": true,
               "props": {
@@ -269,7 +272,8 @@
                 "billboard": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "moon",
@@ -297,7 +301,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_8q1u3jqd4k",
+              "id": "cmp_gazeief0pw",
               "type": "light",
               "enabled": true,
               "props": {
@@ -319,7 +323,8 @@
                 "shadowArea": 30
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "sky",
@@ -347,7 +352,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_vdr7h2n2vt",
+              "id": "cmp_gwyw4dmhy7",
               "type": "light",
               "enabled": true,
               "props": {
@@ -369,7 +374,8 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "dust",
@@ -397,7 +403,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_hubtiw6gag",
+              "id": "cmp_0y9a4bg8gs",
               "type": "particles",
               "enabled": true,
               "props": {
@@ -415,7 +421,8 @@
                 "seed": 7
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "ambience",
@@ -443,7 +450,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_bb53fj9nct",
+              "id": "cmp_3uan6y4qmm",
               "type": "audio",
               "enabled": true,
               "props": {
@@ -458,7 +465,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "st0",
@@ -484,7 +492,8 @@
           "visible": true,
           "enabled": true,
           "tags": [],
-          "components": []
+          "components": [],
+          "prefabId": null
         },
         {
           "id": "art0",
@@ -512,7 +521,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_3ywwz90w2f",
+              "id": "cmp_uhyd3th4cz",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -533,7 +542,7 @@
               }
             },
             {
-              "id": "cmp_gegwn9d0sl",
+              "id": "cmp_9olp2j3akb",
               "type": "motion",
               "enabled": true,
               "props": {
@@ -549,7 +558,7 @@
               }
             },
             {
-              "id": "cmp_6t4qn12rs9",
+              "id": "cmp_d8pz76etil",
               "type": "hotspot",
               "enabled": true,
               "props": {
@@ -569,7 +578,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "wire0",
@@ -597,7 +607,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_6wb8jcumkf",
+              "id": "cmp_zu5bbm8d02",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -617,7 +627,8 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "ring0",
@@ -645,7 +656,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_41pbal82rg",
+              "id": "cmp_1ajc6cqaw9",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -665,7 +676,8 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "glow0",
@@ -693,7 +705,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_17ewr64ts1",
+              "id": "cmp_t1zyrqowdt",
               "type": "light",
               "enabled": true,
               "props": {
@@ -715,7 +727,8 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "label0",
@@ -743,7 +756,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_vf722egq8s",
+              "id": "cmp_a5nsrdsq3e",
               "type": "text",
               "enabled": true,
               "props": {
@@ -759,7 +772,8 @@
                 "billboard": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "st1",
@@ -785,7 +799,8 @@
           "visible": true,
           "enabled": true,
           "tags": [],
-          "components": []
+          "components": [],
+          "prefabId": null
         },
         {
           "id": "art1",
@@ -813,7 +828,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_espc322zdc",
+              "id": "cmp_6www1spfq1",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -834,7 +849,7 @@
               }
             },
             {
-              "id": "cmp_bfmsib7wvg",
+              "id": "cmp_4r5fblm0tj",
               "type": "motion",
               "enabled": true,
               "props": {
@@ -850,7 +865,7 @@
               }
             },
             {
-              "id": "cmp_wtm015o7r5",
+              "id": "cmp_u2cqk32ki3",
               "type": "hotspot",
               "enabled": true,
               "props": {
@@ -870,7 +885,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "wire1",
@@ -898,7 +914,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_bwrqxum4ht",
+              "id": "cmp_7ie1nz10m7",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -918,7 +934,8 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "ring1",
@@ -946,7 +963,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_mkud2i9khn",
+              "id": "cmp_2d4k4on9ch",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -966,7 +983,8 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "glow1",
@@ -994,7 +1012,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_e157gfrlaj",
+              "id": "cmp_cz0k91u9xm",
               "type": "light",
               "enabled": true,
               "props": {
@@ -1016,7 +1034,8 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "label1",
@@ -1044,7 +1063,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_ctfhvt5rjp",
+              "id": "cmp_ofoosc0y28",
               "type": "text",
               "enabled": true,
               "props": {
@@ -1060,7 +1079,8 @@
                 "billboard": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "st2",
@@ -1086,7 +1106,8 @@
           "visible": true,
           "enabled": true,
           "tags": [],
-          "components": []
+          "components": [],
+          "prefabId": null
         },
         {
           "id": "art2",
@@ -1114,7 +1135,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_682cwuveg3",
+              "id": "cmp_tmjxqj4dij",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -1135,7 +1156,7 @@
               }
             },
             {
-              "id": "cmp_9vsyixmm35",
+              "id": "cmp_x0jl0m3rs1",
               "type": "motion",
               "enabled": true,
               "props": {
@@ -1151,7 +1172,7 @@
               }
             },
             {
-              "id": "cmp_w4kkgoam1p",
+              "id": "cmp_jisagv323l",
               "type": "hotspot",
               "enabled": true,
               "props": {
@@ -1171,7 +1192,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "wire2",
@@ -1199,7 +1221,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_6v6ohmieuf",
+              "id": "cmp_oglg3y0tgk",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -1219,7 +1241,8 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "ring2",
@@ -1247,7 +1270,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_p1965s8xlp",
+              "id": "cmp_01r7rxkpq1",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -1267,7 +1290,8 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "glow2",
@@ -1295,7 +1319,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_mkje23asuo",
+              "id": "cmp_jupu05ipz3",
               "type": "light",
               "enabled": true,
               "props": {
@@ -1317,7 +1341,8 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "label2",
@@ -1345,7 +1370,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_chxzxr9v36",
+              "id": "cmp_i9y8ewi178",
               "type": "text",
               "enabled": true,
               "props": {
@@ -1361,7 +1386,8 @@
                 "billboard": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "cam-main",
@@ -1389,7 +1415,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_gh0nt0u43o",
+              "id": "cmp_nfo25gxgtn",
               "type": "camera",
               "enabled": true,
               "props": {
@@ -1497,7 +1523,8 @@
                 "portraitFit": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "cam-intro",
@@ -1525,7 +1552,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_sz86tuuenn",
+              "id": "cmp_peftildskz",
               "type": "camera",
               "enabled": true,
               "props": {
@@ -1551,7 +1578,8 @@
                 "portraitFit": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         }
       ],
       "environment": {
@@ -1616,7 +1644,7 @@
       "name": "Project · [One]",
       "objects": [
         {
-          "id": "obj_xmpxxi53iu",
+          "id": "obj_onhk87x10d",
           "name": "Bench",
           "parentId": null,
           "transform": {
@@ -1641,7 +1669,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_o57eoc3s6y",
+              "id": "cmp_4w8kae4a8t",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -1661,7 +1689,8 @@
                 "receiveShadow": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "pa0",
@@ -1689,7 +1718,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_vtgbxr68oy",
+              "id": "cmp_c9qq2ue12j",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -1710,7 +1739,7 @@
               }
             },
             {
-              "id": "cmp_6d80uk5ndu",
+              "id": "cmp_g5gfeo780j",
               "type": "motion",
               "enabled": true,
               "props": {
@@ -1725,10 +1754,11 @@
                 "phase": 0
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_3fyx4mxl0j",
+          "id": "obj_nzidqzrjw7",
           "name": "Construction lines",
           "parentId": "pa0",
           "transform": {
@@ -1753,7 +1783,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_s12x36s6xd",
+              "id": "cmp_nuivs2ba5g",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -1773,10 +1803,11 @@
                 "receiveShadow": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_lq37umkg46",
+          "id": "obj_xw9xu25wy4",
           "name": "Ring",
           "parentId": null,
           "transform": {
@@ -1801,7 +1832,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_lz452ci4lj",
+              "id": "cmp_ocv8owcbzz",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -1821,10 +1852,11 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_jquucnfjb0",
+          "id": "obj_8s2bnd4c8i",
           "name": "Key",
           "parentId": null,
           "transform": {
@@ -1849,7 +1881,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_5s4ger6rp8",
+              "id": "cmp_kmybt8y9x9",
               "type": "light",
               "enabled": true,
               "props": {
@@ -1871,10 +1903,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_4eprgkonxw",
+          "id": "obj_i3543icep3",
           "name": "Rim",
           "parentId": null,
           "transform": {
@@ -1899,7 +1932,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_gvcc4qh7qm",
+              "id": "cmp_gxkbsitw8l",
               "type": "light",
               "enabled": true,
               "props": {
@@ -1921,10 +1954,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_n9iyryq6jm",
+          "id": "obj_dywyv4p02i",
           "name": "Fill",
           "parentId": null,
           "transform": {
@@ -1949,7 +1983,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_3ytkls73ag",
+              "id": "cmp_4t8dsbd56s",
               "type": "light",
               "enabled": true,
               "props": {
@@ -1971,10 +2005,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_2ouzj9fboy",
+          "id": "obj_56usmclqwo",
           "name": "Motes",
           "parentId": null,
           "transform": {
@@ -1999,7 +2034,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_jzqh4o1rm5",
+              "id": "cmp_qw281nthhb",
               "type": "particles",
               "enabled": true,
               "props": {
@@ -2017,7 +2052,8 @@
                 "seed": 3
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "pcam0",
@@ -2045,7 +2081,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_7ysm6lp9nq",
+              "id": "cmp_rhqyzulahc",
               "type": "camera",
               "enabled": true,
               "props": {
@@ -2082,7 +2118,8 @@
                 "portraitFit": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         }
       ],
       "environment": {
@@ -2147,7 +2184,7 @@
       "name": "Project · [Two]",
       "objects": [
         {
-          "id": "obj_6s0y7fzlsn",
+          "id": "obj_mrblgoxjpe",
           "name": "Bench",
           "parentId": null,
           "transform": {
@@ -2172,7 +2209,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_2k8lrd619k",
+              "id": "cmp_g4t5uafxtz",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2192,7 +2229,8 @@
                 "receiveShadow": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "pa1",
@@ -2220,7 +2258,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_oojat14cvn",
+              "id": "cmp_xaru92b15e",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2241,7 +2279,7 @@
               }
             },
             {
-              "id": "cmp_yhgb61dw1y",
+              "id": "cmp_y8lu9xz405",
               "type": "motion",
               "enabled": true,
               "props": {
@@ -2256,10 +2294,11 @@
                 "phase": 0
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_zbxxfkihhl",
+          "id": "obj_4eyqm5i1j2",
           "name": "Construction lines",
           "parentId": "pa1",
           "transform": {
@@ -2284,7 +2323,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_m8a26abhot",
+              "id": "cmp_6b1wxmrnc2",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2304,10 +2343,11 @@
                 "receiveShadow": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_dk99tnz2fb",
+          "id": "obj_5bhk17n2an",
           "name": "Ring",
           "parentId": null,
           "transform": {
@@ -2332,7 +2372,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_cimmyui74j",
+              "id": "cmp_q7qxtgt5nt",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2352,10 +2392,11 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_q037ari913",
+          "id": "obj_2im4122lg1",
           "name": "Key",
           "parentId": null,
           "transform": {
@@ -2380,7 +2421,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_ql04xa4o6c",
+              "id": "cmp_sur5vlhv9q",
               "type": "light",
               "enabled": true,
               "props": {
@@ -2402,10 +2443,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_a1vh0o3ksq",
+          "id": "obj_zdvlr1dj3q",
           "name": "Rim",
           "parentId": null,
           "transform": {
@@ -2430,7 +2472,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_bccl8iig1s",
+              "id": "cmp_pakmh1jkkw",
               "type": "light",
               "enabled": true,
               "props": {
@@ -2452,10 +2494,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_z87qyp81my",
+          "id": "obj_qvdfvupqkw",
           "name": "Fill",
           "parentId": null,
           "transform": {
@@ -2480,7 +2523,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_d6s33mi7dw",
+              "id": "cmp_czspw426oa",
               "type": "light",
               "enabled": true,
               "props": {
@@ -2502,10 +2545,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_owwetk2jbk",
+          "id": "obj_7j0bul8v89",
           "name": "Motes",
           "parentId": null,
           "transform": {
@@ -2530,7 +2574,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_s83pjii21d",
+              "id": "cmp_ari29tgno4",
               "type": "particles",
               "enabled": true,
               "props": {
@@ -2548,7 +2592,8 @@
                 "seed": 4
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "pcam1",
@@ -2576,7 +2621,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_by5d79nr8u",
+              "id": "cmp_vhfdrquz52",
               "type": "camera",
               "enabled": true,
               "props": {
@@ -2613,7 +2658,8 @@
                 "portraitFit": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         }
       ],
       "environment": {
@@ -2678,7 +2724,7 @@
       "name": "Project · [Three]",
       "objects": [
         {
-          "id": "obj_du1kg8c0rz",
+          "id": "obj_ps42qjkfod",
           "name": "Bench",
           "parentId": null,
           "transform": {
@@ -2703,7 +2749,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_vqtwnp24rz",
+              "id": "cmp_3dditam08h",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2723,7 +2769,8 @@
                 "receiveShadow": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "pa2",
@@ -2751,7 +2798,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_aredqioj6k",
+              "id": "cmp_mnym94635x",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2772,7 +2819,7 @@
               }
             },
             {
-              "id": "cmp_xqr2bgalpa",
+              "id": "cmp_yjex51455k",
               "type": "motion",
               "enabled": true,
               "props": {
@@ -2787,10 +2834,11 @@
                 "phase": 0
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_5oq7v8gguj",
+          "id": "obj_3fnljpf0er",
           "name": "Construction lines",
           "parentId": "pa2",
           "transform": {
@@ -2815,7 +2863,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_4sxtnbcx3c",
+              "id": "cmp_n1evx09ats",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2835,10 +2883,11 @@
                 "receiveShadow": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_cxkbi5yjii",
+          "id": "obj_0i8dla2w31",
           "name": "Ring",
           "parentId": null,
           "transform": {
@@ -2863,7 +2912,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_i8gp4xv69d",
+              "id": "cmp_6uctv8wiji",
               "type": "mesh",
               "enabled": true,
               "props": {
@@ -2883,10 +2932,11 @@
                 "receiveShadow": false
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_9uu6sms27y",
+          "id": "obj_bkvrtou6e1",
           "name": "Key",
           "parentId": null,
           "transform": {
@@ -2911,7 +2961,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_yipiz0rj7h",
+              "id": "cmp_ekzwnal7zi",
               "type": "light",
               "enabled": true,
               "props": {
@@ -2933,10 +2983,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_e3c1113q2s",
+          "id": "obj_0ff6zkctmx",
           "name": "Rim",
           "parentId": null,
           "transform": {
@@ -2961,7 +3012,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_wygxlfdul7",
+              "id": "cmp_s0vr7n8bax",
               "type": "light",
               "enabled": true,
               "props": {
@@ -2983,10 +3034,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_rarx2z3r8z",
+          "id": "obj_zg04hl0xuj",
           "name": "Fill",
           "parentId": null,
           "transform": {
@@ -3011,7 +3063,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_1chnei1y3l",
+              "id": "cmp_lixoaun5yg",
               "type": "light",
               "enabled": true,
               "props": {
@@ -3033,10 +3085,11 @@
                 "shadowArea": 10
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
-          "id": "obj_1xqc87txry",
+          "id": "obj_py8boh37o3",
           "name": "Motes",
           "parentId": null,
           "transform": {
@@ -3061,7 +3114,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_fwurwtgv7x",
+              "id": "cmp_g76qwrmh1f",
               "type": "particles",
               "enabled": true,
               "props": {
@@ -3079,7 +3132,8 @@
                 "seed": 5
               }
             }
-          ]
+          ],
+          "prefabId": null
         },
         {
           "id": "pcam2",
@@ -3107,7 +3161,7 @@
           "tags": [],
           "components": [
             {
-              "id": "cmp_huos88s6qz",
+              "id": "cmp_e17l1ek92e",
               "type": "camera",
               "enabled": true,
               "props": {
@@ -3144,7 +3198,8 @@
                 "portraitFit": true
               }
             }
-          ]
+          ],
+          "prefabId": null
         }
       ],
       "environment": {
@@ -3714,6 +3769,7 @@
       "meta": {}
     }
   ],
+  "prefabs": [],
   "animations": [
     {
       "id": "clip-scroll",
@@ -3723,7 +3779,7 @@
       "loop": false,
       "tracks": [
         {
-          "id": "trk_xjrh0xiyof",
+          "id": "trk_7tbcp5g9w2",
           "objectId": "cam-main",
           "property": "camera.pathProgress",
           "keyframes": [
@@ -3810,7 +3866,7 @@
           ]
         },
         {
-          "id": "trk_og1ujsyiqw",
+          "id": "trk_w78m96qukg",
           "objectId": "line",
           "property": "path.progress",
           "keyframes": [
@@ -3897,7 +3953,7 @@
           ]
         },
         {
-          "id": "trk_xlvrqsiqo3",
+          "id": "trk_jtmrcw158r",
           "objectId": "$env",
           "property": "fogDensity",
           "keyframes": [
@@ -3924,7 +3980,7 @@
           ]
         },
         {
-          "id": "trk_wc4f9qw96t",
+          "id": "trk_sobjgkaasc",
           "objectId": "art0",
           "property": "material.emissiveIntensity",
           "keyframes": [
@@ -3951,7 +4007,7 @@
           ]
         },
         {
-          "id": "trk_ft4iy55v1l",
+          "id": "trk_v7h3rd5ejl",
           "objectId": "glow0",
           "property": "light.intensity",
           "keyframes": [
@@ -3978,7 +4034,7 @@
           ]
         },
         {
-          "id": "trk_deeuzwsr5o",
+          "id": "trk_511goa1c1k",
           "objectId": "art1",
           "property": "material.emissiveIntensity",
           "keyframes": [
@@ -4005,7 +4061,7 @@
           ]
         },
         {
-          "id": "trk_4xsryhn8gw",
+          "id": "trk_v6jgph4dix",
           "objectId": "glow1",
           "property": "light.intensity",
           "keyframes": [
@@ -4032,7 +4088,7 @@
           ]
         },
         {
-          "id": "trk_n1vcume8t9",
+          "id": "trk_o93kjn485u",
           "objectId": "art2",
           "property": "material.emissiveIntensity",
           "keyframes": [
@@ -4059,7 +4115,7 @@
           ]
         },
         {
-          "id": "trk_kfkeugbvzi",
+          "id": "trk_g7l4d16f8z",
           "objectId": "glow2",
           "property": "light.intensity",
           "keyframes": [
@@ -4095,7 +4151,7 @@
       "loop": false,
       "tracks": [
         {
-          "id": "trk_2asl0b8ju9",
+          "id": "trk_n0h5fp8ojt",
           "objectId": "$scene",
           "property": "activeCameraId",
           "keyframes": [
@@ -4107,7 +4163,7 @@
           ]
         },
         {
-          "id": "trk_ktyv3y76ld",
+          "id": "trk_we62gx7z9v",
           "objectId": "cam-intro",
           "property": "position",
           "keyframes": [
@@ -4141,7 +4197,7 @@
           ]
         },
         {
-          "id": "trk_xb17nigpx5",
+          "id": "trk_j1bph2dwxh",
           "objectId": "cam-intro",
           "property": "camera.lookAtPoint",
           "keyframes": [
@@ -4175,7 +4231,7 @@
           ]
         },
         {
-          "id": "trk_k2vit61h28",
+          "id": "trk_g9vcve13i3",
           "objectId": "line",
           "property": "path.progress",
           "keyframes": [
@@ -4197,7 +4253,7 @@
           ]
         },
         {
-          "id": "trk_yssm20ii28",
+          "id": "trk_wmui92in9z",
           "objectId": "title3d",
           "property": "text.opacity",
           "keyframes": [
@@ -4229,7 +4285,7 @@
           ]
         },
         {
-          "id": "trk_61ha7xfezs",
+          "id": "trk_rnd4wxi1yo",
           "objectId": "$env",
           "property": "fogDensity",
           "keyframes": [
@@ -4246,7 +4302,7 @@
           ]
         },
         {
-          "id": "trk_c17vnzhvek",
+          "id": "trk_70rinxf6cy",
           "objectId": "$env",
           "property": "exposure",
           "keyframes": [
@@ -4272,7 +4328,7 @@
       "loop": true,
       "tracks": [
         {
-          "id": "trk_zn47eln6gi",
+          "id": "trk_rj6ah114cd",
           "objectId": "pcam0",
           "property": "camera.pathProgress",
           "keyframes": [
@@ -4303,7 +4359,7 @@
       "loop": true,
       "tracks": [
         {
-          "id": "trk_rhpeytyiw4",
+          "id": "trk_592ji40pox",
           "objectId": "pcam1",
           "property": "camera.pathProgress",
           "keyframes": [
@@ -4334,7 +4390,7 @@
       "loop": true,
       "tracks": [
         {
-          "id": "trk_uljduagid1",
+          "id": "trk_z85l762y85",
           "objectId": "pcam2",
           "property": "camera.pathProgress",
           "keyframes": [
@@ -4453,7 +4509,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_6s3hs8azmy",
+                "id": "blk_d2hj2084pp",
                 "type": "heading",
                 "props": {
                   "text": "[Your Name]",
@@ -4463,7 +4519,7 @@
                 }
               },
               {
-                "id": "blk_l2vksfrw4z",
+                "id": "blk_8sl4g3pm63",
                 "type": "text",
                 "props": {
                   "text": "[One sentence: the kind of problem you keep returning to.]",
@@ -4471,7 +4527,7 @@
                 }
               },
               {
-                "id": "blk_0zb9ysgl31",
+                "id": "blk_ehudixbzx9",
                 "type": "text",
                 "props": {
                   "text": "[Two or three sentences in your own voice. Who you are, what you build, and the question that connects it. Keep it concrete: name a system you built, not an adjective.]",
@@ -4479,7 +4535,7 @@
                 }
               },
               {
-                "id": "blk_46z12424tu",
+                "id": "blk_2wf1y95x27",
                 "type": "button",
                 "props": {
                   "label": "See the work",
@@ -4489,7 +4545,7 @@
                 }
               },
               {
-                "id": "blk_513junw42m",
+                "id": "blk_8q82tpckm1",
                 "type": "button",
                 "props": {
                   "label": "All projects",
@@ -4519,7 +4575,7 @@
             "panel": "glass",
             "blocks": [
               {
-                "id": "blk_u84clumyl7",
+                "id": "blk_utoxzjazau",
                 "type": "heading",
                 "props": {
                   "text": "The questions behind the work",
@@ -4529,7 +4585,7 @@
                 }
               },
               {
-                "id": "blk_iagwcmnp3b",
+                "id": "blk_63cukg3i8o",
                 "type": "text",
                 "props": {
                   "text": "[A short paragraph on what you are curious about and why. Connect it to something you actually did.]",
@@ -4537,7 +4593,7 @@
                 }
               },
               {
-                "id": "blk_8lci5aeut5",
+                "id": "blk_sh0z080cr9",
                 "type": "list",
                 "props": {
                   "items": [
@@ -4569,7 +4625,7 @@
             "panel": "glass",
             "blocks": [
               {
-                "id": "blk_ityafmw2ks",
+                "id": "blk_87kgcfptmy",
                 "type": "heading",
                 "props": {
                   "text": "[Project One]",
@@ -4579,7 +4635,7 @@
                 }
               },
               {
-                "id": "blk_d7t2vwnu7l",
+                "id": "blk_ycy37b5g8t",
                 "type": "text",
                 "props": {
                   "text": "[One sentence: what it is and why it matters.]",
@@ -4587,7 +4643,7 @@
                 }
               },
               {
-                "id": "blk_zzvmqie7f9",
+                "id": "blk_k51x4nhco7",
                 "type": "text",
                 "props": {
                   "text": "**Problem.** [What problem were you trying to solve? Why was it hard or interesting? What existed before?]",
@@ -4595,7 +4651,7 @@
                 }
               },
               {
-                "id": "blk_w5rcawffn4",
+                "id": "blk_e8flkhwckc",
                 "type": "stats",
                 "props": {
                   "items": [
@@ -4611,7 +4667,7 @@
                 }
               },
               {
-                "id": "blk_3b0hfsqxvo",
+                "id": "blk_lnfs2zlmc7",
                 "type": "button",
                 "props": {
                   "label": "Open the full project",
@@ -4641,7 +4697,7 @@
             "panel": "glass",
             "blocks": [
               {
-                "id": "blk_4eem4qcic5",
+                "id": "blk_btjsmh72zr",
                 "type": "heading",
                 "props": {
                   "text": "[Project Two]",
@@ -4651,7 +4707,7 @@
                 }
               },
               {
-                "id": "blk_1p54y321sk",
+                "id": "blk_9b9vkw3i1t",
                 "type": "text",
                 "props": {
                   "text": "[One sentence: what it is and why it matters.]",
@@ -4659,7 +4715,7 @@
                 }
               },
               {
-                "id": "blk_et56mdbblm",
+                "id": "blk_2uwl18amtz",
                 "type": "text",
                 "props": {
                   "text": "**Problem.** [Problem]",
@@ -4667,7 +4723,7 @@
                 }
               },
               {
-                "id": "blk_5xf2hwvns9",
+                "id": "blk_i63h7k6eyj",
                 "type": "stats",
                 "props": {
                   "items": [
@@ -4679,7 +4735,7 @@
                 }
               },
               {
-                "id": "blk_smenfsmuk3",
+                "id": "blk_89s6luyr4h",
                 "type": "button",
                 "props": {
                   "label": "Open the full project",
@@ -4709,7 +4765,7 @@
             "panel": "glass",
             "blocks": [
               {
-                "id": "blk_79ai4ng68t",
+                "id": "blk_dx9w6jdz07",
                 "type": "heading",
                 "props": {
                   "text": "[Project Three]",
@@ -4719,7 +4775,7 @@
                 }
               },
               {
-                "id": "blk_or5z6gqeqv",
+                "id": "blk_9ckmfi9bkc",
                 "type": "text",
                 "props": {
                   "text": "[One sentence: what it is and why it matters.]",
@@ -4727,7 +4783,7 @@
                 }
               },
               {
-                "id": "blk_5kkbxzm8y5",
+                "id": "blk_jx86213sxv",
                 "type": "text",
                 "props": {
                   "text": "**Problem.** [Problem]",
@@ -4735,7 +4791,7 @@
                 }
               },
               {
-                "id": "blk_t0f1nigqai",
+                "id": "blk_gn5l0xlwm6",
                 "type": "stats",
                 "props": {
                   "items": [
@@ -4747,7 +4803,7 @@
                 }
               },
               {
-                "id": "blk_twi14uzsqd",
+                "id": "blk_mupbjlx8rd",
                 "type": "button",
                 "props": {
                   "label": "Open the full project",
@@ -4777,7 +4833,7 @@
             "panel": "glass",
             "blocks": [
               {
-                "id": "blk_b9hi83b3u4",
+                "id": "blk_kc4c5d9h2a",
                 "type": "heading",
                 "props": {
                   "text": "How the work connects",
@@ -4787,7 +4843,7 @@
                 }
               },
               {
-                "id": "blk_37satom7ls",
+                "id": "blk_w2pp0qhc5q",
                 "type": "text",
                 "props": {
                   "text": "[How one project led to the next. What you carried forward each time: a tool, a question, a failure. This is the trajectory the line above draws.]",
@@ -4795,7 +4851,7 @@
                 }
               },
               {
-                "id": "blk_7qqyk7e1a8",
+                "id": "blk_7i5or2tyar",
                 "type": "timeline",
                 "props": {
                   "items": [
@@ -4843,7 +4899,7 @@
             "panel": "glass",
             "blocks": [
               {
-                "id": "blk_ov3qx1it36",
+                "id": "blk_6ly52e2667",
                 "type": "heading",
                 "props": {
                   "text": "Where the line goes next",
@@ -4853,7 +4909,7 @@
                 }
               },
               {
-                "id": "blk_8ryzw6hq31",
+                "id": "blk_q10idrpj36",
                 "type": "text",
                 "props": {
                   "text": "[What you want to work on at MIT and why: specific labs, courses, or questions, and how your work so far prepares you for them.]",
@@ -4881,7 +4937,7 @@
             "panel": "solid",
             "blocks": [
               {
-                "id": "blk_q53b6x0b4d",
+                "id": "blk_xqfw8k4mo9",
                 "type": "heading",
                 "props": {
                   "text": "Index",
@@ -4891,7 +4947,7 @@
                 }
               },
               {
-                "id": "blk_l8bzf4uoek",
+                "id": "blk_czftwqvose",
                 "type": "projectIndex",
                 "props": {
                   "pageIds": [
@@ -4903,7 +4959,7 @@
                 }
               },
               {
-                "id": "blk_3ht5i7ldq8",
+                "id": "blk_q9zm1efxf6",
                 "type": "heading",
                 "props": {
                   "text": "Evidence",
@@ -4913,7 +4969,7 @@
                 }
               },
               {
-                "id": "blk_jfzhfimo6n",
+                "id": "blk_bc39v0r6m8",
                 "type": "links",
                 "props": {
                   "items": [
@@ -4936,7 +4992,7 @@
                 }
               },
               {
-                "id": "blk_dxanoy2qji",
+                "id": "blk_llmx2yvwbv",
                 "type": "heading",
                 "props": {
                   "text": "Contact",
@@ -4946,7 +5002,7 @@
                 }
               },
               {
-                "id": "blk_k4egdq26br",
+                "id": "blk_dyh0v3lsyb",
                 "type": "links",
                 "props": {
                   "items": [
@@ -4979,7 +5035,7 @@
         ],
         "overlay": [
           {
-            "id": "ui_0vey2l317m",
+            "id": "ui_l19wuca6q2",
             "name": "Scroll progress",
             "parentId": null,
             "type": "progress",
@@ -5023,7 +5079,7 @@
             }
           },
           {
-            "id": "ui_z8jb4nwggx",
+            "id": "ui_e50ft9v15a",
             "name": "Chapter",
             "parentId": null,
             "type": "sectionTitle",
@@ -5066,7 +5122,7 @@
             }
           },
           {
-            "id": "ui_vks70p724q",
+            "id": "ui_toqkbxgjp0",
             "name": "Scroll hint",
             "parentId": null,
             "type": "instance",
@@ -5131,7 +5187,7 @@
         "introClipId": null,
         "sections": [
           {
-            "id": "sec_ig2caqjtxv",
+            "id": "sec_y9zamo46lh",
             "slug": "overview",
             "title": "Overview",
             "navLabel": "Overview",
@@ -5143,7 +5199,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_a8vv9bmrv4",
+                "id": "blk_zbukoc7zm2",
                 "type": "heading",
                 "props": {
                   "text": "[Project One]",
@@ -5153,7 +5209,7 @@
                 }
               },
               {
-                "id": "blk_09yu4xmnrx",
+                "id": "blk_2tz5ikdixu",
                 "type": "text",
                 "props": {
                   "text": "[One sentence: what it is and why it matters.]",
@@ -5161,7 +5217,7 @@
                 }
               },
               {
-                "id": "blk_0u6s172cqv",
+                "id": "blk_m78750dgw5",
                 "type": "stats",
                 "props": {
                   "items": [
@@ -5185,7 +5241,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_3pj75i3ltv",
+            "id": "sec_wy3gg5ygtp",
             "slug": "problem",
             "title": "The problem",
             "navLabel": "The problem",
@@ -5197,7 +5253,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_a0rouwi97t",
+                "id": "blk_l44w5kq4f8",
                 "type": "heading",
                 "props": {
                   "text": "The problem",
@@ -5207,7 +5263,7 @@
                 }
               },
               {
-                "id": "blk_94m6dy6lbp",
+                "id": "blk_fgwg5s9kx8",
                 "type": "text",
                 "props": {
                   "text": "[What problem were you trying to solve? Why was it hard or interesting? What existed before?]",
@@ -5223,7 +5279,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_ndlsunz5xx",
+            "id": "sec_yhb3j63rht",
             "slug": "approach",
             "title": "Approach",
             "navLabel": "Approach",
@@ -5235,7 +5291,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_v0840jsber",
+                "id": "blk_kt5whgkdy9",
                 "type": "heading",
                 "props": {
                   "text": "Approach",
@@ -5245,7 +5301,7 @@
                 }
               },
               {
-                "id": "blk_ld7i0v4ot4",
+                "id": "blk_1xm8pkezp3",
                 "type": "text",
                 "props": {
                   "text": "[How did you attack it? What did you try first, what failed, what did you change?]",
@@ -5261,7 +5317,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_kfsnc2l46b",
+            "id": "sec_s7t2upzqer",
             "slug": "system",
             "title": "How it works",
             "navLabel": "How it works",
@@ -5273,7 +5329,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_43ee7wm268",
+                "id": "blk_r2gz3aym6k",
                 "type": "heading",
                 "props": {
                   "text": "How it works",
@@ -5283,7 +5339,7 @@
                 }
               },
               {
-                "id": "blk_j7o0aaz71z",
+                "id": "blk_letfs6eo8j",
                 "type": "text",
                 "props": {
                   "text": "[How does it work? Architecture, key algorithms, hardware, data. Be specific.]",
@@ -5299,7 +5355,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_3y51isvlmg",
+            "id": "sec_rjbkd04o94",
             "slug": "results",
             "title": "Results",
             "navLabel": "Results",
@@ -5311,7 +5367,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_7rityogbgj",
+                "id": "blk_06pch9lfi5",
                 "type": "heading",
                 "props": {
                   "text": "Results",
@@ -5321,7 +5377,7 @@
                 }
               },
               {
-                "id": "blk_7vay8uknjx",
+                "id": "blk_0hmcuakyzz",
                 "type": "text",
                 "props": {
                   "text": "[What happened? Numbers, comparisons, demos, users, outcomes.]",
@@ -5337,7 +5393,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_a141ke8ohv",
+            "id": "sec_hzhnl65q0u",
             "slug": "learned",
             "title": "What I learned",
             "navLabel": "What I learned",
@@ -5349,7 +5405,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_kp47vcb4f5",
+                "id": "blk_hxale4maxd",
                 "type": "heading",
                 "props": {
                   "text": "What I learned",
@@ -5359,7 +5415,7 @@
                 }
               },
               {
-                "id": "blk_0y6b11yg7c",
+                "id": "blk_wk7iwz3f7m",
                 "type": "text",
                 "props": {
                   "text": "[What did this teach you, and how did it lead to the next project?]",
@@ -5375,7 +5431,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_ybsz9oqcah",
+            "id": "sec_05sl01xstn",
             "slug": "evidence",
             "title": "Source & evidence",
             "navLabel": "Source & evidence",
@@ -5387,7 +5443,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_96jzl363ee",
+                "id": "blk_ifudnrqkl6",
                 "type": "heading",
                 "props": {
                   "text": "Source & evidence",
@@ -5397,7 +5453,7 @@
                 }
               },
               {
-                "id": "blk_fdvty3khap",
+                "id": "blk_zu24u0i8w3",
                 "type": "links",
                 "props": {
                   "items": [
@@ -5423,7 +5479,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_woa68umj99",
+            "id": "sec_flgqhb7wsq",
             "slug": "continue",
             "title": "Continue",
             "navLabel": "Continue",
@@ -5435,12 +5491,12 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_5koqn4xbjh",
+                "id": "blk_mhsin4caz5",
                 "type": "divider",
                 "props": {}
               },
               {
-                "id": "blk_esmcrkgjuf",
+                "id": "blk_4rvcbxcuqn",
                 "type": "button",
                 "props": {
                   "label": "Next: [Project Two]",
@@ -5450,7 +5506,7 @@
                 }
               },
               {
-                "id": "blk_po99aies5d",
+                "id": "blk_cbioeb2ji4",
                 "type": "button",
                 "props": {
                   "label": "Back to the trajectory",
@@ -5493,7 +5549,7 @@
         "introClipId": null,
         "sections": [
           {
-            "id": "sec_1mg7f31m22",
+            "id": "sec_a9nmuy18tn",
             "slug": "overview",
             "title": "Overview",
             "navLabel": "Overview",
@@ -5505,7 +5561,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_4eii6ndnkm",
+                "id": "blk_b6gp728bzl",
                 "type": "heading",
                 "props": {
                   "text": "[Project Two]",
@@ -5515,7 +5571,7 @@
                 }
               },
               {
-                "id": "blk_2ytci2oqrr",
+                "id": "blk_4h93t2ael6",
                 "type": "text",
                 "props": {
                   "text": "[One sentence: what it is and why it matters.]",
@@ -5523,7 +5579,7 @@
                 }
               },
               {
-                "id": "blk_m8u6mk7ub9",
+                "id": "blk_my2r5kkbbz",
                 "type": "stats",
                 "props": {
                   "items": [
@@ -5543,7 +5599,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_0d8mh5qm00",
+            "id": "sec_es0yo2kt7x",
             "slug": "problem",
             "title": "The problem",
             "navLabel": "The problem",
@@ -5555,7 +5611,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_szkyetmupu",
+                "id": "blk_xl1wnz08cf",
                 "type": "heading",
                 "props": {
                   "text": "The problem",
@@ -5565,7 +5621,7 @@
                 }
               },
               {
-                "id": "blk_c822peii9u",
+                "id": "blk_ey96bx0n49",
                 "type": "text",
                 "props": {
                   "text": "[Problem]",
@@ -5581,7 +5637,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_2p54dx29oy",
+            "id": "sec_r0uaotnld1",
             "slug": "approach",
             "title": "Approach",
             "navLabel": "Approach",
@@ -5593,7 +5649,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_viysgmseym",
+                "id": "blk_0gpicb5lfl",
                 "type": "heading",
                 "props": {
                   "text": "Approach",
@@ -5603,7 +5659,7 @@
                 }
               },
               {
-                "id": "blk_ji8hudxtgp",
+                "id": "blk_fedz1g3ai0",
                 "type": "text",
                 "props": {
                   "text": "[Approach]",
@@ -5619,7 +5675,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_yupgx700km",
+            "id": "sec_9y2y3862op",
             "slug": "system",
             "title": "How it works",
             "navLabel": "How it works",
@@ -5631,7 +5687,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_qvasg09gc1",
+                "id": "blk_34o8cecp2b",
                 "type": "heading",
                 "props": {
                   "text": "How it works",
@@ -5641,7 +5697,7 @@
                 }
               },
               {
-                "id": "blk_fbsm168qu5",
+                "id": "blk_qcnydyzftn",
                 "type": "text",
                 "props": {
                   "text": "[System]",
@@ -5657,7 +5713,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_h937emzrk3",
+            "id": "sec_usmowt0fzv",
             "slug": "results",
             "title": "Results",
             "navLabel": "Results",
@@ -5669,7 +5725,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_zf7g0uyhi8",
+                "id": "blk_e8wxx4gmkt",
                 "type": "heading",
                 "props": {
                   "text": "Results",
@@ -5679,7 +5735,7 @@
                 }
               },
               {
-                "id": "blk_ksupgpdc0x",
+                "id": "blk_v4xe1fuoah",
                 "type": "text",
                 "props": {
                   "text": "[Results]",
@@ -5695,7 +5751,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_i38wl7uovs",
+            "id": "sec_c5nqlcjb8l",
             "slug": "learned",
             "title": "What I learned",
             "navLabel": "What I learned",
@@ -5707,7 +5763,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_31fgrf81eh",
+                "id": "blk_hj9p3ibvsa",
                 "type": "heading",
                 "props": {
                   "text": "What I learned",
@@ -5717,7 +5773,7 @@
                 }
               },
               {
-                "id": "blk_gtrp8wno4y",
+                "id": "blk_kmwrt2pz8y",
                 "type": "text",
                 "props": {
                   "text": "[What it taught you and what it led to]",
@@ -5733,7 +5789,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_9ouvhyvse4",
+            "id": "sec_o6psg07e5p",
             "slug": "evidence",
             "title": "Source & evidence",
             "navLabel": "Source & evidence",
@@ -5745,7 +5801,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_u2ptqd37zs",
+                "id": "blk_k650609s2n",
                 "type": "heading",
                 "props": {
                   "text": "Source & evidence",
@@ -5755,7 +5811,7 @@
                 }
               },
               {
-                "id": "blk_3ywtr5kkw1",
+                "id": "blk_3x0qt9huta",
                 "type": "links",
                 "props": {
                   "items": [
@@ -5776,7 +5832,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_416nvtvmot",
+            "id": "sec_1pgmwpneuf",
             "slug": "continue",
             "title": "Continue",
             "navLabel": "Continue",
@@ -5788,12 +5844,12 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_3n2sqifnpb",
+                "id": "blk_nd63t5zod2",
                 "type": "divider",
                 "props": {}
               },
               {
-                "id": "blk_6j15gghrp8",
+                "id": "blk_46lbj29s28",
                 "type": "button",
                 "props": {
                   "label": "Next: [Project Three]",
@@ -5803,7 +5859,7 @@
                 }
               },
               {
-                "id": "blk_ntmuwvjsu7",
+                "id": "blk_6j2k248e4x",
                 "type": "button",
                 "props": {
                   "label": "Back to the trajectory",
@@ -5846,7 +5902,7 @@
         "introClipId": null,
         "sections": [
           {
-            "id": "sec_lwhfyokuei",
+            "id": "sec_xzonuqk4jn",
             "slug": "overview",
             "title": "Overview",
             "navLabel": "Overview",
@@ -5858,7 +5914,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_jz1mo4tg99",
+                "id": "blk_pmhzz6ub88",
                 "type": "heading",
                 "props": {
                   "text": "[Project Three]",
@@ -5868,7 +5924,7 @@
                 }
               },
               {
-                "id": "blk_pw4x7oxxbm",
+                "id": "blk_slkvmlxd28",
                 "type": "text",
                 "props": {
                   "text": "[One sentence: what it is and why it matters.]",
@@ -5876,7 +5932,7 @@
                 }
               },
               {
-                "id": "blk_amn7b8sosg",
+                "id": "blk_g1z8r4tzm6",
                 "type": "stats",
                 "props": {
                   "items": [
@@ -5896,7 +5952,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_c0qa9aha6y",
+            "id": "sec_zmuulsuros",
             "slug": "problem",
             "title": "The problem",
             "navLabel": "The problem",
@@ -5908,7 +5964,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_csj5lrd1z6",
+                "id": "blk_xni31m8v8g",
                 "type": "heading",
                 "props": {
                   "text": "The problem",
@@ -5918,7 +5974,7 @@
                 }
               },
               {
-                "id": "blk_09btfjyrwo",
+                "id": "blk_s6c2se3i7k",
                 "type": "text",
                 "props": {
                   "text": "[Problem]",
@@ -5934,7 +5990,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_51l22br1zp",
+            "id": "sec_faf67fkn90",
             "slug": "approach",
             "title": "Approach",
             "navLabel": "Approach",
@@ -5946,7 +6002,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_i7i30e4id8",
+                "id": "blk_6bj50cs8jo",
                 "type": "heading",
                 "props": {
                   "text": "Approach",
@@ -5956,7 +6012,7 @@
                 }
               },
               {
-                "id": "blk_8bljqm2ahc",
+                "id": "blk_qk4j3bwxro",
                 "type": "text",
                 "props": {
                   "text": "[Approach]",
@@ -5972,7 +6028,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_h6il97weof",
+            "id": "sec_nttkldjop5",
             "slug": "system",
             "title": "How it works",
             "navLabel": "How it works",
@@ -5984,7 +6040,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_k7zncj7h2b",
+                "id": "blk_motf2xh0ra",
                 "type": "heading",
                 "props": {
                   "text": "How it works",
@@ -5994,7 +6050,7 @@
                 }
               },
               {
-                "id": "blk_mnwqukzs4f",
+                "id": "blk_6jmfgkwpq2",
                 "type": "text",
                 "props": {
                   "text": "[System]",
@@ -6010,7 +6066,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_3hbf315qkf",
+            "id": "sec_towv57i9c8",
             "slug": "results",
             "title": "Results",
             "navLabel": "Results",
@@ -6022,7 +6078,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_r1djh8jwx8",
+                "id": "blk_nz6cqrwcrp",
                 "type": "heading",
                 "props": {
                   "text": "Results",
@@ -6032,7 +6088,7 @@
                 }
               },
               {
-                "id": "blk_it28cxus5l",
+                "id": "blk_cbu29l8qfv",
                 "type": "text",
                 "props": {
                   "text": "[Results]",
@@ -6048,7 +6104,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_f1fxajs2zp",
+            "id": "sec_fyk2md4o4c",
             "slug": "learned",
             "title": "What I learned",
             "navLabel": "What I learned",
@@ -6060,7 +6116,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_37bdk6dst5",
+                "id": "blk_aw23b3n9xf",
                 "type": "heading",
                 "props": {
                   "text": "What I learned",
@@ -6070,7 +6126,7 @@
                 }
               },
               {
-                "id": "blk_ut6amp8sbb",
+                "id": "blk_u2zaf6y7jm",
                 "type": "text",
                 "props": {
                   "text": "[What it taught you and where you want to take it next]",
@@ -6086,7 +6142,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_c4b6bm6oww",
+            "id": "sec_ssi8sqwjcq",
             "slug": "evidence",
             "title": "Source & evidence",
             "navLabel": "Source & evidence",
@@ -6098,7 +6154,7 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_meizbo2p7y",
+                "id": "blk_ov34xj387e",
                 "type": "heading",
                 "props": {
                   "text": "Source & evidence",
@@ -6108,7 +6164,7 @@
                 }
               },
               {
-                "id": "blk_z8qxonau30",
+                "id": "blk_6vmlqz04ws",
                 "type": "links",
                 "props": {
                   "items": [
@@ -6129,7 +6185,7 @@
             "textAnimation": "none"
           },
           {
-            "id": "sec_cvykzjnlbf",
+            "id": "sec_c2cpc47dez",
             "slug": "continue",
             "title": "Continue",
             "navLabel": "Continue",
@@ -6141,12 +6197,12 @@
             "panel": "none",
             "blocks": [
               {
-                "id": "blk_0fs6ux2nlv",
+                "id": "blk_1716k87p3j",
                 "type": "divider",
                 "props": {}
               },
               {
-                "id": "blk_3qeoc29r70",
+                "id": "blk_wx3c2z54as",
                 "type": "button",
                 "props": {
                   "label": "Next: [Project One]",
@@ -6156,7 +6212,7 @@
                 }
               },
               {
-                "id": "blk_gt88k08siy",
+                "id": "blk_b2wqrljzms",
                 "type": "button",
                 "props": {
                   "label": "Back to the trajectory",
@@ -6211,7 +6267,7 @@
             "panel": "glass",
             "blocks": [
               {
-                "id": "blk_39d719o3pe",
+                "id": "blk_3cot992bdp",
                 "type": "heading",
                 "props": {
                   "text": "The trajectory, freely",
@@ -6221,7 +6277,7 @@
                 }
               },
               {
-                "id": "blk_91hyz017cw",
+                "id": "blk_tf21b5hrtw",
                 "type": "text",
                 "props": {
                   "text": "Drag (or use the arrow keys) to orbit, scroll or pinch to zoom. Each glowing object is a project; select its label to open it.",
@@ -6229,7 +6285,7 @@
                 }
               },
               {
-                "id": "blk_dber7hvqvy",
+                "id": "blk_2iffy6htf5",
                 "type": "projectIndex",
                 "props": {
                   "pageIds": [
@@ -6251,7 +6307,7 @@
         ],
         "overlay": [
           {
-            "id": "ui_f0rcuhvnxm",
+            "id": "ui_38fbeqsfq9",
             "name": "Explore hint",
             "parentId": null,
             "type": "instance",
@@ -6295,7 +6351,7 @@
             }
           },
           {
-            "id": "ui_i1kdbbua5c",
+            "id": "ui_kklsy8xe0p",
             "name": "About",
             "parentId": null,
             "type": "button",
@@ -6363,7 +6419,7 @@
         ],
         "elements": [
           {
-            "id": "ui_v0dzeay0ul",
+            "id": "ui_g2lr9h0osm",
             "name": "Label",
             "parentId": null,
             "type": "text",
@@ -6413,7 +6469,7 @@
             }
           },
           {
-            "id": "ui_39mzjcqiql",
+            "id": "ui_24grvq0b6m",
             "name": "Line",
             "parentId": null,
             "type": "panel",

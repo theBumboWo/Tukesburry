@@ -4,7 +4,7 @@
  * environment, website blocks and UI elements are all described this way.
  */
 
-export type RefType = 'material' | 'asset' | 'object' | 'clip' | 'page' | 'section' | 'uicomponent' | 'scene';
+export type RefType = 'material' | 'asset' | 'object' | 'clip' | 'page' | 'section' | 'uicomponent' | 'scene' | 'prefab';
 
 export type Field =
   | { key: string; kind: 'number'; label?: string; default: number; min?: number; max?: number; step?: number; help?: string }

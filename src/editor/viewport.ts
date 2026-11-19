@@ -11,6 +11,8 @@ import { ViewHelper } from 'three/examples/jsm/helpers/ViewHelper.js';
 import { FONT_STACKS } from '../core/registry';
 import type { Project, Vec3 } from '../core/types';
 import { PostPipeline } from '../runtime/post';
+import { ownerId } from '../core/prefabs';
+import { BrushController } from './brush';
 import { SceneRuntime } from '../runtime/scene';
 import { batch, cmd, currentClip, getState, setState, subscribe } from './store';
 
@@ -46,6 +48,8 @@ export class Viewport {
   /** Orbit/pan/fly in progress (Scene view renders effects at reduced resolution meanwhile). */
   private interacting = false;
   onStats?: (s: Record<string, number>) => void;
+  /** Terrain / instance / object brushes (Scene view only). */
+  brush: BrushController | null = null;
   private frames = 0;
   private fpsAt = performance.now();
   fps = 0;
@@ -59,7 +63,10 @@ export class Viewport {
     this.post = new PostPipeline(this.renderer, 'high');
     this.post.writeDepth = mode === 'scene';
     this.editorCam.position.set(6, 5, 9);
-    if (mode === 'scene') this.setupSceneTools([0, 0.5, 0]);
+    if (mode === 'scene') {
+      this.setupSceneTools([0, 0.5, 0]);
+      this.brush = new BrushController(this);
+    }
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
     this.unsub = subscribe(() => this.sync());
@@ -243,10 +250,11 @@ export class Viewport {
     this.render();
   }
 
-  private sync() {
+  /** Rebuilds when the project changed (held while a gizmo drag or brush stroke previews live). */
+  sync() {
     const s = getState();
     const key = `${s.revision}|${s.sceneId}|${this.mode === 'scene' ? `${s.grid}|${s.gridSize}|${s.gizmos}` : ''}`;
-    if (s.project && s.sceneId && key !== this.builtFor && !this.dragging) {
+    if (s.project && s.sceneId && key !== this.builtFor && !this.dragging && !this.brush?.busy) {
       this.builtFor = key;
       this.rebuild(s.project, s.sceneId);
     }
@@ -425,7 +433,8 @@ export class Viewport {
     this.selBoxes = [];
     const primary = s.selection[s.selection.length - 1];
     const node = primary ? this.rt.live.get(primary)?.node : undefined;
-    if (node && s.tool !== 'hand') {
+    // brushes own the left mouse button: no transform gizmo meanwhile (Unity terrain tools)
+    if (node && s.tool !== 'hand' && !s.brush) {
       if (this.gizmo.object !== node) this.gizmo.attach(node);
       this.gizmo.setMode(s.tool as 'translate' | 'rotate' | 'scale');
     } else this.gizmo.detach();
@@ -499,6 +508,15 @@ export class Viewport {
     if (ops.length) await batch(ops, `${s.tool} ${this.dragStart.length} object(s)`).catch(() => undefined);
   }
 
+  /** Requests a redraw on the next animation frame. */
+  invalidate() {
+    this.needs = true;
+  }
+
+  get canvas() {
+    return this.renderer.domElement;
+  }
+
   private pick(e: PointerEvent) {
     if (!this.rt) return;
     const r = this.renderer.domElement.getBoundingClientRect();
@@ -511,7 +529,8 @@ export class Viewport {
     });
     const hits = ray.intersectObjects(targets, false);
     const hit = hits.find((h) => h.object.userData.proxy) ?? hits[0];
-    let id = hit?.object.userData.tkId as string | undefined;
+    // objects inside a prefab instance select the instance
+    let id = hit ? ownerId(String(hit.object.userData.tkId)) : undefined;
     const s = getState();
     // clicking a child of the current selection's root selects the root first (Unity picks the prefab root)
     if (!id) {
@@ -679,7 +698,8 @@ export class Viewport {
         this.fps = Math.round((this.frames * 1000) / (now - this.fpsAt));
         this.frames = 0;
         this.fpsAt = now;
-        this.onStats?.({ ...rt.stats(), fps: this.fps });
+        const { instancers: _i, ...st } = rt.stats();
+        this.onStats?.({ ...st, fps: this.fps });
       }
     }
   }
@@ -690,6 +710,7 @@ export class Viewport {
     this.ro.disconnect();
     window.removeEventListener('keydown', this.onKey, true);
     window.removeEventListener('keyup', this.onKeyUp, true);
+    this.brush?.dispose();
     this.gizmo?.dispose();
     this.orbit?.dispose();
     this.viewHelper?.dispose();
@@ -698,9 +719,5 @@ export class Viewport {
     this.post.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
-  }
-
-  invalidate() {
-    this.needs = true;
   }
 }

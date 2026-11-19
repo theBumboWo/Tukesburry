@@ -60,6 +60,27 @@ export function loadGLTF(url: string): Promise<GLTF> {
   return p;
 }
 
+const binaryCache = new Map<string, Promise<ArrayBuffer>>();
+
+/** Engine data assets (heightmaps, splatmaps, instance lists). Immutable per file name, so cached forever. */
+export function loadBinary(url: string): Promise<ArrayBuffer> {
+  let p = binaryCache.get(url);
+  if (!p) {
+    p = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${r.status} ${url}`);
+      return r.arrayBuffer();
+    });
+    binaryCache.set(url, p);
+    p.catch(() => binaryCache.delete(url));
+  }
+  return p;
+}
+
+/** Seeds the binary cache (the editor already holds the bytes it just committed). */
+export function primeBinary(url: string, data: ArrayBuffer) {
+  binaryCache.set(url, Promise.resolve(data));
+}
+
 export function loadText(url: string): Promise<string> {
   let p = textCache.get(url);
   if (!p) {

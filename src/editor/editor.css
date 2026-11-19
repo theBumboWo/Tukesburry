@@ -561,3 +561,22 @@ textarea.tf{height:auto;padding:4px 6px;resize:vertical;line-height:1.4;min-heig
 .hub-path{margin-top:6px;word-break:break-all}
 .hub-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 .hub-actions .btn{height:28px;padding:0 14px}
+.trow.accent { color: #7fb4ff; }
+.trow.accent .ticon, .trow.accent svg { color: #6aa6ff; }
+
+/* ───── brush tools (terrain / instancer) ───── */
+.brushtools{padding:2px 0 6px}
+.brushbar{display:flex;gap:2px;padding:4px 14px 6px}
+.brushbtn{flex:1;min-width:0;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--btn);border:1px solid #1a1a1a;border-radius:var(--r);color:var(--text2);font-size:10.5px}
+.brushbtn:hover{background:var(--btn-h);color:var(--text)}
+.brushbtn.on{background:#2f6db3;border-color:#1f4d82;color:#fff}
+.brushbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.protolist{margin:2px 14px 6px;border:1px solid var(--line);border-radius:var(--r);background:#262626}
+.protolist-h{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 2px 8px;border-bottom:1px solid var(--line);font-size:11px}
+.protolist-empty{padding:8px;font-size:11px;line-height:1.4}
+.protorow{height:22px;display:flex;align-items:center;gap:6px;padding:0 4px 0 8px;cursor:default}
+.protorow:hover{background:var(--hover)}
+.protorow.sel{background:var(--sel);color:#fff}
+.protorow-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.swatch{width:12px;height:12px;border-radius:2px;border:1px solid #111;flex:none}
+.insp-hint.mono{font-family:var(--mono, ui-monospace, monospace);font-size:10.5px;padding-top:2px;padding-bottom:2px}

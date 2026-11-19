@@ -115,6 +115,13 @@ export async function startHost(opts: HostOptions): Promise<Host> {
   const baseUrl = () => url;
   const renderer = new RenderService(session, baseUrl);
   const exporter = new Exporter(session, renderer, baseUrl);
+  session.models = {
+    convert: (u, ext, unitScale) => renderer.convertModel(u, ext, unitScale),
+    encodeImage: async (bytes, mime, max) => {
+      const r = await renderer.optimizeImage(`data:${mime};base64,${Buffer.from(bytes).toString('base64')}`, max);
+      return r ? { bytes: new Uint8Array(Buffer.from(r.base64, 'base64')), width: r.width, height: r.height } : null;
+    },
+  };
   const services: Services = { session, renderer, exporter, baseUrl, version: VERSION };
   const mcpTransports = new Map<string, StreamableHTTPServerTransport>();
   const loopback = ['127.0.0.1', 'localhost', '::1'].includes(bindHost);
@@ -162,6 +169,15 @@ export async function startHost(opts: HostOptions): Promise<Host> {
       return send(res, 200, asset);
     }
     const body = await readJson(req);
+    // terrain/instance data edits (editor brushes): /api/data/<op>
+    const DATA_OPS = ['terrainSculpt', 'terrainPaint', 'terrainPlace', 'terrainGenerate', 'terrainResize', 'terrainInfo', 'instancesAdd', 'instancesScatter', 'instancesErase', 'instancesClear', 'instancesInfo'] as const;
+    if (path.startsWith('/api/data/')) {
+      const op = path.slice('/api/data/'.length) as (typeof DATA_OPS)[number];
+      if (!DATA_OPS.includes(op)) return send(res, 404, { error: `Unknown data op ${op}` });
+      const r = op === 'terrainInfo' ? await session.data.terrainInfo(body.objectId, body.samples) : await (session.data[op] as (a: unknown) => Promise<unknown>).call(session.data, body);
+      return send(res, 200, { result: r, revision: eng.revision });
+    }
+    if (path === '/api/assets/optimize') return send(res, 200, await session.optimizeModelAsset(body.assetId, body.options ?? {}));
     switch (path) {
       case '/api/command': return send(res, 200, { result: eng.coalesce(body.coalesce, () => eng.execute(body.method, body.args)), revision: eng.revision });
       case '/api/close': {

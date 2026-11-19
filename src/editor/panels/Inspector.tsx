@@ -10,6 +10,7 @@ import { api, batch, cmd, currentScene, log, setState, useStore } from '../store
 import { Foldout, type Option, type Phase, PropRow, Select, TextField, Toggle, VectorField } from '../ui/controls';
 import { FieldEditor, nice } from '../ui/fieldEditor';
 import { confirmDialog, openContextMenu, openMenu, anchorOf } from '../ui/overlay';
+import { InstancerTools, ModelImportInfo, TerrainTools } from './BrushTools';
 
 function useTick() {
   // re-render when the playhead / recording changes so animated values show
@@ -155,6 +156,9 @@ function ObjectInspector({ o, project }: { o: SceneObject; project: Project }) {
                 <button className="btn" onClick={() => showPanel('game')}>Preview</button>
               </div>
             )}
+            {/* Unity puts the terrain tools above the settings */}
+            {c.type === 'terrain' && <TerrainTools o={o} props={c.props} project={project} />}
+            {c.type === 'instancer' && <InstancerTools o={o} props={c.props} project={project} />}
             {visibleFields.map((f) => {
               if (c.type === 'postVolume' && f.key === 'overrides') {
                 return <OverridesEditor key={f.key} value={(c.props.overrides ?? {}) as Record<string, unknown>} project={project} onChange={(v) => cmd('updateComponent', { objectId: o.id, component: c.id, props: { overrides: v } }, `pv|${o.id}`)} />;
@@ -310,6 +314,11 @@ function AssetInspector({ id, project }: { id: string; project: Project }) {
         {Array.isArray(a.meta.animations) && (a.meta.animations as string[]).length > 0 && <PropRow label="Animations"><span className="ro">{(a.meta.animations as string[]).join(', ')}</span></PropRow>}
         <PropRow label="Folder"><TextField value={a.folder} placeholder="(root)" onChange={(v) => cmd('updateAsset', { assetId: a.id, folder: v })} /></PropRow>
       </Foldout>
+      {a.kind === 'model' && (
+        <Foldout id="asset-model" title="Model Import" icon="cube">
+          <ModelImportInfo assetId={a.id} meta={a.meta} />
+        </Foldout>
+      )}
       <div className="btnrow pad">
         <button className="btn danger" onClick={async () => {
           const r = await confirmDialog('Delete asset', `Delete "${a.name}"? References to it will be cleared. This cannot be undone with Ctrl+Z (the file is removed).`, [{ label: 'Cancel', value: 'no' }, { label: 'Delete', value: 'yes', danger: true }]);

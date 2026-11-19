@@ -8,6 +8,8 @@ export interface TreeNode {
   icon?: IconName;
   children?: TreeNode[];
   dim?: boolean;
+  /** Highlighted label (prefab instances). */
+  accent?: boolean;
   badge?: string;
   right?: React.ReactNode;
   draggable?: boolean;
@@ -213,7 +215,7 @@ export function Tree(p: Props) {
             aria-selected={sel}
             aria-expanded={hasKids ? !collapsed.has(n.id) : undefined}
             aria-level={depth + 1}
-            className={`trow${sel ? ' sel' : ''}${n.id === primary ? ' primary' : ''}${n.dim ? ' dim' : ''}${n.bold ? ' bold' : ''}${dropCls}`}
+            className={`trow${sel ? ' sel' : ''}${n.id === primary ? ' primary' : ''}${n.dim ? ' dim' : ''}${n.bold ? ' bold' : ''}${n.accent ? ' accent' : ''}${dropCls}`}
             style={{ paddingLeft: 4 + depth * 14 }}
             draggable={n.draggable !== false && !renaming}
             onDragStart={(e) => {

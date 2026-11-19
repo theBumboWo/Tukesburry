@@ -456,7 +456,8 @@ class SiteApp {
     });
     this.renderer = renderer;
     const gl2 = renderer.capabilities.isWebGL2;
-    this.quality = pickQuality(this.params, this.mobile, gl2, renderer.getContext());
+    // captures (page_capture, export posters) show the full look regardless of the capturing GPU
+    this.quality = this.capture && !this.params.has('quality') ? 'high' : pickQuality(this.params, this.mobile, gl2, renderer.getContext());
     const ex = this.project.export;
     this.baseDpr = Math.min(devicePixelRatio || 1, this.mobile ? ex.mobileDpr : ex.maxDpr);
     this.dpr = this.baseDpr;

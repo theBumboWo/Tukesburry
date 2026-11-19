@@ -15,6 +15,42 @@ export type InspectTarget =
   | { kind: 'site' }
   | null;
 
+/** Scene-view brush: terrain sculpt/paint/trees/details, object placement, GPU instance painting. */
+export type BrushKind = 'sculpt' | 'paint' | 'trees' | 'details' | 'objects' | 'instances';
+
+export interface BrushState {
+  /** Terrain or instancer being edited (objects brush: the terrain whose tools opened it). */
+  objectId: string;
+  kind: BrushKind;
+  /** sculpt: raise|lower|set|smooth|flatten|noise · trees/details/objects: paint|erase · instances: paint|volume|erase */
+  op: string;
+  /** World metres. */
+  radius: number;
+  strength: number;
+  hardness: number;
+  /** "set" sculpt target height (world Y). */
+  target: number;
+  noiseScale: number;
+  layer: number;
+  prototype: number;
+  /** Instances per 100 m² per dab (volume: per 1000 m³). */
+  density: number;
+  /** Minimum distance between placed instances. */
+  spacing: number;
+  scaleMin: number;
+  scaleMax: number;
+  alignToNormal: number;
+  /** Degrees; steeper surfaces get nothing. */
+  maxSlope: number;
+  /** Objects brush source. */
+  source: { type: 'model'; assetId: string } | { type: 'prefab'; prefabId: string } | null;
+}
+
+export const DEFAULT_BRUSH: Omit<BrushState, 'objectId' | 'kind' | 'op'> = {
+  radius: 4, strength: 0.25, hardness: 0.3, target: 0, noiseScale: 8, layer: 0, prototype: 0,
+  density: 4, spacing: 1, scaleMin: 0.8, scaleMax: 1.2, alignToNormal: 0, maxSlope: 40, source: null,
+};
+
 export interface LogEntry {
   id: number;
   level: 'info' | 'warn' | 'error';
@@ -83,6 +119,7 @@ export interface EditorState {
   focusedPanel: PanelId | null;
   assetFolder: string;
   extraFolders: string[];
+  brush: BrushState | null;
 }
 
 function loadLayout(): Layout {
@@ -132,9 +169,13 @@ let state: EditorState = {
   focusedPanel: null,
   assetFolder: '',
   extraFolders: [],
+  brush: null,
 };
 
 const listeners = new Set<() => void>();
+
+/** Read-only state peek for automated GUI tests (scripts/editor-smoke.mjs). */
+(window as unknown as { tkEditorState?: () => EditorState }).tkEditorState = () => state;
 
 export function getState() {
   return state;

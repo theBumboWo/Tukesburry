@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Project as ProjectDoc } from '../../core/types';
-import { createClipFor, createMaterial, importAssets, openScene, pickAndImport, showPanel } from '../commands';
+import { addToInstancer, createClipFor, createMaterial, importAssets, openScene, pickAndImport, placeInScene, showPanel } from '../commands';
 import { ASSET_ICON, Icon, type IconName } from '../icons';
 import { materialPreview } from '../preview';
 import { api, batch, cmd, desktop, getState, setState, useStore } from '../store';
@@ -8,7 +8,7 @@ import { DRAG_MIME, SearchField } from '../ui/controls';
 import { confirmDialog, openContextMenu, promptDialog, type MenuItem } from '../ui/overlay';
 import { Tree, type TreeNode } from '../ui/tree';
 
-type Kind = 'folder' | 'asset' | 'material' | 'scene' | 'clip' | 'uicomponent';
+type Kind = 'folder' | 'asset' | 'material' | 'scene' | 'clip' | 'uicomponent' | 'prefab';
 interface Item {
   key: string;
   kind: Kind;
@@ -24,7 +24,11 @@ const VIRTUAL: { id: string; label: string; icon: IconName }[] = [
   { id: 'v:materials', label: 'Materials', icon: 'material' },
   { id: 'v:animations', label: 'Animations', icon: 'clip' },
   { id: 'v:ui', label: 'UI Components', icon: 'ui' },
+  { id: 'v:prefabs', label: 'Prefabs', icon: 'cube' },
 ];
+
+/** Engine-managed folders (terrain/instance data, original model files) stay out of the browser. */
+const hidden = (folder: string) => folder.split('/').some((p) => p.startsWith('.'));
 
 function folderTree(paths: string[]): TreeNode[] {
   const root: TreeNode[] = [];
@@ -54,16 +58,18 @@ function itemsFor(project: ProjectDoc, folder: string, extra: string[], q: strin
   const sceneItem = (s: ProjectDoc['scenes'][number]): Item => ({ key: `scene:${s.id}`, kind: 'scene', id: s.id, name: s.name, icon: 'scene', sub: 'scene' });
   const clipItem = (c: ProjectDoc['animations'][number]): Item => ({ key: `clip:${c.id}`, kind: 'clip', id: c.id, name: c.name, icon: 'clip', sub: 'animation' });
   const uiItem = (c: ProjectDoc['site']['uiComponents'][number]): Item => ({ key: `uicomponent:${c.id}`, kind: 'uicomponent', id: c.id, name: c.name, icon: 'ui', sub: 'ui component' });
+  const prefabItem = (p: ProjectDoc['prefabs'][number]): Item => ({ key: `prefab:${p.id}`, kind: 'prefab', id: p.id, name: p.name, icon: 'cube', sub: 'prefab' });
   if (q) {
-    all.push(...project.scenes.map(sceneItem), ...project.materials.map(matItem), ...project.animations.map(clipItem), ...project.site.uiComponents.map(uiItem), ...project.assets.map(assetItem));
+    all.push(...project.scenes.map(sceneItem), ...project.materials.map(matItem), ...project.animations.map(clipItem), ...project.site.uiComponents.map(uiItem), ...project.prefabs.map(prefabItem), ...project.assets.filter((a) => !hidden(a.folder)).map(assetItem));
     return all.filter((i) => i.name.toLowerCase().includes(q.toLowerCase()));
   }
   if (folder === 'v:scenes') return project.scenes.map(sceneItem);
   if (folder === 'v:materials') return project.materials.map(matItem);
   if (folder === 'v:animations') return project.animations.map(clipItem);
   if (folder === 'v:ui') return project.site.uiComponents.map(uiItem);
+  if (folder === 'v:prefabs') return project.prefabs.map(prefabItem);
   const path = folder.replace(/^f:/, '');
-  const folders = [...new Set([...project.assets.map((a) => a.folder), ...extra].filter(Boolean))];
+  const folders = [...new Set([...project.assets.map((a) => a.folder), ...extra].filter((f) => f && !hidden(f)))];
   const sub = new Set<string>();
   for (const f of folders) {
     if (path === '' ? true : f.startsWith(`${path}/`)) {
@@ -114,7 +120,7 @@ export function ProjectPanel() {
   }, [inspect]);
 
   if (!project) return null;
-  const assetFolders = [...project.assets.map((a) => a.folder), ...extra].filter(Boolean);
+  const assetFolders = [...project.assets.map((a) => a.folder), ...extra].filter((f) => f && !hidden(f));
   const treeNodes: TreeNode[] = [{ id: 'f:', label: 'Assets', icon: 'folder', bold: true, children: [...VIRTUAL.map((v) => ({ id: v.id, label: v.label, icon: v.icon, container: false })), ...folderTree(assetFolders)] }];
   const goFolder = (id: string) => {
     setState({ assetFolder: id === 'f:' ? '' : id });
@@ -140,6 +146,7 @@ export function ProjectPanel() {
       setState({ uiTarget: { componentId: it.id } });
       return showPanel('uicanvas');
     }
+    if (it.kind === 'prefab' || (it.kind === 'asset' && project.assets.find((x) => x.id === it.id)?.kind === 'model')) return placeInScene(it.kind as 'prefab', it.id);
     setState({ inspect: { kind: it.kind as 'asset', id: it.id } });
     showPanel('inspector', false);
   };
@@ -151,6 +158,7 @@ export function ProjectPanel() {
     if (it.kind === 'scene') cmd('updateScene', { sceneId: it.id, name });
     if (it.kind === 'clip') cmd('updateClip', { clipId: it.id, name });
     if (it.kind === 'uicomponent') cmd('updateUIComponent', { componentId: it.id, name });
+    if (it.kind === 'prefab') cmd('updatePrefab', { prefabId: it.id, name });
     if (it.kind === 'folder' && it.id.startsWith('f:')) {
       const from = it.id.slice(2);
       const to = [...from.split('/').slice(0, -1), name.replace(/[\\/]/g, '_')].join('/');
@@ -168,6 +176,7 @@ export function ProjectPanel() {
     if (it.kind === 'scene') await cmd('deleteScene', { sceneId: it.id });
     if (it.kind === 'clip') await cmd('deleteClip', { clipId: it.id });
     if (it.kind === 'uicomponent') await cmd('deleteUIComponent', { componentId: it.id, force: true });
+    if (it.kind === 'prefab') await cmd('deletePrefab', { prefabId: it.id, force: true });
     setState({ inspect: null });
   };
   const createMenu = (): MenuItem[] => [
@@ -200,6 +209,7 @@ export function ProjectPanel() {
       ...(it.kind !== 'folder' || it.id.startsWith('f:') ? [{ label: 'Rename', shortcut: 'F2', action: () => rename(it) }] : []),
       ...(it.kind === 'material' ? [{ label: 'Duplicate', shortcut: 'Ctrl+D', action: () => cmd('duplicateMaterial', { materialId: it.id }) }] : []),
       ...(it.kind === 'scene' ? [{ label: 'Duplicate', action: () => cmd('duplicateScene', { sceneId: it.id }) }] : []),
+      ...(it.kind === 'prefab' || a?.kind === 'model' ? [{ label: 'Place in Scene', icon: 'plus' as IconName, action: () => placeInScene(it.kind as 'prefab', it.id) }, { label: 'Add to GPU Instancer', icon: 'grid' as IconName, action: () => addToInstancer(it.kind as 'prefab', it.id) }] : []),
       ...(a && desktop && dir ? [{ label: 'Show in Explorer', icon: 'external' as IconName, action: () => desktop!.reveal(`${dir}/assets/${a.file}`) }] : []),
       ...(it.kind !== 'folder' ? [{ separator: true } as MenuItem, { label: 'Delete', icon: 'trash' as IconName, shortcut: 'Delete', action: () => remove(it) }] : []),
       { separator: true },

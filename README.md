@@ -169,6 +169,51 @@ Limits: the fog volumes do not cast light shafts or receive shadows from geometr
 hard intersections with geometry; trees are low-poly procedural shapes (import GLB models for
 realistic vegetation or animated characters).
 
+## Models, LODs, prefabs, GPU instancing and terrain
+
+- **Model import:** `.glb`, `.gltf`, `.fbx`, `.obj`, `.dae`, `.stl` and `.ply`, with skeletal and morph
+  animations. Non-glTF files are converted in the host's Chrome lane with the three.js loaders. FBX/DAE
+  files in centimetres are scaled to metres. The original file is kept in `assets/.source/`, so the
+  model can be re-imported with other settings (Inspector ▸ *Model Import*, or `asset_optimize`).
+- **Optimisation at import** (gltf-transform + meshoptimizer): dedup, weld and prune; animation keys
+  resampled; static models flattened, with meshes that share a material joined; vertex cache/fetch
+  reordering; quantisation and meshopt compression; textures over 2048 px or 200 KB re-encoded to WebP.
+  The Samba FBX goes from 9.7 MB to 1.1 MB and the DamagedHelmet textures become WebP.
+- **LODs:** LOD1 and LOD2 (50% and 20% of the triangles) are generated per mesh above 800 triangles.
+  They switch by on-screen size with hysteresis; `lodBias` and `cullSize` tune this per model. Meshes
+  named `*_LOD1`, `*_LOD2` (Unity convention) in your own files are used as-is.
+- **Animation:** `model.animation` (clip name or `*`), `animationMode` loop, once, ping-pong or
+  timeline. Timeline mode drives `model.animationTime` from a scroll clip.
+- **Prefabs:** *Hierarchy ▸ Create Prefab* (or `prefab_create`) turns an object and its children into
+  a prefab. Instances are listed under *Project ▸ Prefabs* and drawn blue in the Hierarchy; *Apply*,
+  *Unpack* and *Place in Scene* work like Unity's.
+- **GPU instancer** (`instancer`): thousands of copies of models, prefabs or built-in plants. Each
+  instance is frustum-, fog- and size-culled, gets a LOD and is sorted front to back, and static
+  proxies draw the shadows. In *painted* mode you paint instances with the Inspector brushes (Paint
+  on any surface, Volume fills spheres, Erase). *Volume* mode scatters `count` instances in a box,
+  optionally dropped onto a terrain.
+- **Terrain** (Inspector ▸ Terrain tools, like Unity's):
+  - **Sculpt:** raise/lower, set height, smooth, flatten and noise.
+  - **Paint:** up to 8 texture layers (colour, optional texture and tiling) blended by a splatmap.
+  - **Trees** and **Details:** instanced, glued to the surface, details culled at `detailDistance`.
+  - **Objects:** places separate GameObjects from a model or prefab.
+  - Brush size, strength/density, hardness, spacing, scale range and slope limit are adjustable.
+    Shift inverts (lower or erase), `[` and `]` resize the brush, and Esc leaves the tool.
+  - The heightmap is drawn in chunks with up to 5 LOD levels chosen by screen-space error.
+
+  Each stroke previews live with the same code the host runs, then commits as one undo step. The
+  heightmap, splatmap and instance lists are binary data assets under `assets/.data/`, written as a
+  new content-hashed file per edit and cleaned up on save once no undo step needs them. Over MCP the
+  same operations are `terrain_sculpt`, `terrain_paint`, `terrain_place`, `terrain_generate`,
+  `terrain_resize`, `terrain_info` and `instances_*`.
+
+Limits:
+- Instanced skinned models are drawn in one static pose. Characters that must move should be separate
+  model objects, which keep their animation and LODs.
+- Collada import is implemented but untested.
+- FBX textures that are not embedded are listed in the asset's `missingFiles`; import them separately.
+- Surface scatter over MCP needs a terrain (`terrainObjectId`). The editor brush paints on any mesh.
+
 ## Performance
 
 The runtime targets 60 fps or better and adapts to the device. Measured with `scripts/perf-bench.mjs`
@@ -208,13 +253,18 @@ What does the work:
   full-resolution frame when you stop. Rebuilding the forest scene after an edit takes about 25 ms
   instead of about 120 ms, because shader programs and environment maps are reused.
 
+With models, LODs, instancing and terrain v2 (v0.5), the forest stays at 1.4–1.6 ms GPU and
+0.9–1.6 ms CPU per frame on the RTX 3050, and 100–110 fps adaptive on the Intel UHD. The model-check
+showcase (sculpted and painted terrain, 2 tree types, grass, 2 GPU instancers, an animated FBX, LOD
+models, prefabs) runs at about 0.5 ms GPU on the RTX 3050 and 99–107 fps adaptive on the Intel UHD.
+
 Run `node scripts/perf-bench.mjs [buildDir] --gpu high|low [--quality auto] [--stages] [--levels]`
 for per-section fps and GPU/CPU time. `--stages` adds a per-pass GPU breakdown; `--profile <progress>`
 adds a CPU profile.
 
 ## MCP capabilities
 
-82 tools, 3 resources (`tukesburry://guide`, `tukesburry://project`, `tukesburry://schemas`). Call
+101 tools, 3 resources (`tukesburry://guide`, `tukesburry://project`, `tukesburry://schemas`). Call
 `engine_guide` first.
 
 | Group | Tools |
@@ -225,7 +275,10 @@ adds a CPU profile.
 | Objects | `object_create`, `object_get`, `object_update`, `object_delete`, `object_duplicate`, `object_reparent`, `object_look_at`, `objects_find`, `component_add`, `component_update`, `component_remove` |
 | Cameras and lights | `camera_create`, `camera_configure`, `camera_set_active`, `light_create` |
 | Materials | `material_create`, `material_update`, `material_delete`, `material_list` |
-| Assets | `asset_import`, `asset_import_base64`, `asset_list`, `asset_get` (returns images), `asset_update`, `asset_delete` |
+| Assets | `asset_import` (FBX/OBJ/DAE/STL/PLY/glTF, optimised with LODs), `asset_import_base64`, `asset_optimize`, `asset_list`, `asset_get` (returns images), `asset_update`, `asset_delete` |
+| Prefabs | `prefab_create`, `prefab_instantiate`, `prefab_list`, `prefab_update`, `prefab_apply`, `prefab_unpack`, `prefab_delete` |
+| Terrain | `terrain_info`, `terrain_generate`, `terrain_resize`, `terrain_sculpt`, `terrain_paint`, `terrain_place` |
+| GPU instancing | `instances_add`, `instances_scatter`, `instances_erase`, `instances_clear`, `instances_info` |
 | Animation | `animation_clip_create`, `animation_clip_update`, `animation_clip_delete`, `animation_get`, `animation_set_track`, `animation_add_keyframe`, `animation_remove`, `animation_sample` |
 | Rendering | `render_frame`, `render_contact_sheet`, `render_list`, `render_get` |
 | Website and UI | `site_get`, `site_update`, `page_create`, `page_update`, `page_delete`, `section_create`, `section_update`, `section_delete`, `section_move`, `block_add`, `block_update`, `block_delete`, `block_move`, `ui_element_add`, `ui_element_update`, `ui_element_delete`, `ui_component_create`, `ui_component_update`, `ui_component_delete`, `page_capture`, `preview_url` |
@@ -312,8 +365,9 @@ Set `siteUrl` in the export settings to your public URL to get canonical links a
 |---|---|
 | `npm run typecheck` | TypeScript across core, runtime, site, host and editor |
 | `npm run build` | All four bundles |
-| `npm test` (`scripts/e2e-mcp.mjs`) | Real MCP client over stdio: 82 tools, project create, batch, validation errors, render and refine loop, camera path, clips, contact sheet, page authoring, page capture, save and reopen round-trip, export, browser test |
-| `npm run test:editor` | Drives the editor GUI in headless Chrome: Hub → new project, menu bar by mouse and keyboard, Hierarchy arrow keys and F2 rename, Inspector edit, Ctrl+Z, Animation clip + record mode keyframe, every panel, Build Settings, Close Project → save dialog → Hub, no console errors |
+| `npm test` (`scripts/e2e-mcp.mjs`) | Real MCP client over stdio: 101 tools, project create, batch, validation errors, render and refine loop, camera path, clips, contact sheet, page authoring, page capture, save and reopen round-trip, export, browser test |
+| `npm run test:editor` | Drives the editor GUI in headless Chrome: Hub → new project, menu bar by mouse and keyboard, Hierarchy arrow keys and F2 rename, Inspector edit, Ctrl+Z, Animation clip + record mode keyframe, every panel, Build Settings, terrain Sculpt/Paint/Trees and GPU instancer brush strokes dragged in the Scene view (checked on the host, then undone), Close Project → save dialog → Hub, no console errors |
+| `node scripts/model-check.mjs` | Imports FBX, glTF and OBJ test models over MCP (conversion, optimisation, LODs, animations), sculpts/paints/plants a terrain, builds prefabs and instancers, renders them to `.tk-cache/model-check/` and exports the showcase for `perf-bench` |
 | `node scripts/desktop-smoke.mjs [exe]` | Launches the Electron app (dev or `release/win-unpacked/Tukesburry.exe`), checks the Hub, native bridge, editor, an MCP agent connection and `render_frame` from the packaged app |
 | `npm run portfolio` | Builds, renders, exports and browser-tests the full portfolio through MCP |
 | `node scripts/forest-check.mjs` | Builds the forest template through engine commands, validates it, checks draw calls, renders the scroll frames and page captures to `.tk-cache/forest/`, exports and browser-tests it |

@@ -6,6 +6,7 @@ import { terrainHeight, type TerrainParams } from '../core/noise';
 import type { Vec3 } from '../core/types';
 import { rng } from './loaders';
 import { NOISE_CELLS, bakedNoise3D } from './atmosphere';
+import { type CullContext, InstanceSet, type Prototype, SHADOW_ONLY_LAYER } from './instances';
 
 export interface Built {
   object: THREE.Object3D;
@@ -17,12 +18,7 @@ export interface Built {
   dispose: () => void;
 }
 
-export interface CullContext {
-  /** False when a world-space point is completely hidden by fog from the camera. */
-  seenThroughFog: ((p: THREE.Vector3) => boolean) | null;
-  /** Changes whenever the fog test would answer differently (part of the culling cache key). */
-  fogKey: number;
-}
+export type { CullContext };
 
 export const terrainParams = (p: Record<string, unknown>): TerrainParams => ({
   size: p.size as [number, number],
@@ -179,40 +175,72 @@ export interface PlaceOn {
   heightAt: (x: number, z: number) => number;
 }
 
-export function buildForest(p: Record<string, unknown>, quality: string, windDir: Vec3, place: PlaceOn | null, lambert = false): Built {
-  const kind = p.kind as string;
-  const r = rng(p.seed as number);
-  const count = Math.max(1, Math.floor((p.count as number) * (quality === 'low' ? 0.4 : quality === 'medium' ? 0.7 : 1)));
-  const foliage = new THREE.Color(p.color as string);
-  const trunk = new THREE.Color(p.trunkColor as string);
-  const geom = plantGeometry(kind, quality === 'low' ? 'low' : (p.detail as string), foliage, trunk, (p.seed as number) + 1);
-  const uniforms = { uTime: { value: 0 }, uWind: { value: p.wind as number }, uWindDir: { value: new THREE.Vector2(windDir[0], windDir[2]).normalize() } };
+export interface PlantPrototype {
+  proto: Prototype;
+  uniforms: { uTime: { value: number }; uWind: { value: number }; uWindDir: { value: THREE.Vector2 } };
+  dispose: () => void;
+}
+
+/**
+ * A procedural plant as an instancing prototype: unit-height geometry at two LODs (full detail and
+ * low detail), vertex colours, per-instance tint, wind sway in the vertex shader.
+ */
+export function plantPrototype(kind: string, detail: string, foliage: THREE.Color, trunk: THREE.Color, seed: number, wind: number, windDir: Vec3, lambert: boolean, quality: string, castShadow: boolean): PlantPrototype {
+  const d = quality === 'low' ? 'low' : detail;
+  const near = plantGeometry(kind, d, foliage, trunk, seed);
+  const far = kind === 'grass' || d === 'low' ? null : plantGeometry(kind, 'low', foliage, trunk, seed);
+  const uniforms = { uTime: { value: 0 }, uWind: { value: wind }, uWindDir: { value: new THREE.Vector2(windDir[0], windDir[2]).normalize() } };
   // Lambert: the same diffuse BRDF as a roughness-0.92 standard material without the GGX specular
   // term (invisible at that roughness), so roughly half the per-pixel lighting cost
   const side = kind === 'rock' ? THREE.FrontSide : THREE.DoubleSide;
   const mat = lambert
     ? new THREE.MeshLambertMaterial({ vertexColors: true, side, flatShading: kind === 'rock' })
     : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, side, flatShading: kind === 'rock' });
-  const inject = (shader: THREE.WebGLProgramParametersWithUniforms) => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uTime; uniform float uWind; uniform vec2 uWindDir;')
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        #ifdef USE_INSTANCING
-          float ph = instanceMatrix[3].x * 0.37 + instanceMatrix[3].z * 0.23;
-        #else
-          float ph = 0.0;
-        #endif
-        float bend = uWind * position.y * position.y * (0.06 + 0.03 * sin(uTime * 0.7 + ph * 1.7));
-        float gust = sin(uTime * 1.6 + ph) * 0.6 + sin(uTime * 3.1 + ph * 2.3) * 0.25;
-        transformed.xz += uWindDir * bend * (0.6 + gust);`);
+  if (kind !== 'rock' && wind > 0) {
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform float uTime; uniform float uWind; uniform vec2 uWindDir;')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+          #ifdef USE_INSTANCING
+            float ph = instanceMatrix[3].x * 0.37 + instanceMatrix[3].z * 0.23;
+          #else
+            float ph = 0.0;
+          #endif
+          float bend = uWind * position.y * position.y * (0.06 + 0.03 * sin(uTime * 0.7 + ph * 1.7));
+          float gust = sin(uTime * 1.6 + ph) * 0.6 + sin(uTime * 3.1 + ph * 2.3) * 0.25;
+          transformed.xz += uWindDir * bend * (0.6 + gust);`);
+    };
+  }
+  // unit plant (height 1, ~0.6 wide) with room for wind sway
+  const proto: Prototype = {
+    parts: [{ levels: far ? [near, far] : [near], material: mat, matrix: new THREE.Matrix4(), castShadow }],
+    center: new THREE.Vector3(0, 0.5, 0),
+    radius: Math.hypot(0.5, 0.6) * 1.15,
+    // low detail once the plant covers < ~30% of the view height; grass is dropped earlier
+    thresholds: far ? [0.3] : [],
+    tinted: true,
   };
-  if (kind !== 'rock' && (p.wind as number) > 0) mat.onBeforeCompile = inject;
-  // ── placement (authoritative instance data, kept on the CPU for culling) ──
+  return {
+    proto,
+    uniforms,
+    dispose: () => {
+      near.dispose();
+      far?.dispose();
+      mat.dispose();
+    },
+  };
+}
+
+export function buildForest(p: Record<string, unknown>, quality: string, windDir: Vec3, place: PlaceOn | null, lambert = false): Built {
+  const kind = p.kind as string;
+  const r = rng(p.seed as number);
+  const count = Math.max(1, Math.floor((p.count as number) * (quality === 'low' ? 0.4 : quality === 'medium' ? 0.7 : 1)));
+  const plant = plantPrototype(kind, p.detail as string, new THREE.Color(p.color as string), new THREE.Color(p.trunkColor as string), (p.seed as number) + 1, p.wind as number, windDir, lambert, quality, !!p.castShadow && quality !== 'low');
+  const lodDist = p.lodDistance as number;
+  // ── placement ──
   const mats = new Float32Array(count * 16);
   const cols = new Float32Array(count * 3);
-  const spheres = new Float32Array(count * 4); // local centre xyz + radius
-  const heights = new Float32Array(count);
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const e = new THREE.Euler();
@@ -228,176 +256,37 @@ export function buildForest(p: Record<string, unknown>, quality: string, windDir
     const w = kind === 'rock' ? h * (0.8 + r() * 0.8) : h * (0.85 + r() * 0.3);
     e.set(kind === 'rock' ? r() * 0.4 : (r() - 0.5) * 0.06, r() * Math.PI * 2, kind === 'rock' ? r() * 0.4 : (r() - 0.5) * 0.06);
     q.setFromEuler(e);
-    const by = y - (kind === 'rock' ? h * 0.15 : 0.05);
-    m.compose(new THREE.Vector3(x, by, z), q, new THREE.Vector3(w, h, w));
+    m.compose(new THREE.Vector3(x, y - (kind === 'rock' ? h * 0.15 : 0.05), z), q, new THREE.Vector3(w, h, w));
     m.toArray(mats, placed * 16);
     const v = (p.colorVariation as number) * (r() - 0.5) * 2;
     cols[placed * 3] = 1 + v * 0.6;
     cols[placed * 3 + 1] = 1 + v * 0.4;
     cols[placed * 3 + 2] = 1 + v * 0.5;
-    // bounding sphere of a unit-height plant scaled by (w, h, w), with room for wind sway
-    spheres[placed * 4] = x;
-    spheres[placed * 4 + 1] = by + h * 0.5;
-    spheres[placed * 4 + 2] = z;
-    spheres[placed * 4 + 3] = Math.hypot(h * 0.5, w * 0.6) * 1.15;
-    heights[placed] = h;
     placed++;
   }
-
-  // ── LOD meshes: full detail near the camera, low detail far away ──
-  const detail = quality === 'low' ? 'low' : (p.detail as string);
-  const farGeom = kind === 'grass' || detail === 'low' ? null : plantGeometry(kind, 'low', foliage, trunk, (p.seed as number) + 1);
-  const makeInst = (g: THREE.BufferGeometry) => {
-    const im = new THREE.InstancedMesh(g, mat, Math.max(1, placed));
-    im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, placed) * 3), 3);
-    im.instanceColor.setUsage(THREE.DynamicDrawUsage);
-    (im.instanceMatrix.array as Float32Array).set(mats.subarray(0, placed * 16));
-    (im.instanceColor.array as Float32Array).set(cols.subarray(0, placed * 3));
-    im.count = placed;
-    im.frustumCulled = false; // culled per instance below
-    im.castShadow = false; // shadows come from the static proxy
-    im.receiveShadow = kind === 'rock' || kind === 'grass';
-    return im;
-  };
-  const near = makeInst(geom);
-  const far = farGeom ? makeInst(farGeom) : null;
-  if (far) far.count = 0;
-  const group = new THREE.Group();
-  group.add(near);
-  if (far) group.add(far);
-
-  // ── shadow proxy: every instance at low detail, rendered only into (cached) shadow maps ──
-  let proxy: THREE.InstancedMesh | null = null;
-  if (p.castShadow && quality !== 'low' && placed > 0) {
-    proxy = new THREE.InstancedMesh(farGeom ?? geom, mat, placed);
-    (proxy.instanceMatrix.array as Float32Array).set(mats.subarray(0, placed * 16));
-    proxy.instanceMatrix.needsUpdate = true;
-    proxy.count = placed;
-    proxy.computeBoundingSphere();
-    proxy.castShadow = true;
-    proxy.layers.set(SHADOW_ONLY_LAYER);
-    proxy.userData.shadowProxy = true;
-    group.add(proxy);
-  }
-
-  // ── per-frame culling ──
-  const lodDist = p.lodDistance as number;
-  const camLocal = new THREE.Vector3();
-  const top = new THREE.Vector3();
-  const inv = new THREE.Matrix4();
-  const localFrustum = new THREE.Frustum();
-  const order = new Uint32Array(Math.max(1, placed));
-  const dist = new Float32Array(Math.max(1, placed));
-  const lodOf = new Uint8Array(Math.max(1, placed));
-  let lastKey = NaN;
-  const lastPos = new THREE.Vector3(Infinity, 0, 0);
-  const lastFwd = new THREE.Vector3();
-  const fwd = new THREE.Vector3();
-  const planes = new Float32Array(24);
-  const write = (im: THREE.InstancedMesh, ids: Uint32Array, n: number) => {
-    const ma = im.instanceMatrix.array as Float32Array;
-    const ca = im.instanceColor!.array as Float32Array;
-    for (let k = 0; k < n; k++) {
-      const id = ids[k];
-      ma.set(mats.subarray(id * 16, id * 16 + 16), k * 16);
-      ca[k * 3] = cols[id * 3];
-      ca[k * 3 + 1] = cols[id * 3 + 1];
-      ca[k * 3 + 2] = cols[id * 3 + 2];
-    }
-    im.count = n;
-    im.instanceMatrix.clearUpdateRanges();
-    im.instanceMatrix.addUpdateRange(0, Math.max(1, n) * 16);
-    im.instanceMatrix.needsUpdate = true;
-    im.instanceColor!.clearUpdateRanges();
-    im.instanceColor!.addUpdateRange(0, Math.max(1, n) * 3);
-    im.instanceColor!.needsUpdate = true;
-  };
-  const cull = (camera: THREE.Camera, frustum: THREE.Frustum, ctx: CullContext) => {
-    if (!group.visible || placed === 0) return;
-    group.updateWorldMatrix(true, false);
-    const pm = camera.projectionMatrix.elements;
-    const gm = group.matrixWorld.elements;
-    let key = ctx.seenThroughFog ? 0.5 + ctx.fogKey : 0;
-    for (let i = 0; i < 16; i++) key += pm[i] * (i + 7.3) + gm[i] * (i + 3.7);
-    // hysteresis: handheld shake and slow drifts don't re-cull every frame; the margin below
-    // (≈1.2° and 0.25 m) covers the movement allowed between re-culls
-    camLocal.setFromMatrixPosition(camera.matrixWorld);
-    fwd.set(0, 0, -1).transformDirection(camera.matrixWorld);
-    if (key === lastKey && camLocal.distanceToSquared(lastPos) < 0.15 * 0.15 && fwd.dot(lastFwd) > Math.cos(THREE.MathUtils.degToRad(0.6))) return;
-    lastKey = key;
-    lastPos.copy(camLocal);
-    lastFwd.copy(fwd);
-    inv.copy(group.matrixWorld).invert();
-    camLocal.applyMatrix4(inv);
-    localFrustum.copy(frustum);
-    for (let j = 0; j < 6; j++) {
-      const pl = localFrustum.planes[j].applyMatrix4(inv);
-      planes[j * 4] = pl.normal.x;
-      planes[j * 4 + 1] = pl.normal.y;
-      planes[j * 4 + 2] = pl.normal.z;
-      planes[j * 4 + 3] = pl.constant;
-    }
-    const cx = camLocal.x, cy = camLocal.y, cz = camLocal.z;
-    // switch to the far mesh when the plant is shorter than ~22% of the view height
-    const fov = (camera as THREE.PerspectiveCamera).isPerspectiveCamera ? (camera as THREE.PerspectiveCamera).fov : 50;
-    const k = 2 * Math.tan(THREE.MathUtils.degToRad(fov) / 2) * 0.22;
-    // grass and rocks that would cover less than ~0.4% of the view height are skipped entirely
-    const tiny = 2 * Math.tan(THREE.MathUtils.degToRad(fov) / 2) * (kind === 'grass' ? 0.012 : 0.004);
-    let n = 0;
-    outer: for (let i = 0; i < placed; i++) {
-      const x = spheres[i * 4], y = spheres[i * 4 + 1], z = spheres[i * 4 + 2];
-      const dx = x - cx, dy = y - cy, dz = z - cz;
-      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-      const rad = -(spheres[i * 4 + 3] + 0.25 + d * 0.021);
-      for (let j = 0; j < 24; j += 4) if (planes[j] * x + planes[j + 1] * y + planes[j + 2] * z + planes[j + 3] < rad) continue outer;
-      const h = heights[i];
-      if (h < d * tiny) continue;
-      if (ctx.seenThroughFog) {
-        top.set(x, y + h * 0.5, z).applyMatrix4(group.matrixWorld);
-        if (!ctx.seenThroughFog(top)) continue;
-      }
-      order[n] = i;
-      dist[i] = d;
-      lodOf[i] = far && (lodDist > 0 ? d > lodDist : h < d * k) ? 1 : 0;
-      n++;
-    }
-    // front-to-back: early depth rejection for the heavily overlapping foliage
-    const vis = order.subarray(0, n).sort((a, b) => dist[a] - dist[b]);
-    const nearIds = new Uint32Array(n);
-    const farIds = new Uint32Array(n);
-    let nn = 0;
-    let nf = 0;
-    for (let j = 0; j < n; j++) {
-      const id = vis[j];
-      if (lodOf[id]) farIds[nf++] = id;
-      else nearIds[nn++] = id;
-    }
-    write(near, nearIds, nn);
-    near.visible = nn > 0;
-    if (far) {
-      write(far, farIds, nf);
-      far.visible = nf > 0;
-    }
-  };
+  const set = new InstanceSet([plant.proto], {
+    castShadow: !!p.castShadow && quality !== 'low',
+    receiveShadow: kind === 'rock' || kind === 'grass',
+    lodBias: 1,
+    // grass and rocks covering less than ~1.7% / 0.6% of the view height are skipped
+    cullSize: kind === 'grass' ? 0.017 : 0.0056,
+  });
+  set.setInstances(mats.subarray(0, placed * 16), new Uint16Array(placed), cols.subarray(0, placed * 3));
+  if (lodDist > 0) set.lodDistance = lodDist;
   return {
-    object: group,
-    tick: (t) => (uniforms.uTime.value = t),
-    update: (pp) => (uniforms.uWind.value = pp.wind as number),
-    cull,
+    object: set.object,
+    tick: (t) => (plant.uniforms.uTime.value = t),
+    update: (pp) => (plant.uniforms.uWind.value = pp.wind as number),
+    cull: (camera, frustum, ctx) => set.cull(camera, frustum, ctx),
     dispose: () => {
-      geom.dispose();
-      farGeom?.dispose();
-      mat.dispose();
-      near.dispose();
-      far?.dispose();
-      proxy?.dispose();
+      set.dispose();
+      plant.dispose();
     },
   };
 }
 
-/** Objects on this layer only render into shadow maps (static shadow proxies). */
-export const SHADOW_ONLY_LAYER = 1;
+export { SHADOW_ONLY_LAYER };
+
 
 // ───────────────────────────── stars ─────────────────────────────
 

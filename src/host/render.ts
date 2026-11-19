@@ -170,6 +170,12 @@ export class RenderService {
     );
   }
 
+  /** Converts a model file (served at `url`) to GLB in Chrome, keeping animations. */
+  async convertModel(url: string, ext: string, unitScale: number | 'auto' = 'auto'): Promise<{ glb: Buffer; animations: string[]; missing: string[]; unitScale: number; size: number[] }> {
+    const r = await this.lane.run((page) => page.evaluate((req) => (window as any).tkConvertModel(req), { url, ext, unitScale } as any));
+    return { glb: Buffer.from(r.base64, 'base64'), animations: r.animations, missing: r.missing, unitScale: r.unitScale, size: r.size };
+  }
+
   async reset() {
     await this.lane.reset();
   }

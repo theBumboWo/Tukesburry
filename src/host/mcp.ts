@@ -82,6 +82,32 @@ shared with the editor GUI (open ${'`'}<host>/${'`'} in a browser to watch chang
 - Sections: reveal fade|rise|blur|none, backdrop none|solid|diagonal|circle (+ backdropColor), textTheme auto|light|dark,
   textAnimation none|words|letters.
 
+## Models, LODs and prefabs
+- asset_import accepts .glb/.gltf/.fbx/.obj/.dae/.stl/.ply. Everything becomes an optimised GLB: dedup/weld/prune,
+  animation resampling, static meshes joined, LOD1/LOD2 generated (meshoptimizer), meshopt compression and quantisation,
+  big textures re-encoded to WebP. FBX/DAE in centimetres are scaled to metres. The original stays in assets/.source/;
+  asset_optimize re-runs the pipeline with other options (lods: [] disables LODs, maxTextureSize, join, compress, unitScale).
+  The asset meta lists triangles per LOD, animations and anything that went wrong (missingFiles, optimizationError).
+- model component: animation (clip name or "*"), animationMode loop|once|pingpong|timeline (timeline = driven by
+  model.animationTime in a clip), animationSpeed, animationOffset; lodBias (>1 keeps detail longer), cullSize (skip when tiny).
+  LODs switch by on-screen size; meshes named *_LOD1, *_LOD2 in your own files are used as LODs too.
+- Prefabs: prefab_create turns an object and its children into a reusable prefab (the object becomes its first instance);
+  prefab_instantiate places more; edit one instance and prefab_apply it, or prefab_update; prefab_unpack makes an instance
+  plain objects again. Objects inside instances have ids "<instanceId>/<prefabObjectId>" in renders but are edited via the prefab.
+
+## GPU instancing and terrain
+- "instancer" draws thousands of copies of models, prefabs or built-in plants (prototypes [{type:"model",assetId} |
+  {type:"prefab",prefabId} | {type:"plant",plant}]) with per-instance culling, LODs and baked shadow proxies.
+  mode "painted": instances_scatter {mode:"surface", terrainObjectId} (brush disc dropped onto a terrain) or {mode:"volume"}
+  (fills spheres: debris, floating rocks, fish), instances_add for exact placements, instances_erase, instances_clear.
+  mode "volume": count instances scattered in volumeSize, optionally onto terrainObjectId. Animated (skinned) models are
+  instanced in one static pose: use separate model objects for characters that must move.
+- "terrain": procedural until sculpted. terrain_sculpt (raise|lower|set|smooth|flatten|noise), terrain_paint (texture
+  layers, set terrain.layers first: [{name,color,map?,tiling}], max 8), terrain_place set "trees"|"details" (prototypes in
+  terrain.trees / terrain.details), terrain_generate (bake the noise settings), terrain_resize, terrain_info (heights at
+  points). Points are world positions along a stroke; radius in metres. Every call is one undo step.
+- Trees and details stay glued to the surface when it is sculpted later; details are culled beyond detailDistance.
+
 ## Performance
 - The exported runtime adapts quality to hold 60 fps (resolution, volume resolution, depth of field, bloom); shadow maps,
   noise and static meshes are baked automatically. Nothing to configure for most scenes.
@@ -275,8 +301,9 @@ export function createMcpServer(s: Services): McpServer {
   tool('material_list', 'List materials with their props.', {}, () => eng().project.materials, { readOnlyHint: true });
 
   // ───────────── assets ─────────────
-  tool('asset_import', 'Import a file into the project from a local path or http(s) URL: glb/gltf models, png/jpg/webp textures, mp3/ogg audio, mp4/webm video, woff2/ttf fonts, glsl shaders, pdf documents.', {
+  tool('asset_import', 'Import a file into the project from a local path or http(s) URL: 3D models (glb, gltf, fbx, obj, dae, stl, ply → converted to an optimised GLB with LODs, animations kept), png/jpg/webp textures, mp3/ogg audio, mp4/webm video, woff2/ttf fonts, glsl shaders, pdf documents.', {
     source: z.string(), name: z.string().optional(), folder: z.string().optional(), id: z.string().optional(),
+    optimize: z.object({ lods: z.array(z.number().gt(0).lt(1)).optional(), lodMinTriangles: z.number().int().optional(), maxTextureSize: z.number().int().optional(), compress: z.boolean().optional(), join: z.boolean().optional(), unitScale: z.union([z.number().positive(), z.literal('auto')]).optional() }).optional().describe('model import options'),
   }, (a) => s.session.importAsset(a));
   tool('asset_import_base64', 'Import a file from base64 data (when the agent generated or holds the bytes).', {
     fileName: z.string(), base64: z.string(), name: z.string().optional(), folder: z.string().optional(), id: z.string().optional(),
@@ -300,6 +327,71 @@ export function createMcpServer(s: Services): McpServer {
     await s.session.deleteAssetFile(r.removed);
     return r;
   }, { destructiveHint: true });
+
+  tool('asset_optimize', 'Re-run the model pipeline from the original file (kept under assets/.source): LOD ratios, texture size, compression, unit scale. Returns the new stats (triangles per LOD, draw calls, size).', {
+    assetId: z.string(),
+    lods: z.array(z.number().gt(0).lt(1)).optional().describe('fraction of triangles per LOD level, e.g. [0.5, 0.2]; [] = no LODs'),
+    lodMinTriangles: z.number().int().min(0).optional(), maxTextureSize: z.number().int().min(64).max(8192).optional(),
+    compress: z.boolean().optional(), join: z.boolean().optional(), unitScale: z.union([z.number().positive(), z.literal('auto')]).optional().describe('FBX/DAE: metres per source unit ("auto" detects centimetres)'),
+  }, ({ assetId, ...options }) => s.session.optimizeModelAsset(assetId, options));
+
+  // ───────────── prefabs ─────────────
+  tool('prefab_create', 'Turn an object and its children into a reusable prefab. By default the object becomes an instance of it (keeps its id, name and transform).', {
+    objectId: z.string(), name: z.string().optional(), id: z.string().optional(), replace: z.boolean().optional(),
+  }, (a) => eng().createPrefab(a));
+  tool('prefab_instantiate', 'Place an instance of a prefab in a scene. Editing the prefab (prefab_apply) updates every instance.', {
+    prefabId: z.string(), sceneId: z.string().optional(), parentId: z.string().nullable().optional(), name: z.string().optional(), id: z.string().optional(),
+    position: vec3.optional(), rotation: vec3.optional(), scale: vec3.optional(),
+  }, ({ position, rotation, scale, ...a }) => eng().instantiatePrefab({ ...a, transform: { position, rotation, scale } }));
+  tool('prefab_list', 'List prefabs with their objects and instance counts.', {}, () =>
+    eng().project.prefabs.map((p) => ({ id: p.id, name: p.name, objects: p.objects.map((o) => ({ id: o.id, name: o.name, components: o.components.map((c) => c.type) })), instances: eng().project.scenes.reduce((n, sc) => n + sc.objects.filter((o) => o.prefabId === p.id).length, 0) })), { readOnlyHint: true });
+  tool('prefab_unpack', 'Turn a prefab instance into ordinary objects (to edit them one by one).', { objectId: z.string() }, (a) => eng().unpackPrefab(a));
+  tool('prefab_apply', 'Overwrite a prefab with an object subtree (e.g. after unpacking and editing). Every instance updates.', { objectId: z.string(), prefabId: z.string(), replace: z.boolean().optional() }, (a) => eng().applyPrefab(a));
+  tool('prefab_update', 'Rename a prefab.', { prefabId: z.string(), name: z.string() }, (a) => eng().updatePrefab(a));
+  tool('prefab_delete', 'Delete a prefab (force unpacks its instances first).', { prefabId: z.string(), force: z.boolean().optional() }, (a) => eng().deletePrefab(a), { destructiveHint: true });
+
+  // ───────────── terrain ─────────────
+  const pts = z.array(vec3).min(1).describe('brush positions (a stroke); world space unless space:"local". y is ignored for terrain brushes');
+  const brush = {
+    radius: z.number().positive(), strength: z.number().optional().describe('raise/lower/noise: metres per dab; set/smooth/flatten: 0..1 blend'),
+    hardness: z.number().min(0).max(1).optional().describe('0 = soft falloff, 1 = hard edge'), spacing: z.number().positive().optional().describe('dab spacing as a fraction of the radius (default 0.25)'),
+    space: z.enum(['world', 'local']).optional(),
+  };
+  tool('terrain_info', 'Terrain size, resolution, height range, layer/tree/detail counts, and optional height/normal samples at world points.', { objectId: z.string(), samples: z.array(vec3).optional() }, ({ objectId, samples }) => s.session.data.terrainInfo(objectId, samples), { readOnlyHint: true });
+  tool('terrain_generate', 'Bake the procedural generator into an editable heightmap (optionally with new noise props / resolution). Sculpting does this automatically.', {
+    objectId: z.string(), resolution: z.number().int().min(8).max(1024).optional(), noise: props.optional().describe('terrain props to set first: height, noiseScale, octaves, ridge, seed, flattenRadius...'),
+  }, (a) => s.session.data.terrainGenerate(a));
+  tool('terrain_resize', 'Resample the heightmap to another resolution (cells per side).', { objectId: z.string(), resolution: z.number().int().min(8).max(1024) }, (a) => s.session.data.terrainResize(a));
+  tool('terrain_sculpt', 'Sculpt brush stroke: raise, lower, set (to target height), smooth, flatten (to the height under the first point), noise.', {
+    objectId: z.string(), op: z.enum(['raise', 'lower', 'set', 'smooth', 'flatten', 'noise']), points: pts, ...brush,
+    target: z.number().optional().describe('set/flatten: world height'), noiseScale: z.number().positive().optional(), seed: z.number().optional(),
+  }, (a) => s.session.data.terrainSculpt(a as any));
+  tool('terrain_paint', 'Texture brush: paints layer N of terrain.layers (set layers first: [{name, color, map?, tiling}]).', {
+    objectId: z.string(), layer: z.number().int().min(0).max(7), points: pts, ...brush,
+  }, (a) => s.session.data.terrainPaint(a as any));
+  tool('terrain_place', 'Tree / detail brush: scatter prototype N of terrain.trees or terrain.details around the points (or erase). Instances always follow the terrain surface.', {
+    objectId: z.string(), set: z.enum(['trees', 'details']), prototype: z.number().int().describe('index; with erase, -1 = all'), points: pts, radius: z.number().positive(),
+    density: z.number().positive().optional().describe('per 100 m² per dab'), spacing: z.number().min(0).optional().describe('minimum distance between instances (m)'),
+    scaleMin: z.number().positive().optional(), scaleMax: z.number().positive().optional(), randomYaw: z.boolean().optional(), seed: z.number().optional(),
+    maxSlope: z.number().min(0).max(90).optional(), erase: z.boolean().optional(), space: z.enum(['world', 'local']).optional(),
+  }, (a) => s.session.data.terrainPlace(a as any));
+
+  // ───────────── GPU instancing ─────────────
+  tool('instances_add', 'Add explicit instances to a painted instancer (models/prefabs/plants drawn with GPU instancing, culling and LODs).', {
+    objectId: z.string(), space: z.enum(['world', 'local']).optional(),
+    instances: z.array(z.object({ position: vec3, yaw: z.number().optional().describe('degrees'), scale: z.union([z.number(), vec3]).optional(), prototype: z.number().int().optional(), normal: vec3.optional(), align: z.number().min(0).max(1).optional() })).min(1),
+  }, (a) => s.session.data.instancesAdd(a as any));
+  tool('instances_scatter', 'Brush scatter into a painted instancer: "surface" drops instances onto a terrain inside the brush disc; "volume" fills spheres around the points (floating debris, underwater plants...).', {
+    objectId: z.string(), mode: z.enum(['surface', 'volume']), points: pts, radius: z.number().positive(), terrainObjectId: z.string().optional(),
+    density: z.number().positive().optional().describe('surface: per 100 m² per dab; volume: per 1000 m³ per dab'), spacing: z.number().min(0).optional(),
+    scaleMin: z.number().positive().optional(), scaleMax: z.number().positive().optional(), randomYaw: z.boolean().optional(), alignToNormal: z.number().min(0).max(1).optional(),
+    prototype: z.number().int().optional(), seed: z.number().optional(), maxSlope: z.number().min(0).max(90).optional(), space: z.enum(['world', 'local']).optional(),
+  }, (a) => s.session.data.instancesScatter(a as any));
+  tool('instances_erase', 'Erase painted instances near the points (cylinder by default; ignoreHeight:false for spheres).', {
+    objectId: z.string(), points: pts, radius: z.number().positive(), prototype: z.number().int().optional(), ignoreHeight: z.boolean().optional(), space: z.enum(['world', 'local']).optional(),
+  }, (a) => s.session.data.instancesErase(a as any), { destructiveHint: true });
+  tool('instances_clear', 'Remove every painted instance of an instancer.', { objectId: z.string() }, (a) => s.session.data.instancesClear(a), { destructiveHint: true });
+  tool('instances_info', 'Instance count (per prototype) of an instancer.', { objectId: z.string() }, (a) => s.session.data.instancesInfo(a), { readOnlyHint: true });
 
   // ───────────── animation ─────────────
   tool('animation_clip_create', 'Create an animation clip for a scene.', { sceneId: z.string().optional(), name: z.string(), id: z.string().optional(), duration: z.number().positive(), loop: z.boolean().optional() }, (a) => eng().createClip(a));

@@ -54,6 +54,7 @@ export function createEmptyProject(name: string): Project {
     scenes: [],
     materials: [],
     assets: [],
+    prefabs: [],
     animations: [],
     site: emptySite(name),
     export: { ...DEFAULT_EXPORT },
@@ -88,11 +89,12 @@ function normUI(e: UIElement): UIElement {
   };
 }
 
-function normObject(o: SceneObject): SceneObject {
+export function normObject(o: SceneObject): SceneObject {
   return {
     id: o.id,
     name: o.name ?? 'Object',
     parentId: o.parentId ?? null,
+    prefabId: o.prefabId ?? null,
     transform: {
       position: o.transform?.position ?? [0, 0, 0],
       rotation: o.transform?.rotation ?? [0, 0, 0],
@@ -172,6 +174,7 @@ export function normalizeProject(raw: unknown): Project {
     })),
     materials: (p.materials ?? []).map((m) => ({ id: m.id, name: m.name, props: normalizeProps(MATERIAL_FIELDS, m.props) })),
     assets: (p.assets ?? []).map((a) => ({ ...a, folder: a.folder ?? '', meta: a.meta ?? {} })),
+    prefabs: (p.prefabs ?? []).map((f) => ({ id: f.id, name: f.name ?? 'Prefab', objects: (f.objects ?? []).map(normObject) })),
     animations: (p.animations ?? []).map((c) => ({
       ...c,
       loop: !!c.loop,

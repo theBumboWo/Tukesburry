@@ -10,7 +10,7 @@ import { lookAtRotation, matrixToTransform, worldMatrix, worldPosition } from '.
 import { createEmptyProject, defaultRect, emptyScene, normalizeProject } from './project';
 import { ANIMATABLE_KINDS, BLOCKS, COMPONENTS, ENVIRONMENT_FIELDS, MATERIAL_FIELDS, THEME_FIELDS, UI_ELEMENTS } from './registry';
 import type {
-  Action, AnimationClip, Asset, Block, Component, Easing, Keyframe, KeyValue, NavItem, Page, Project, RectTransform,
+  Action, AnimationClip, Asset, Block, Component, Easing, Keyframe, KeyValue, NavItem, Page, Prefab, Project, RectTransform,
   Scene, SceneObject, Section, Transform, UIComponentDef, UIElement, Vec2, Vec3,
 } from './types';
 import { ACTION_TYPES, EASINGS } from './types';
@@ -79,6 +79,7 @@ function checkRect(r: unknown, base: RectTransform, where: string): RectTransfor
 export const COMMANDS = [
   'updateProject', 'createScene', 'updateScene', 'duplicateScene', 'deleteScene', 'setDefaultScene', 'updateEnvironment',
   'createObject', 'updateObject', 'deleteObject', 'duplicateObject', 'reparentObject', 'addComponent', 'updateComponent', 'removeComponent',
+  'createPrefab', 'instantiatePrefab', 'updatePrefab', 'applyPrefab', 'unpackPrefab', 'deletePrefab',
   'createCamera', 'lookAt', 'setActiveCamera', 'createLight',
   'createMaterial', 'updateMaterial', 'deleteMaterial', 'duplicateMaterial',
   'updateAsset', 'removeAsset',
@@ -210,6 +211,12 @@ export class Engine {
     return { undo: this.undoStack.map((e) => e.label), redo: this.redoStack.map((e) => e.label) };
   }
 
+  /** True when an undo/redo snapshot still mentions the id (its data must survive clean-ups). */
+  referencedInHistory(id: string): boolean {
+    const needle = `"${id}"`;
+    return this.undoStack.some((e) => e.snapshot.includes(needle)) || this.redoStack.some((e) => e.snapshot.includes(needle));
+  }
+
   /** Dispatch by name, used by HTTP and MCP. */
   execute(method: string, args: unknown): unknown {
     if (!(COMMANDS as readonly string[]).includes(method)) {
@@ -248,6 +255,7 @@ export class Engine {
     const p = this.project;
     if (p.scenes.some((s) => s.id === id || s.objects.some((o) => o.id === id || o.components.some((c) => c.id === id)))) return true;
     if (p.materials.some((m) => m.id === id) || p.assets.some((a) => a.id === id) || p.animations.some((c) => c.id === id || c.tracks.some((t) => t.id === id))) return true;
+    if (p.prefabs.some((f) => f.id === id || f.objects.some((o) => o.id === id))) return true;
     for (const pg of p.site.pages) {
       if (pg.id === id || pg.overlay.some((e) => e.id === id)) return true;
       for (const s of pg.sections) if (s.id === id || s.blocks.some((b) => b.id === id)) return true;
@@ -455,6 +463,7 @@ export class Engine {
         }
         case 'object': ok = scene ? scene.objects.some((o) => o.id === id) : true; break;
         case 'uicomponent': ok = this.project.site.uiComponents.some((c) => c.id === id); break;
+        case 'prefab': ok = this.project.prefabs.some((p) => p.id === id); break;
         default: break;
       }
       if (!ok) throw new ValidationError(`${where}.${f.key}: ${f.refType} "${id}" does not exist`);
@@ -493,6 +502,7 @@ export class Engine {
         enabled: a.enabled ?? true,
         tags: a.tags ?? [],
         components: [],
+        prefabId: null,
       };
       this.applyTransform(o, a.transform, 'transform');
       const seen = new Set<string>();
@@ -642,6 +652,129 @@ export class Engine {
   }
 
   // ─────────────────────────── cameras & lights ───────────────────────────
+
+  // ─────────────────────────── prefabs ───────────────────────────
+
+  prefab(id: string): Prefab {
+    return req(this.project.prefabs.find((p) => p.id === id), 'Prefab', id);
+  }
+
+  /** True when prefab `p` (transitively) contains an instance of prefab `id`. */
+  private prefabContains(p: Prefab, id: string, depth = 0): boolean {
+    if (depth > 16) return true;
+    return p.objects.some((o) => o.prefabId === id || (o.prefabId ? this.prefabContains(this.prefab(o.prefabId), id, depth + 1) : false));
+  }
+
+  /** Copies an object subtree into prefab-local objects (fresh ids, root at the origin). */
+  private captureSubtree(scene: Scene, root: SceneObject): SceneObject[] {
+    const ids = [root.id, ...this.descendants(scene, root.id)];
+    const map = new Map(ids.map((id) => [id, newId('pfo')]));
+    return ids.map((id) => {
+      const c = clone(scene.objects.find((o) => o.id === id)!);
+      c.id = map.get(id)!;
+      c.parentId = id === root.id ? null : c.parentId && map.has(c.parentId) ? map.get(c.parentId)! : null;
+      for (const comp of c.components) {
+        comp.id = newId('cmp');
+        // object references inside the subtree follow the copy; references outside it are dropped
+        for (const [k, v] of Object.entries(comp.props)) if (typeof v === 'string' && scene.objects.some((o) => o.id === v)) comp.props[k] = map.get(v) ?? null;
+      }
+      if (id === root.id) c.transform = { position: [0, 0, 0], rotation: [0, 0, 0], scale: [1, 1, 1] };
+      return c;
+    });
+  }
+
+  /** Replaces an object's subtree by a prefab instance. The root keeps its id, name, transform and place. */
+  private makeInstance(scene: Scene, root: SceneObject, prefabId: string) {
+    const kids = new Set(this.descendants(scene, root.id));
+    scene.objects = scene.objects.filter((o) => !kids.has(o.id));
+    for (const clip of this.project.animations) clip.tracks = clip.tracks.filter((t) => !kids.has(t.objectId));
+    root.components = [];
+    root.prefabId = prefabId;
+  }
+
+  createPrefab(a: { objectId: string; name?: string; id?: string; replace?: boolean }) {
+    return this.transact('create prefab', () => {
+      const { scene, object } = this.findObject(a.objectId);
+      const prefab: Prefab = { id: this.newOrGivenId('pfb', a.id, this.anyIdExists), name: a.name ?? object.name, objects: this.captureSubtree(scene, object) };
+      this.project.prefabs.push(prefab);
+      if (a.replace ?? true) this.makeInstance(scene, object, prefab.id);
+      return { prefab: clone(prefab), instanceId: a.replace ?? true ? object.id : null };
+    });
+  }
+
+  instantiatePrefab(a: { prefabId: string; sceneId?: string; parentId?: string | null; name?: string; id?: string; transform?: Partial<Transform>; index?: number }) {
+    return this.transact('instantiate prefab', () => {
+      const prefab = this.prefab(a.prefabId);
+      const o = this.createObject({ sceneId: a.sceneId, parentId: a.parentId, name: a.name ?? prefab.name, id: a.id, transform: a.transform, index: a.index });
+      const { object } = this.findObject(o.id);
+      object.prefabId = prefab.id;
+      return clone(object);
+    });
+  }
+
+  updatePrefab(a: { prefabId: string; name?: string }) {
+    return this.transact('update prefab', () => {
+      const p = this.prefab(a.prefabId);
+      if (a.name !== undefined) p.name = String(a.name);
+      return { id: p.id, name: p.name, objects: p.objects.length };
+    });
+  }
+
+  /** Overwrites a prefab with an object's subtree (e.g. after unpacking and editing); every instance updates. */
+  applyPrefab(a: { objectId: string; prefabId: string; replace?: boolean }) {
+    return this.transact('apply prefab', () => {
+      const { scene, object } = this.findObject(a.objectId);
+      const prefab = this.prefab(a.prefabId);
+      const objects = this.captureSubtree(scene, object);
+      if (objects.some((o) => o.prefabId === prefab.id || (o.prefabId && this.prefabContains(this.prefab(o.prefabId), prefab.id)))) {
+        throw new ValidationError('A prefab cannot contain an instance of itself');
+      }
+      prefab.objects = objects;
+      if (a.replace ?? true) this.makeInstance(scene, object, prefab.id);
+      return { id: prefab.id, objects: prefab.objects.length };
+    });
+  }
+
+  /** Turns a prefab instance into ordinary objects that can be edited one by one. */
+  unpackPrefab(a: { objectId: string }) {
+    return this.transact('unpack prefab', () => {
+      const { scene, object } = this.findObject(a.objectId);
+      if (!object.prefabId) throw new ValidationError(`"${object.name}" is not a prefab instance`);
+      const prefab = this.prefab(object.prefabId);
+      const [root, ...rest] = prefab.objects;
+      const map = new Map(prefab.objects.map((o) => [o.id, o === root ? object.id : newId('obj')]));
+      for (const c of root?.components ?? []) if (!object.components.some((x) => x.type === c.type)) object.components.push({ ...clone(c), id: newId('cmp') });
+      const at = scene.objects.indexOf(object) + 1;
+      const copies = rest.map((o) => {
+        const c = clone(o);
+        c.id = map.get(o.id)!;
+        c.parentId = o.parentId ? (map.get(o.parentId) ?? object.id) : object.id;
+        for (const comp of c.components) {
+          comp.id = newId('cmp');
+          for (const [k, v] of Object.entries(comp.props)) if (typeof v === 'string' && map.has(v)) comp.props[k] = map.get(v)!;
+        }
+        return c;
+      });
+      scene.objects.splice(at, 0, ...copies);
+      object.prefabId = null;
+      return { id: object.id, created: copies.map((c) => c.id) };
+    });
+  }
+
+  deletePrefab(a: { prefabId: string; force?: boolean }) {
+    return this.transact('delete prefab', () => {
+      const p = this.prefab(a.prefabId);
+      const users = this.project.scenes.flatMap((s) => s.objects.filter((o) => o.prefabId === p.id).map((o) => ({ s, o })));
+      const nested = this.project.prefabs.filter((q) => q !== p && q.objects.some((o) => o.prefabId === p.id));
+      if ((users.length || nested.length) && !a.force) {
+        throw new ValidationError(`Prefab "${p.name}" has ${users.length} instance(s)${nested.length ? ` and is nested in ${nested.map((q) => q.name).join(', ')}` : ''}. Pass force: true to unpack them first.`);
+      }
+      for (const { o } of users) this.unpackPrefab({ objectId: o.id });
+      for (const q of nested) for (const o of q.objects) if (o.prefabId === p.id) o.prefabId = null;
+      this.project.prefabs = this.project.prefabs.filter((q) => q !== p);
+      return { deleted: p.id, unpacked: users.map((u) => u.o.id) };
+    });
+  }
 
   createCamera(a: {
     sceneId?: string; name?: string; id?: string; parentId?: string | null; position?: Vec3; rotation?: Vec3; lookAt?: Vec3;
@@ -793,7 +926,14 @@ export class Engine {
     const p = this.project;
     for (const s of p.scenes) {
       scan(s.environment, `scene ${s.name}.environment`);
-      for (const o of s.objects) for (const c of o.components) scan(c.props, `object ${o.name}.${c.type}`);
+      for (const o of s.objects) {
+        if (o.prefabId === id) out.push(`object ${o.name}.prefabId`);
+        for (const c of o.components) scan(c.props, `object ${o.name}.${c.type}`);
+      }
+    }
+    for (const f of p.prefabs) for (const o of f.objects) {
+      if (o.prefabId === id) out.push(`prefab ${f.name}/${o.name}.prefabId`);
+      for (const c of o.components) scan(c.props, `prefab ${f.name}/${o.name}.${c.type}`);
     }
     for (const m of p.materials) scan(m.props, `material ${m.name}`);
     scan(p.site.theme, 'site.theme');
@@ -818,6 +958,7 @@ export class Engine {
       clear(s.environment);
       for (const o of s.objects) for (const c of o.components) clear(c.props);
     }
+    for (const f of p.prefabs) for (const o of f.objects) for (const c of o.components) clear(c.props);
     for (const m of p.materials) clear(m.props);
     clear(p.site.theme);
     for (const pg of p.site.pages) {

@@ -84,14 +84,20 @@ async function tkRender(req: RenderRequest) {
   const { rt, post } = await prepare(req);
   try {
     if (req.cameraId && !rt.live.get(req.cameraId)?.camera) throw new Error(`"${req.cameraId}" is not a camera in this scene`);
+    const r = renderer!;
+    r.info.autoReset = false;
+    r.info.reset();
     const cam = frame(rt, post, req, clipTimeOf(req));
+    // what was actually drawn after culling and LOD selection (includes the few post-processing quads)
+    const rendered = { calls: r.info.render.calls, triangles: r.info.render.triangles };
+    r.info.autoReset = true;
     const fmt = req.format ?? 'png';
     const dataUrl = canvas!.toDataURL(`image/${fmt}`, 0.9);
     const p = new THREE.Vector3();
     cam.getWorldPosition(p);
     return {
       dataUrl,
-      stats: rt.stats(),
+      stats: { ...rt.stats(), rendered },
       camera: { id: (cam.userData.tkId as string) ?? null, position: p.toArray(), fallback: !cam.userData.tkId },
       warnings: rt.errors,
     };
@@ -134,6 +140,83 @@ async function tkRenderSheet(req: SheetRequest) {
   }
 }
 
+/**
+ * Converts FBX / OBJ / DAE / STL / PLY (and loose glTF) into a single GLB with its animations, so
+ * the exported site only ever needs the small, fast glTF loader. FBX files authored in centimetres
+ * (bounding box > 20 units, e.g. Mixamo) are scaled to metres when unitScale is "auto".
+ */
+async function tkConvertModel(req: { url: string; ext: string; unitScale?: number | 'auto' }) {
+  const manager = new THREE.LoadingManager();
+  const missing: string[] = [];
+  manager.onError = (u) => missing.push(u);
+  let root: THREE.Object3D;
+  let animations: THREE.AnimationClip[] = [];
+  const ext = req.ext.toLowerCase();
+  if (ext === '.fbx') {
+    const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js');
+    root = await new FBXLoader(manager).loadAsync(req.url);
+    animations = root.animations ?? [];
+  } else if (ext === '.obj') {
+    const { OBJLoader } = await import('three/examples/jsm/loaders/OBJLoader.js');
+    root = await new OBJLoader(manager).loadAsync(req.url);
+  } else if (ext === '.dae') {
+    const { ColladaLoader } = await import('three/examples/jsm/loaders/ColladaLoader.js');
+    const r = await new ColladaLoader(manager).loadAsync(req.url);
+    root = r!.scene;
+    animations = (r!.scene as THREE.Object3D).animations ?? [];
+  } else if (ext === '.stl' || ext === '.ply') {
+    const geo = ext === '.stl'
+      ? await new (await import('three/examples/jsm/loaders/STLLoader.js')).STLLoader(manager).loadAsync(req.url)
+      : await new (await import('three/examples/jsm/loaders/PLYLoader.js')).PLYLoader(manager).loadAsync(req.url);
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    const vc = !!geo.attributes.color;
+    // STL/PLY scans are usually Z-up
+    geo.rotateX(-Math.PI / 2);
+    root = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: vc ? 0xffffff : 0xb8b8b8, vertexColors: vc, roughness: 0.7 }));
+  } else if (ext === '.gltf' || ext === '.glb') {
+    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+    const g = await new GLTFLoader(manager).loadAsync(req.url);
+    root = g.scene;
+    animations = g.animations;
+  } else throw new Error(`Unsupported model format ${ext}`);
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  let scale = typeof req.unitScale === 'number' ? req.unitScale : 1;
+  if (req.unitScale === 'auto' && (ext === '.fbx' || ext === '.dae') && Math.max(size.x, size.y, size.z) > 20) scale = 0.01;
+  let out: THREE.Object3D = root;
+  if (scale !== 1) {
+    // a wrapper keeps the animation tracks (which address the original nodes) valid
+    const wrap = new THREE.Group();
+    wrap.name = 'Root';
+    wrap.scale.setScalar(scale);
+    wrap.add(root);
+    out = wrap;
+  }
+  // FBX materials are Phong/Lambert: convert to PBR so lighting matches the rest of the scene
+  out.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const conv = (mat: THREE.Material): THREE.Material => {
+      const p = mat as THREE.MeshPhongMaterial;
+      if ((mat as THREE.MeshStandardMaterial).isMeshStandardMaterial || !(p.isMeshPhongMaterial || (mat as THREE.MeshLambertMaterial).isMeshLambertMaterial)) return mat;
+      const s = new THREE.MeshStandardMaterial({
+        name: mat.name, color: p.color, map: p.map, normalMap: p.normalMap ?? null, emissive: p.emissive, emissiveMap: p.emissiveMap ?? null,
+        alphaMap: p.alphaMap ?? null, transparent: p.transparent, opacity: p.opacity, side: p.side, vertexColors: p.vertexColors,
+        roughness: p.shininess !== undefined ? Math.max(0.25, 1 - Math.sqrt(p.shininess / 100)) : 0.8, metalness: 0,
+      });
+      return s;
+    };
+    m.material = Array.isArray(m.material) ? m.material.map(conv) : conv(m.material);
+  });
+  const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js');
+  const glb = (await new GLTFExporter().parseAsync(out, { binary: true, animations, onlyVisible: false, embedImages: true, maxTextureSize: 4096 })) as ArrayBuffer;
+  const bytes = new Uint8Array(glb);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return { base64: btoa(bin), animations: animations.map((a) => a.name), missing, unitScale: scale, size: size.multiplyScalar(scale).toArray() };
+}
+
 function tkInfo() {
   const r = getRenderer(4, 4);
   const gl = r.getContext();
@@ -145,4 +228,4 @@ function tkInfo() {
   };
 }
 
-Object.assign(window, { tkRender, tkRenderSheet, tkInfo, tkClearCaches: clearAssetCaches });
+Object.assign(window, { tkRender, tkRenderSheet, tkInfo, tkConvertModel, tkClearCaches: clearAssetCaches });
